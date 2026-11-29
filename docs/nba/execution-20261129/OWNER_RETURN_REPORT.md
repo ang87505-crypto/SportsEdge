@@ -105,5 +105,6 @@ node scripts/nba-regression.mjs docs/nba/execution-20261129/evidence/<next>.json
 sudo bash scripts/verify-props-sql.sh            # disposable PostgreSQL only
 ```
 
-Next actionable task: NBA-T21 desktop/mobile journey review on the PR #245 preview, reconciled with the latest verifier
+Next task: NBA-T21 desktop/mobile journey review on the PR #245 preview (blocked from this environment: only the production
+host is network-allowlisted, the preview request was refused with 403), reconciled with the latest verifier
 receipt; then reassess readiness (T23).

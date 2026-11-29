@@ -324,10 +324,10 @@
       "implementation": "VERIFIED_IN_TESTS (existing assistant/page tests; CI desktop+mobile browser smoke on c3ad180)",
       "productionWitness": "evidence/production-nba-pages-review.json: 6 NBA routes x 2 widths on production main, all 200, 0 px overflow, GET only; bankroll $497.50 matches hosted audit; anonymous owner-control GET refused 401",
       "blockers": [
-        "Interactive journey (filters, detail views, chat answers) not exercised against real records in a browser this session; candidate watch-page changes only visible after release.",
+        "Candidate interactive review needs the PR #245 Vercel preview; this environment's network allowlist admits only the production host (preview request refused by the proxy, HTTP 403, 2026-11-29T20:30Z). Production runs main, not the candidate watch-page changes; a local build has no database.",
         "Owner usability acceptance after an authorized release."
       ],
-      "nextAction": "Browser-review the NBA journey on the PR #245 preview (desktop and mobile) and reconcile its counts with the latest verifier receipt; optionally add the historical coverage table to chat.",
+      "nextAction": "Owner (or a session whose environment allows the preview host): review /paper-betting/watch, /props, /predictions, /props-research and /research/nba on the PR #245 preview at desktop and mobile widths, compare counts with evidence/hosted-pr245-*.json.",
       "operational": "NOT_RELEASED",
       "findings": {
         "chatCoverage": "Current-slate coverage IS answered: whyNoPicks (src/lib/props/no-picks.ts, tested) reports each planned game as captured, budget-refused, waiting for its window or missed. Not in chat: the historical multi-slate selected-vs-missed table (T01 diagnostics only) - an enhancement, not a broken answer.",
