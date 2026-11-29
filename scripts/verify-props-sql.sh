@@ -89,4 +89,11 @@ su postgres -c "psql -qAt -v ON_ERROR_STOP=1 -d props_setup_t -c 'CREATE TRIGGER
 su postgres -c "psql -qAt -v ON_ERROR_STOP=1 -d props_setup_t -c 'GRANT ALL ON public.props_predictions TO service_role'" >/dev/null
 check_study_readiness READY shadow-legacy-grants-reported-not-gated
 su postgres -c "dropdb props_setup_t"
+# NBA-T11: daily-limit refusal and a two-session race for the last stake, on a fresh disposable database.
+cp "$repo/database/props/tests/props_entry_race_fixture.sql" "$work/"; chmod 644 "$work/props_entry_race_fixture.sql"
+su postgres -c "dropdb --if-exists props_race_t; createdb props_race_t"
+su postgres -c "psql -qAt -v ON_ERROR_STOP=1 -d props_race_t -f $work/props_v1.sql" >/dev/null
+su postgres -c "psql -qAt -v ON_ERROR_STOP=1 -d props_race_t -f $work/props_entry_race_fixture.sql" | tail -1
+bash "$repo/database/props/tests/props_entry_race.sh" props_race_t
+su postgres -c "dropdb props_race_t"
 cd "$repo" && PROPS_PG_TEST=1 node --experimental-strip-types --no-warnings --test src/lib/server/props-cycle.integration.test.mjs src/lib/server/props-tick.integration.test.mjs src/lib/server/props-monotone-shadow.integration.test.mjs
