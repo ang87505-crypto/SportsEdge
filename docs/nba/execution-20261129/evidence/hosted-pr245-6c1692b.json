@@ -1,0 +1,276 @@
+{
+ "source": "GitHub Actions props-pipeline-verify on PR #245 (read-only, candidate code against the hosted props database)",
+ "workflowJob": 141449123154,
+ "checkedOutCommit": "57fa626cad837ab9f98a3be470a2e9e86ac519b4 (refs/pull/245/merge: PR head 6c1692bb merged onto main 37477762, per job log)",
+ "note": "Excerpted from the public job log; the full JSON artifact is not downloadable from this environment.",
+ "pipeline": {
+  "status": "ISSUES",
+  "verificationComplete": true,
+  "issueCounts": {
+   "selected_game_never_claimed": 11
+  },
+  "coverage": {
+   "qualifying": 267,
+   "withPick": 267,
+   "missing": 0,
+   "observeOnlyRecheck": 0,
+   "modelNotPickingInRun": 199,
+   "above80": 6,
+   "band60to80": 466
+  },
+  "pickRule": {
+   "checked": 1299,
+   "mismatches": 0,
+   "recorded": 267,
+   "recordedOutsideBand": 0,
+   "bySelection": {
+    "props-select-v1": {
+     "below_threshold": 742,
+     "edge_band": 267,
+     "tie_risk": 257,
+     "unscorable": 27,
+     "extreme_disagreement": 6
+    }
+   }
+  },
+  "databaseHost": "(redacted in evidence)",
+  "from": "2026-11-07T00:00:00Z",
+  "readOnly": true,
+  "rows": {
+   "observations": 1299,
+   "predictions": 3628,
+   "picks": 1299,
+   "entries": 47,
+   "legs": 94,
+   "results": 1299,
+   "settlements": 47,
+   "runs": 330,
+   "plans": 108,
+   "claims": 28
+  },
+  "tableStates": {
+   "props_market_views": "READ",
+   "props_capture_plans": "READ",
+   "props_captures": "READ",
+   "props_capture_outcomes": "READ",
+   "props_penny_cohorts": "READ",
+   "props_penny_entries": "READ",
+   "props_penny_settlements": "READ"
+  }
+ },
+ "monotoneShadow": {
+  "model": "props-nb-monotone-cal-v1",
+  "contract": {
+   "digest": "8b84007d37b9084a7cd486fe3f387bf6d2ac0062d6b230d48f79310924f4a633",
+   "baselineDigest": "4ca4be3779f188c3aa5dc6ccd2b24ceabf9cd07d1dfac0b534b59d26918298be",
+   "notBefore": "2026-11-21T03:37:17Z"
+  },
+  "status": "CLEAN",
+  "rows": 63,
+  "valid": 63,
+  "violations": [],
+  "firstPredictedAt": "2026-11-28T19:18:05.825962+00:00",
+  "lastPredictedAt": "2026-11-29T00:28:11.612046+00:00",
+  "lineOutcomes": {
+   "more": 24,
+   "less": 30,
+   "tie": 3,
+   "void": 6,
+   "pending": 0
+  },
+  "gradedDirectional": 54,
+  "note": "Stored line outcomes for shadow lines; the engine pair count applies its own admission rules and is not recomputed here."
+ },
+ "moneyAudit": {
+  "status": "CLEAN",
+  "at": "2026-11-29T18:31:50.581Z",
+  "bankrolls": [
+   {
+    "account": "props-prizepicks-v1",
+    "selection": "props-select-v1",
+    "entries": 32,
+    "settled": 32,
+    "open": 0,
+    "record": {
+     "won": 12,
+     "lost": 20,
+     "refund": 0,
+     "payout_unknown": 0
+    },
+    "profitCents": -250,
+    "stakedCents": 16000,
+    "roi": -0.015625,
+    "bankrollCents": 49750,
+    "initialCents": 50000
+   },
+   {
+    "account": "props-pick6-v1",
+    "selection": "props-select-v1",
+    "entries": 15,
+    "settled": 15,
+    "open": 0,
+    "record": {
+     "won": 0,
+     "lost": 0,
+     "refund": 0,
+     "payout_unknown": 15
+    },
+    "profitCents": 0,
+    "stakedCents": 0,
+    "roi": null,
+    "bankrollCents": 50000,
+    "initialCents": 50000
+   },
+   {
+    "account": "props-prizepicks-v2",
+    "selection": "props-select-v2",
+    "entries": 0,
+    "settled": 0,
+    "open": 0,
+    "record": {
+     "won": 0,
+     "lost": 0,
+     "refund": 0,
+     "payout_unknown": 0
+    },
+    "profitCents": 0,
+    "stakedCents": 0,
+    "roi": null,
+    "bankrollCents": 50000,
+    "initialCents": 50000
+   },
+   {
+    "account": "props-pick6-v2",
+    "selection": "props-select-v2",
+    "entries": 0,
+    "settled": 0,
+    "open": 0,
+    "record": {
+     "won": 0,
+     "lost": 0,
+     "refund": 0,
+     "payout_unknown": 0
+    },
+    "profitCents": 0,
+    "stakedCents": 0,
+    "roi": null,
+    "bankrollCents": 50000,
+    "initialCents": 50000
+   }
+  ],
+  "accounting": {
+   "props-prizepicks-v1": {
+    "profitCents": -250,
+    "stakedKnownCents": 16000,
+    "stakedUnknownCents": 0,
+    "unknownPayout": 0,
+    "terms": [
+     {
+      "outcome": "lost",
+      "count": 20,
+      "profitCents": -500
+     },
+     {
+      "outcome": "won",
+      "count": 9,
+      "profitCents": 1000
+     },
+     {
+      "outcome": "won",
+      "count": 3,
+      "profitCents": 250
+     }
+    ],
+    "identityHolds": true,
+    "problems": []
+   },
+   "props-pick6-v1": {
+    "profitCents": 0,
+    "stakedKnownCents": 0,
+    "stakedUnknownCents": 7500,
+    "unknownPayout": 15,
+    "terms": [],
+    "identityHolds": true,
+    "problems": []
+   },
+   "props-prizepicks-v2": {
+    "profitCents": 0,
+    "stakedKnownCents": 0,
+    "stakedUnknownCents": 0,
+    "unknownPayout": 0,
+    "terms": [],
+    "identityHolds": true,
+    "problems": []
+   },
+   "props-pick6-v2": {
+    "profitCents": 0,
+    "stakedKnownCents": 0,
+    "stakedUnknownCents": 0,
+    "unknownPayout": 0,
+    "terms": [],
+    "identityHolds": true,
+    "problems": []
+   }
+  },
+  "entryStates": {
+   "VERIFIED": 47
+  },
+  "findings": [],
+  "independentlyVerifiedVoids": [
+   {
+    "entryId": 34,
+    "pickId": 868,
+    "rawResponseId": 701,
+    "receivedAt": "2026-11-22T10:33:17.872+00:00",
+    "method": "complete_final_summary_absence",
+    "periods": 4,
+    "periodSource": "team_minutes"
+   },
+   {
+    "entryId": 35,
+    "pickId": 869,
+    "rawResponseId": 701,
+    "receivedAt": "2026-11-22T10:33:17.872+00:00",
+    "method": "complete_final_summary_absence",
+    "periods": 4,
+    "periodSource": "team_minutes"
+   },
+   {
+    "entryId": 37,
+    "pickId": 1028,
+    "rawResponseId": 801,
+    "receivedAt": "2026-11-24T10:33:18.442+00:00",
+    "method": "complete_final_summary_absence",
+    "periods": 4,
+    "periodSource": "team_minutes"
+   },
+   {
+    "entryId": 39,
+    "pickId": 1017,
+    "rawResponseId": 801,
+    "receivedAt": "2026-11-24T10:33:18.442+00:00",
+    "method": "complete_final_summary_absence",
+    "periods": 4,
+    "periodSource": "team_minutes"
+   },
+   {
+    "entryId": 44,
+    "pickId": 1190,
+    "rawResponseId": 973,
+    "receivedAt": "2026-11-28T10:33:24.46+00:00",
+    "method": "complete_final_summary_absence",
+    "periods": 4,
+    "periodSource": "team_minutes"
+   },
+   {
+    "entryId": 47,
+    "pickId": 1167,
+    "rawResponseId": 973,
+    "receivedAt": "2026-11-28T10:33:24.46+00:00",
+    "method": "complete_final_summary_absence",
+    "periods": 4,
+    "periodSource": "team_minutes"
+   }
+  ]
+ }
+}
