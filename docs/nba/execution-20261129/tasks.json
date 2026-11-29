@@ -1,0 +1,237 @@
+{
+  "schema": "nba-execution-tasks-v1",
+  "baseCommit": "374777627189a965afa2c7f77919e6354aa8146b",
+  "branch": "nba/autonomous-v04-20261129",
+  "tasks": [
+    {
+      "id": "NBA-T01",
+      "title": "Reconcile available, selected and captured games",
+      "acceptance": "Every missing past selection has an evidenced reason; future scheduled selections are excluded from missed-game counts.",
+      "status": "UNTOUCHED",
+      "implementation": "NOT_ASSESSED",
+      "productionWitness": null,
+      "blockers": [],
+      "nextAction": "Inspect current implementation and referenced receipts."
+    },
+    {
+      "id": "NBA-T02",
+      "title": "Reproduce and repair the rolling-budget collision",
+      "acceptance": "The failing scenario passes after the repair, caps still hold, and a genuine later capture verifies the intended behavior.",
+      "status": "UNTOUCHED",
+      "implementation": "NOT_ASSESSED",
+      "productionWitness": null,
+      "blockers": [],
+      "nextAction": "Inspect current implementation and referenced receipts."
+    },
+    {
+      "id": "NBA-T03",
+      "title": "Integrate the post-release experiment manifest",
+      "acceptance": "The reviewed manifest is integrated through the authorized release process and the freeze check matches the released files.",
+      "status": "UNTOUCHED",
+      "implementation": "NOT_ASSESSED",
+      "productionWitness": null,
+      "blockers": [],
+      "nextAction": "Inspect current implementation and referenced receipts."
+    },
+    {
+      "id": "NBA-T04",
+      "title": "Integrate and surface the pipeline verifier",
+      "acceptance": "A current main-branch read-only receipt is available and its actual findings, including ISSUES, are visible and understandable.",
+      "status": "UNTOUCHED",
+      "implementation": "NOT_ASSESSED",
+      "productionWitness": null,
+      "blockers": [],
+      "nextAction": "Inspect current implementation and referenced receipts."
+    },
+    {
+      "id": "NBA-T05",
+      "title": "Compare broader original-line sources",
+      "acceptance": "A source decision identifies what coverage is actually attainable and what remains unavailable; no free-feed capability is assumed.",
+      "status": "UNTOUCHED",
+      "implementation": "NOT_ASSESSED",
+      "productionWitness": null,
+      "blockers": [],
+      "nextAction": "Inspect current implementation and referenced receipts."
+    },
+    {
+      "id": "NBA-T06",
+      "title": "Implement the selected additional-line ingestion path",
+      "acceptance": "A genuine pregame record is admitted once and later graded without being represented as a provider-sourced line; invalid and after-lock cases are refused.",
+      "status": "UNTOUCHED",
+      "implementation": "NOT_ASSESSED",
+      "productionWitness": null,
+      "blockers": [],
+      "nextAction": "Inspect current implementation and referenced receipts."
+    },
+    {
+      "id": "NBA-T07",
+      "title": "Verify every captured prediction and the 60%+ views",
+      "acceptance": "Stored counts reconcile with the UI, platform duplicates are handled explicitly, and every captured candidate has its original forecast and decision reason.",
+      "status": "UNTOUCHED",
+      "implementation": "NOT_ASSESSED",
+      "productionWitness": null,
+      "blockers": [],
+      "nextAction": "Inspect current implementation and referenced receipts."
+    },
+    {
+      "id": "NBA-T08",
+      "title": "Prove zero extra odds requests for saved-line tracking",
+      "acceptance": "Saved-line replay and grading produce the expected results with zero additional odds-provider calls and no per-bet AI call.",
+      "status": "UNTOUCHED",
+      "implementation": "NOT_ASSESSED",
+      "productionWitness": null,
+      "blockers": [],
+      "nextAction": "Inspect current implementation and referenced receipts."
+    },
+    {
+      "id": "NBA-T09",
+      "title": "Verify timestamps, locks, identity and duplicate handling",
+      "acceptance": "After an applicable change, current sources and any importer pass chronology/identity checks; existing clean evidence can close the unchanged path.",
+      "status": "UNTOUCHED",
+      "implementation": "NOT_ASSESSED",
+      "productionWitness": null,
+      "blockers": [],
+      "nextAction": "Inspect current implementation and referenced receipts."
+    },
+    {
+      "id": "NBA-T10",
+      "title": "Resolve the old DNP diagnostic gap and preserve correct grading",
+      "acceptance": "Actual settlements reconcile; any surviving false diagnostic is corrected without rewriting valid results, and a genuine later correction remains auditable.",
+      "status": "UNTOUCHED",
+      "implementation": "NOT_ASSESSED",
+      "productionWitness": null,
+      "blockers": [],
+      "nextAction": "Inspect current implementation and referenced receipts."
+    },
+    {
+      "id": "NBA-T11",
+      "title": "Reconcile virtual money and payout provenance",
+      "acceptance": "Each priced account balances to integer cents; unknown payouts remain visibly unknown and separate from real or broker-reported money.",
+      "status": "UNTOUCHED",
+      "implementation": "NOT_ASSESSED",
+      "productionWitness": null,
+      "blockers": [],
+      "nextAction": "Inspect current implementation and referenced receipts."
+    },
+    {
+      "id": "NBA-T12",
+      "title": "Witness the penny cohort's first eligible entry",
+      "acceptance": "Both arms mirror the same eligible before-lock source entry once, stakes match the frozen policy, and its later returns are independently checked.",
+      "status": "UNTOUCHED",
+      "implementation": "NOT_ASSESSED",
+      "productionWitness": null,
+      "blockers": [],
+      "nextAction": "Inspect current implementation and referenced receipts."
+    },
+    {
+      "id": "NBA-T13",
+      "title": "Verify the newly released recalibration shadow after outcomes",
+      "acceptance": "A genuine forecast-to-result pair reaches the comparison, with the original registration boundary and model hashes preserved.",
+      "status": "UNTOUCHED",
+      "implementation": "NOT_ASSESSED",
+      "productionWitness": null,
+      "blockers": [],
+      "nextAction": "Inspect current implementation and referenced receipts."
+    },
+    {
+      "id": "NBA-T14",
+      "title": "Connect the four ablation experiments to automatic evidence",
+      "acceptance": "Each of the four studies consumes its own valid forward receipt automatically or reports a specific remaining blocker; historical output is not credited as forward.",
+      "status": "UNTOUCHED",
+      "implementation": "NOT_ASSESSED",
+      "productionWitness": null,
+      "blockers": [],
+      "nextAction": "Inspect current implementation and referenced receipts."
+    },
+    {
+      "id": "NBA-T15",
+      "title": "Resolve the four registered v2 challenger integrations",
+      "acceptance": "Every registration has an evidenced producer/consumer path or a recorded retirement/blocker; none remains RUNNING by label alone.",
+      "status": "UNTOUCHED",
+      "implementation": "NOT_ASSESSED",
+      "productionWitness": null,
+      "blockers": [],
+      "nextAction": "Inspect current implementation and referenced receipts."
+    },
+    {
+      "id": "NBA-T16",
+      "title": "Add opponent-rate and low-minutes forward producers",
+      "acceptance": "Genuine future forecasts are frozen, graded and consumed by the appropriate experiment; live selections remain unchanged.",
+      "status": "UNTOUCHED",
+      "implementation": "NOT_ASSESSED",
+      "productionWitness": null,
+      "blockers": [],
+      "nextAction": "Inspect current implementation and referenced receipts."
+    },
+    {
+      "id": "NBA-T17",
+      "title": "Resolve injury/rotation source scope",
+      "acceptance": "Either an evidenced authorized source contract is selected or the feature is clearly deferred; no invented injury inputs or presumed accuracy gain.",
+      "status": "UNTOUCHED",
+      "implementation": "NOT_ASSESSED",
+      "productionWitness": null,
+      "blockers": [],
+      "nextAction": "Inspect current implementation and referenced receipts."
+    },
+    {
+      "id": "NBA-T18",
+      "title": "Continue the registered forward evaluation gates",
+      "acceptance": "Each model receives its actual protocol verdict after valid evidence accumulates; no threshold is lowered and no promotion is automatic.",
+      "status": "UNTOUCHED",
+      "implementation": "NOT_ASSESSED",
+      "productionWitness": null,
+      "blockers": [],
+      "nextAction": "Inspect current implementation and referenced receipts."
+    },
+    {
+      "id": "NBA-T19",
+      "title": "Turn calibration and error evidence into bounded research",
+      "acceptance": "Any change proposal cites a specific diagnostic and independent evaluation plan; no claim that adding layers or increasing stake improves accuracy.",
+      "status": "UNTOUCHED",
+      "implementation": "NOT_ASSESSED",
+      "productionWitness": null,
+      "blockers": [],
+      "nextAction": "Inspect current implementation and referenced receipts."
+    },
+    {
+      "id": "NBA-T20",
+      "title": "Verify actual scheduled recovery and health reporting",
+      "acceptance": "An actual eligible slate reaches the intended capture/settle path; missed windows, late jobs, blocked entries and safety-brake state are reported accurately.",
+      "status": "UNTOUCHED",
+      "implementation": "NOT_ASSESSED",
+      "productionWitness": null,
+      "blockers": [],
+      "nextAction": "Inspect current implementation and referenced receipts."
+    },
+    {
+      "id": "NBA-T21",
+      "title": "Finish NBA pages, chatbot answers and owner controls",
+      "acceptance": "The same evidence produces consistent answers across pages/chat; actual protected controls and relevant failure states behave as specified.",
+      "status": "UNTOUCHED",
+      "implementation": "NOT_ASSESSED",
+      "productionWitness": null,
+      "blockers": [],
+      "nextAction": "Inspect current implementation and referenced receipts."
+    },
+    {
+      "id": "NBA-T22",
+      "title": "Reconcile old NBA moneyline paper work and current scope",
+      "acceptance": "The old batch has an accurate settled/unknown record and the moneyline track has explicit operational scope; no duplicate collector or unapproved automatic wager path.",
+      "status": "UNTOUCHED",
+      "implementation": "NOT_ASSESSED",
+      "productionWitness": null,
+      "blockers": [],
+      "nextAction": "Inspect current implementation and referenced receipts."
+    },
+    {
+      "id": "NBA-T23",
+      "title": "Close NBA acceptance and stale release records",
+      "acceptance": "One current NBA completion record lists accepted behavior, source coverage, waiting research and every remaining genuine blocker; review T01\u2013T22, full current-source journey and overlapping PRs without repeating completed approvals.",
+      "status": "UNTOUCHED",
+      "implementation": "NOT_ASSESSED",
+      "productionWitness": null,
+      "blockers": [],
+      "nextAction": "Audit the final connected NBA workflow after actionable engineering."
+    }
+  ]
+}
