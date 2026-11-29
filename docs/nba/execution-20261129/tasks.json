@@ -109,9 +109,27 @@
       "implementation": "VERIFIED_IN_TESTS",
       "productionWitness": null,
       "blockers": [
-        "Old opaque provider keys collapsed to NaN; fixed in candidate. Complete stored final summaries now support independent DNP absence checks. Hosted legacy audit still required."
+        "Hosted leg-level reasons for entries 34, 35, 37, 39, 44, 47 need the next read-only verifier run on the continuation PR; no grade is inferred meanwhile."
       ],
-      "nextAction": "Run authorized read-only hosted audit and reconcile all DNP source receipts."
+      "nextAction": "Read the verifier job log for unresolvedLegs on the continuation PR head; classify each of the six entries as source gap, rejected evidence or grading defect.",
+      "findings": {
+        "hostedAt": "2026-11-29T11:31:34.882Z",
+        "run": 46257658072,
+        "entryStates": {
+          "VERIFIED": 41,
+          "SETTLED_BUT_UNGRADED": 6
+        },
+        "settledButUngraded": [
+          34,
+          35,
+          37,
+          39,
+          44,
+          47
+        ],
+        "independentlyVerifiedVoids": 0,
+        "diagnosticGap": "Before 6cb8ae5 a rejected final summary collapsed to NO_BOX_SCORE and the summary listed no leg state."
+      }
     },
     {
       "id": "NBA-T11",
@@ -139,11 +157,25 @@
       "id": "NBA-T13",
       "title": "Verify the newly released recalibration shadow after outcomes",
       "acceptance": "A genuine forecast-to-result pair reaches the comparison, with the original registration boundary and model hashes preserved.",
-      "status": "UNTOUCHED",
-      "implementation": "NOT_ASSESSED",
-      "productionWitness": null,
-      "blockers": [],
-      "nextAction": "Inspect current implementation and referenced receipts."
+      "status": "PARTIAL",
+      "implementation": "VERIFIED_IN_TESTS",
+      "productionWitness": "evidence/hosted-engine-46252983230.json @ 2026-11-29T10:34:51.724Z (research-data report sha256 8b857f7d... re-fetched and matched)",
+      "blockers": [
+        "Stored calibrator/baseline digest on each hosted shadow row is checked by the new read-only audit; its first hosted run is pending on the continuation PR. Research verdict belongs to T18."
+      ],
+      "nextAction": "Read monotoneShadow from the verifier job log; CLEAN with rows>=46 closes the T13 engineering/witness criteria (research acceptance stays T18).",
+      "findings": {
+        "pairs": 46,
+        "dates": 1,
+        "games": 2,
+        "decisions": 5,
+        "refusedAfterLock": 0,
+        "invalidPredictions": 0,
+        "excludedBeforeRegistration": 819,
+        "unpaired": 320,
+        "ungraded": 5,
+        "verdict": "INSUFFICIENT_DATA (46/500 lines, 1/14 dates, 2/50 games, 5/100 decisions)"
+      }
     },
     {
       "id": "NBA-T14",
@@ -250,5 +282,11 @@
       "nextAction": "Audit the final connected NBA workflow after actionable engineering."
     }
   ],
-  "pr": "https://github.com/ang87505-crypto/SportsEdge/pull/244"
+  "pr": "https://github.com/ang87505-crypto/SportsEdge/pull/244",
+  "continuation": {
+    "branch": "claude/stoic-hypatia-c063jk",
+    "basedOn": "ea9b76ce856f3306e738f5ec037c4f5ca5c1a6df",
+    "note": "Session-permitted continuation of PR #244 (fast-forward, history preserved). Successor draft PR follows the first push.",
+    "recovery": "2026-11-29T18:20Z: no remote branch newer than ea9b76c holds NBA work (219 heads checked; only automated research-data/ops-status moved). The previous conversation's \"599 tests, recovered v2 artifacts, low-minutes/v2 producers\" are not on any pushed branch and are recorded as unrecoverable; candidate baseline reproduced 585/0/11 with codeSha256 313141260c5b and disposable PostgreSQL 11/11 with zero skips."
+  }
 }

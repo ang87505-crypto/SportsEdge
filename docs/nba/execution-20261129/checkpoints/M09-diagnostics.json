@@ -1,0 +1,33 @@
+{
+  "milestone": "M09-diagnostics",
+  "tasks": ["NBA-T10", "NBA-T13"],
+  "branch": "claude/stoic-hypatia-c063jk",
+  "codeCommit": "6cb8ae52d2793ce1d8ca23329fcc200967d75a6d",
+  "changedFiles": [
+    "scripts/props-ledger-verify-lib.mjs",
+    "scripts/props-ledger-verify.mjs",
+    "scripts/props-ledger-verify.test.mjs",
+    "scripts/props-pipeline-verify.ts",
+    "src/lib/props/shadow-provenance.ts",
+    "src/lib/props/shadow-provenance.test.mjs",
+    ".github/workflows/props-pipeline-verify.yml"
+  ],
+  "acceptance": {
+    "NBA-T10": "Every settled entry whose legs cannot be independently re-graded lists each unresolved leg with its regrade state, the exact rejected-summary check if any, stored grade revision and evidence availability; no grade is inferred.",
+    "NBA-T13": "Every stored monotone shadow row is checked for frozen calibrator/baseline digests, research-only flag, registration boundary, before-lock timing, baseline link, duplicate line and pick isolation."
+  },
+  "expectedValues": "Independent fixtures: frozen digests copied from the contract text; overtime boundary 240+25 team minutes per extra period (5 periods => 265); rejected evidence stays NO_BOX_SCORE.",
+  "cumulative": {
+    "receipt": "evidence/checkpoint-09-diagnostics.json",
+    "command": "node scripts/nba-regression.mjs docs/nba/execution-20261129/evidence/checkpoint-09-diagnostics.json",
+    "passed": 590, "failed": 0, "skipped": 11,
+    "codeSha256": "0d212d4b8237a63615bd21a67021f19fe5171aa62b2324e311fa0f9972cccf2e",
+    "node": "v24.22.3",
+    "databaseReceipt": "evidence/resume-postgres-ea9b76c.log: scripts/verify-props-sql.sh 8 SQL suites + privileges PASS, DB integration 11 passed 0 skipped; database and capture code unchanged since ea9b76c.",
+    "completedTaskSet": ["NBA-T01"],
+    "coveredComponents": ["T01 coverage reconciliation", "T02 budget preview", "T03 manifest", "T04 verifier", "T07 watch reasons", "T10 DNP opaque keys + rejected-summary reasons", "T13 shadow provenance", "T14 ablation consumption"]
+  },
+  "other": "npx tsc --noEmit: only pre-existing generated-type errors (RouteContext, LayoutProps); eslint clean on changed files.",
+  "hostedWitnessPending": "props-pipeline-verify on the continuation PR (path filter includes the changed verifier files).",
+  "nextTask": "NBA-T02 independent review, then T07-T11 chain; read hosted verifier output once the PR run completes."
+}
