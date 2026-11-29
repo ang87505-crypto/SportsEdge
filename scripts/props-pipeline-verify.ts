@@ -9,6 +9,8 @@ import {writeFileSync} from 'node:fs';
 import {propsStore,propsStoreConfig} from '../src/lib/server/props-store.ts';
 import {verifyPipeline,type Input} from '../src/lib/props/pipeline-verify.ts';
 import {pipelineReportAvailability} from '../src/lib/props/pipeline-report.ts';
+import {verifyShadowProvenance,type ShadowRow} from '../src/lib/props/shadow-provenance.ts';
+import {MONOTONE_SHADOW} from '../src/lib/props/monotone-shadow.ts';
 
 const FROM=(process.env.FROM||'2026-11-07')+'T00:00:00Z';
 if(!/^\d{4}-\d{2}-\d{2}T00:00:00Z$/.test(FROM))throw new Error('FROM must be YYYY-MM-DD');
@@ -52,6 +54,17 @@ const pennyEntries=await optional<Input['pennyEntries'][number]>('props_penny_en
 const pennySettlements=await optional<Input['pennySettlements'][number]>('props_penny_settlements',
  'select=id,penny_entry_id,revision,grade_ids,outcome,multiplier_milli,return_cents,profit_cents,reference_return_cents,reference_profit_cents,recorded_at');
 
+// Research shadow provenance (read-only): every stored challenger row, its frozen digests and its baseline link.
+const shadowRows=await optional<ShadowRow>('props_predictions',
+ 'select=id,observation_id,model_version,predicted_at,data_cutoff,inputs&model_version=eq.'+q(MONOTONE_SHADOW.model));
+const baselineIds=[...new Set(shadowRows.rows.map(r=>Number(r.inputs?.baselinePredictionId)).filter(Number.isSafeInteger))];
+const shadowBaselines:{id:number;observation_id:number;model_version:string}[]=[];
+for(let i=0;i<baselineIds.length;i+=200)shadowBaselines.push(...await read.select<{id:number;observation_id:number;model_version:string}>(
+ 'props_predictions','select=id,observation_id,model_version&id=in.('+baselineIds.slice(i,i+200).join(',')+')&limit=200'));
+const monotoneShadow=shadowRows.state!=='READ'?{status:'BLOCKED',state:shadowRows.state}:
+ verifyShadowProvenance({rows:shadowRows.rows,observations,baselines:shadowBaselines,
+  pickPredictionIds:picks.map(k=>k.prediction_id),results},MONOTONE_SHADOW);
+
 const rawReport={
  databaseHost:propsStoreConfig().host,from:FROM,readOnly:true,
  tableStates:{props_market_views:views.state,props_capture_plans:plans.state,props_captures:claims.state,props_capture_outcomes:claimOutcomes.state,
@@ -61,6 +74,7 @@ const rawReport={
  ...verifyPipeline({nowIso:new Date().toISOString(),observations,predictions,picks,entries,legs,results,settlements,accounts,views:views.rows,
   plans:plans.rows,claims:claims.rows,claimOutcomes:claimOutcomes.rows,runs,pennyCohorts:pennyCohorts.rows,pennyEntries:pennyEntries.rows,
   pennySettlements:pennySettlements.rows}),
+ monotoneShadow,
 };
 const report=pipelineReportAvailability(rawReport,rawReport.tableStates);
 const out=process.argv[2];

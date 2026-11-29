@@ -63,9 +63,22 @@ test('a DNP absent from a complete stored final summary is independently verifie
 });
 test('missing, partial, wrong-game and unfinal summary evidence never manufactures a DNP void',()=>{
  const evidence={eventId:'401999991',athleteId:'999',homeAbbr:'BOS',awayAbbr:'NY',body:completeSummary()};
- const mutations=[e=>e.eventId='401999992',e=>e.body.boxscore.players.pop(),e=>e.body.boxscore.players[0].statistics[0].athletes.pop(),
-  e=>e.body.header.competitions[0].status.type.completed=false,e=>e.body.header.competitions[0].competitors[0].score='101'];
- for(const mutate of mutations){const e=structuredClone(evidence);mutate(e);assert.deepEqual(regradeWithSummary({stat:'points',line:20.5},null,e),{state:'NO_BOX_SCORE'});}
+ // Each rejected summary stays ungraded and names the check it failed; a rejection is never a grade.
+ const mutations=[[e=>e.eventId='401999992','wrong_event'],[e=>e.body.boxscore.players.pop(),'team_players'],
+  [e=>e.body.boxscore.players[0].statistics[0].athletes.pop(),'team_players'],
+  [e=>e.body.header.competitions[0].status.type.completed=false,'not_final'],
+  [e=>e.body.header.competitions[0].competitors[0].score='101','team_points'],
+  [e=>e.body.header.competitions[0].competitors[1].score='1000','team_score'],
+  [e=>e.body.header.competitions[0].status.period=3,'invalid_period'],
+  [e=>{for(const a of e.body.boxscore.players[1].statistics[0].athletes)a.stats[0]='40';},'team_minutes'],
+  [e=>e.homeAbbr='LAL','team_mismatch'],[e=>e.athleteId='','missing_identity']];
+ for(const [mutate,reason] of mutations){const e=structuredClone(evidence);mutate(e);
+  assert.deepEqual(regradeWithSummary({stat:'points',line:20.5},null,e),{state:'NO_BOX_SCORE',summary:reason},reason);}
+ // Overtime adds 25 team minutes per period: a 5-period summary must total 265, so regulation minutes are rejected.
+ const ot=structuredClone(evidence);ot.body.header.competitions[0].status.period=5;
+ assert.deepEqual(regradeWithSummary({stat:'points',line:20.5},null,ot),{state:'NO_BOX_SCORE',summary:'team_minutes'});
+ for(const a of ot.body.boxscore.players.flatMap(t=>t.statistics[0].athletes))a.stats[0]='53';
+ assert.equal(regradeWithSummary({stat:'points',line:20.5},null,ot).outcome,'void_dnp');
  assert.deepEqual(regradeWithSummary({stat:'points',line:20.5},null,null),{state:'NO_BOX_SCORE'});
  const played=regradeWithSummary({stat:'points',line:20.5},null,{...evidence,athleteId:'100'});
  assert.equal(played.outcome,'less');assert.equal(played.actual,20);

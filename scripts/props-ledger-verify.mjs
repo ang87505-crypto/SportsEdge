@@ -77,6 +77,11 @@ out.entries=entries.map(e=>{
    boxScore:game?{source:game.source,status:game.game_status,dnp:game.did_not_play,minutes:game.minutes===null?null:Number(game.minutes),
     points:game.points,rebounds:game.rebounds,assists:game.assists,retrievedAt:game.retrieved_at,revision:game.revision}:null,
    regrade:rg,voidEvidence:rg.evidence&&raw?{rawResponseId:raw.id,receivedAt:raw.received_at,method:rg.evidence}:null,
+   // What independent evidence existed for this leg (identifiers only): explains an ungraded leg without trusting its stored grade.
+   evidence:{linked:!!link,espnEventId:link?.espn_event_id??null,playerGameId:res?.player_game_id??null,
+    summariesFetched:!!(link&&voidEvents.includes(link.espn_event_id)),
+    summariesStored:link&&voidEvents.includes(link.espn_event_id)?storedSummaries.filter(r=>r.external_id===link.espn_event_id).length:null,
+    summaryInGradeWindow:!!raw},
    leg:rg.state==='graded'&&p?.side?legOf(p.side,rg.outcome):null};
  });
  const s=settlements.get(Number(e.id))??null;
