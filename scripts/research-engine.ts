@@ -30,7 +30,7 @@ import {sportsDrift} from '../src/lib/lab/engine/drift.ts';
 import {sportsAlarms,ALARM_POLICY,type Coverage} from '../src/lib/lab/engine/alarms.ts';
 import {evidenceCoverage} from '../src/lib/lab/engine/evidence.ts';
 import {stockResearchResults} from '../src/lib/lab/engine/stock-research.ts';
-import {propsResearchResult,propsResearchFilename,verifyPropsResearchEvidence,PROPS_RESEARCH_DIRECTORY,PROPS_RESEARCH_FILE} from '../src/lib/lab/engine/props-research.ts';
+import {propsResearchResult,propsResearchV2Results,propsResearchFilename,verifyPropsResearchEvidence,PROPS_RESEARCH_DIRECTORY,PROPS_RESEARCH_FILE} from '../src/lib/lab/engine/props-research.ts';
 import {sportsAblationResults,type AblationInput} from '../src/lib/lab/engine/sports-ablation.ts';
 import {SPORTS_ABLATION_SPEC} from '../src/lib/lab/sports/spec.ts';
 
@@ -211,7 +211,19 @@ try{
      reg=r.registry;applied={id:e.id,from:e.status,to:n.to,changed:r.changed,observations:x.result.observations};
     }
    }
-   (report.domains as Record<string,unknown>).propsResearch={state:'CONNECTED',asOf:evidence.asOf,runId:evidence.runId,
+   // v2 challengers (registered baseline `recal`): each variant receives only its own result from the same rows.
+   const v2Applied:unknown[]=[];
+   for(const y of propsResearchV2Results(evidence,now)){
+    const ex=reg.experiments.find(z=>z.id===y.experimentId);
+    if(!ex){v2Applied.push({id:y.experimentId,skipped:'NOT_REGISTERED'});continue;}
+    if(ex.baseline!==y.baseline)throw Error('PROPS_RESEARCH_V2_BASELINE_MISMATCH');
+    fedByProducer.add(ex.id);
+    if(ex.status==='REJECTED'||ex.status==='FAILED'){v2Applied.push({id:ex.id,skipped:'TERMINAL_'+ex.status});continue;}
+    const n=nextStatus(ex,y.result);
+    const r=advance(reg,ex.id,n.to,n.reason,now,fingerprint({format:'props-research-v2-v1',result:y.result}),y.result,y.result.disposition);
+    reg=r.registry;v2Applied.push({id:ex.id,from:ex.status,to:n.to,changed:r.changed,observations:y.result.observations});
+   }
+   (report.domains as Record<string,unknown>).propsResearch={state:'CONNECTED',asOf:evidence.asOf,runId:evidence.runId,v2Applied,
     sourceCommit:evidence.sourceCommit,file,applied};
   }else (report.domains as Record<string,unknown>).propsResearch={state:'PENDING_FIRST_RECEIPT'};
  }

@@ -12,7 +12,8 @@ export type ResearchRaw={nowIso:string;windowStart:string;control:{state:string;
  observations:{id:number;platform:Platform;provider_event_id:string;home_team:string;away_team:string;lock_at:string;
   player_name:string;stat:Stat;line:number;provider_last_update:string;ingested_at:string;recorded_at:string}[];
  predictions:{id:number;observation_id:number;model_version:string;status:string;athlete_id:string|null;
-  p_more:number|null;p_less:number|null;p_tie:number|null;data_cutoff:string;predicted_at:string;mean?:number|null;reason?:string|null}[];
+  p_more:number|null;p_less:number|null;p_tie:number|null;data_cutoff:string;predicted_at:string;mean?:number|null;reason?:string|null;
+  inputs?:{games?:unknown;expMinutes?:unknown;sdMinutes?:unknown}|null}[];
  picks:{id:number;prediction_id:number;selection_version:string;status:string;side:'more'|'less'|null;reason?:string;decided_at?:string}[];
  results:{observation_id:number;revision:number;outcome:string;actual:number|null;graded_at:string}[];
  entryLegs:{entry_id:number;pick_id:number}[]};
@@ -76,7 +77,7 @@ export function pairedInterval(rows:EvaluationRow[],replicates=1000,seed=2026110
  * terms): first archived forecast per exact line, saved before its forecast, ingested before lock and at/after `forwardStartsAt`, final result
  * graded after lock and consistent with the box-score actual. `candidateOf` maps the baseline forecast to the candidate.
  */
-function forwardRows(r:ResearchRaw,now:number,forwardStartsAt:string,
+export function forwardRows(r:ResearchRaw,now:number,forwardStartsAt:string,
  candidateOf:(base:Probabilities,o:ResearchRaw['observations'][number],p:ResearchRaw['predictions'][number])=>Probabilities){
  const prediction=new Map(r.predictions.filter(p=>p.model_version===MODEL_VERSION).map(p=>[p.observation_id,p]));
  const pick=new Map(r.picks.filter(p=>p.selection_version===SELECTION_VERSION).map(p=>[p.prediction_id,p]));

@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {dirname} from 'node:path';
 import {spawnSync,execFileSync} from 'node:child_process';
 
-const patterns=['src/lib/props/*.test.mjs','src/lib/lab/*.test.mjs','src/lib/lab/engine/*.test.mjs',
+const patterns=['src/lib/props/*.test.mjs','src/lib/lab/*.test.mjs','src/lib/lab/engine/*.test.mjs','src/lib/lab/sports/*.test.mjs',
  'src/lib/server/props-*.test.mjs','src/lib/server/lab-sports-worker.test.mjs','src/lib/server/penny-paper-worker.test.mjs',
  'scripts/props-*.test.mjs','scripts/experiment-manifest.test.mjs','scripts/forward-paper-studies.test.mjs',
  'src/lib/server/forward-study-readiness.test.mjs','src/lib/server/assistant-handler.test.mjs',
