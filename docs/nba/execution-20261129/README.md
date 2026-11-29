@@ -33,3 +33,10 @@ No odds requests, account actions, or model changes were made to reproduce it.
 The latest morning report will identify engineering versus production evidence
 and future-event dependencies. This file does not authorize a frozen-rule
 change, paid access, real-money action, or bypass of a release gate.
+
+## Continuation 2026-11-29 (session branch)
+
+Continued on `claude/stoic-hypatia-c063jk` (draft PR #245) from `ea9b76c`, history preserved. Read
+[OWNER_RETURN_REPORT.md](OWNER_RETURN_REPORT.md) first, then `tasks.json` (split implementation/operational/research
+states) and `decisions/`. Hosted read-only evidence from PR #245 runs is in `evidence/hosted-pr245-*.json`.
+Node 24 must be first on PATH (`/opt/node24/bin`); the cumulative runner now also includes `src/lib/lab/sports` tests.
