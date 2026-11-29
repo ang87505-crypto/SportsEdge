@@ -68,6 +68,8 @@ Claude took over as primary SportsEdge agent while GPT's credits were exhausted.
    - Tick logs for Nov 14 (both games), Nov 19, Nov 21 and Nov 24 show every in-window tick deferring the primary with **`DAILY_CAP`**.
    - Mechanism: the planner sizes 2 games per slate from the per-day budget (7 credits at 3 credits per game). The cap is a **rolling** 24 h window, so the previous slate's evening capture is still counted when today's earlier window opens. Both windows can close before credits free up.
    - Effect: slates 11-14 (0/2), 11-19 (1/2) and 11-24 (1/2) were short. Other days recovered through `late_addition` replacements.
+   - **Observed live again on Nov 28.** Tick 46180424393 had `budgetBefore.used24h: 3`, from the Nov 27 23:38Z capture. It captured one game for 3 credits, then deferred the second selected game (`a05c2950…`) with `DAILY_CAP`. That game was never claimed (verifier rerun: 11 of 41 selected games never claimed).
+   - With one game captured, the entry builder made **no entry** (`TOO_FEW_DISTINCT_GAMES`). So this budget interaction also starves the $5 accounts and the penny cohort, not just data collection.
    - Draft #225 fixes only the *display* of such misses.
    - **Proposal for the owner** (changes frozen `capture-plan.ts`, needs approval; spend unchanged):
      - before selecting, have the planner check that the rolling-window credits free by each game's window close cover it;
@@ -82,7 +84,11 @@ Claude took over as primary SportsEdge agent while GPT's credits were exhausted.
 
 ### Still pending from the #216 release (step 5; never backfill)
 
-- (a) `summary.predictions.monotoneShadow.status=OK` with `written>0` after the next collect, and `props-nb-monotone-cal-v1` rows with `predicted_at < lock_at`. No collect has run since the merge; the first is expected tonight.
+- (a) **Done (00:35Z Nov 29 follow-up).** Capture tick [46180424393](https://github.com/ang87505-crypto/SportsEdge/actions/runs/46180424393) (19:17Z, run 314) stored Orlando @ Washington, with 34 lines (27 PrizePicks, 7 Pick6). Its summary shows `monotoneShadow: {model: props-nb-monotone-cal-v1, status: OK, written: 34, skipped: 0, refused: 0, unknown: 0}`. Verifier rerun [46207263448](https://github.com/ang87505-crypto/SportsEdge/actions/runs/46207263448) covers 3,628 predictions, including the shadow rows. Results:
+  - **0** predictions at or after lock, 0 decisions after lock, 0 cutoffs after prediction;
+  - pick rule 1,299/1,299 match; coverage 267/267;
+  - entries and settlements unchanged and clean;
+  - penny registered, 0 entries, 0 mismatches.
 - (b) **Done (11:06Z follow-up).** The first Forward paper studies **record** run on main was [46122044646](https://github.com/ang87505-crypto/SportsEdge/actions/runs/46122044646) (07:37Z, after capture tick 46122027075, `NOTHING_DUE`). It reported `status: OK` and registered `penny-paper-entry-v1` at 2026-11-28 07:37:37Z, with policy sha `0b79bd54…` matching the SQL check. The next record run, [46135785013](https://github.com/ang87505-crypto/SportsEdge/actions/runs/46135785013) (after settle cycle 46135703633, `COMPLETED`), is also `status: OK`:
   - `paidRequests: 0`, `brokerRequests: 0`;
   - penny 0 source entries (no entry has been made since registration, and none is backfilled), both arms at $500.00;
@@ -92,7 +98,8 @@ Claude took over as primary SportsEdge agent while GPT's credits were exhausted.
   - pick rule 1,236/1,236 match; coverage 257/257;
   - `penny.registered:true`, 0 entries, 0 mismatches;
   - the only issue is still the 10 `DAILY_CAP` misses (finding 5).
-- (c) The engine adds `props-nb-monotone-cal-v1-real-lines`.
+- (c) **Done.** Research engine run [46206843609](https://github.com/ang87505-crypto/SportsEdge/actions/runs/46206843609) (00:32Z) evaluates `props-nb-monotone-cal-v1-real-lines` → `INSUFFICIENT_DATA`, with `changed:false` and `registryChanged:false`. Nothing was promoted.
+- **Penny cohort has no entries yet, for a known reason.** No source entry has been created since registration. The Nov 28 tick could not build an entry: PrizePicks had `TOO_FEW_DISTINCT_GAMES`, with only one game captured, and Pick6 had `PICKS_TOO_CLOSE_TO_LOCK`. See finding 5.
 - How to check: rerun the Props pipeline verify (#241, or `workflow_dispatch` after merge). Then check `penny.registered`, and that `penny.mismatches` is 0 once entries exist.
 
 ## Phase 2: Kalshi weather (evidence branch + docs, read-only)
