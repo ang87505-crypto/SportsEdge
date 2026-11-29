@@ -1,0 +1,31 @@
+{
+  "taskId": "NBA-T01",
+  "status": "VERIFIED",
+  "sourceCommit": "449adb22f421c2bb8aa40ae49e242bfa8048d6ec",
+  "at": "2026-11-29T11:30:37.726194+00:00",
+  "pr": 244,
+  "changedFiles": [
+    "src/lib/props/capture-coverage.ts",
+    "src/lib/props/pipeline-verify.ts",
+    "scripts/props-pipeline-verify.ts",
+    ".github/workflows/props-pipeline-verify.yml"
+  ],
+  "acceptance": "Every missing past selection has an evidenced reason; future scheduled selections are excluded from missed-game counts.",
+  "evidence": {
+    "receipt": "evidence/hosted-candidate-pipeline.json",
+    "observed": "All 11 historical misses attributed to completed in-window event-specific DAILY_CAP receipts; zero unexplained; two future selections excluded; later slate recoveries listed."
+  },
+  "cumulative": {
+    "receipt": "evidence/checkpoint-08-task01.json",
+    "passed": 585,
+    "failed": 0,
+    "skipped": 11,
+    "codeSha256": "313141260c5b7769d502c4859ea4c95e53acd2cb675d2ba57fe38443e9b5cf21",
+    "completedTaskSet": [
+      "NBA-T01"
+    ],
+    "databaseReceipt": "evidence/baseline-postgres.log (11 passed, zero skips, unchanged database/capture code)"
+  },
+  "blockers": [],
+  "nextTask": "NBA-T02 (candidate proposal prepared; frozen-protocol/release and genuine capture witness remain)"
+}

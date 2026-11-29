@@ -133,6 +133,8 @@ out.lossAnalysis={graded:rows.length,note:'Small, correlated sample (legs share 
 for(const t of Object.values(tally)){t.hitRate=t.graded?t.hits/t.graded:null;t.brier=t.graded?t.brierSum/t.graded:null;delete t.brierSum;
  for(const m of [t.byStat,t.bySide])for(const b of Object.values(m)){b.hitRate=b.hits/b.graded;b.meanP=b.meanP/b.graded;}}
 out.pickRecord=tally;
+out.accounting=identities;
+out.status=out.entries.every(e=>e.audit.state==='VERIFIED')&&Object.values(identities).every(i=>i.identityHolds&&!i.problems.length)?'CLEAN':'ISSUES';
 if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify(out,null,1));
 // Compact report (the full JSON goes to the file): one line per run, entry and leg.
 const L=[];const $=c=>c===null||c===undefined?'n/a':(c<0?'-':'')+'$'+(Math.abs(c)/100).toFixed(2);

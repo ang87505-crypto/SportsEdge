@@ -7,13 +7,11 @@
       "id": "NBA-T01",
       "title": "Reconcile available, selected and captured games",
       "acceptance": "Every missing past selection has an evidenced reason; future scheduled selections are excluded from missed-game counts.",
-      "status": "PARTIAL",
-      "implementation": "IMPLEMENTED_IN_CANDIDATE",
-      "productionWitness": null,
-      "blockers": [
-        "Need the new expanded hosted coverage receipt to attribute all 11 historical misses individually."
-      ],
-      "nextAction": "Read PR #244 pipeline artifact after its exact-head CI."
+      "status": "VERIFIED",
+      "implementation": "OBSERVED_HOSTED_READ_ONLY",
+      "productionWitness": "evidence/hosted-candidate-pipeline.json @ 2026-11-29T11:22:55.963Z",
+      "blockers": [],
+      "nextAction": "NBA-T02: review the frozen capture protocol before activating the budget-feasible proposal."
     },
     {
       "id": "NBA-T02",
