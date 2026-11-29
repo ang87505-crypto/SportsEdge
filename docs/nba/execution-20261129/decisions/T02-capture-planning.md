@@ -41,3 +41,13 @@ No option increases spending; none can provide all-game coverage (6 games/slate 
 3. Freeze-manifest update reviewed through the existing process (T03), after the stock-gate freeze is lifted.
 4. Witness: the first genuine slate following prior-evening spend where v2 plans a feasible set and every selected primary
    is captured without `DAILY_CAP` (read-only pipeline verifier receipt).
+
+## Related finding (NBA-T12, hosted 2026-11-29)
+
+Since the penny cohort registered (2026-11-28 07:37 UTC) no source entry has formed, so the penny cohort has nothing to
+mirror. Stored run summaries show why: the two selected games of each slate are captured in different early/late arm
+runs, so each run sees eligible picks from only one game (`TOO_FEW_DISTINCT_GAMES`, PrizePicks 5 and 10 eligible picks
+in runs 314 and 319), and one Pick6 run had only picks too close to lock. Entries require two different games before the
+first lock. This is an interaction of frozen capture-arm timing and frozen entry rules, not a code defect. Any capture-v2
+option should state whether it intends selected games of a slate to be captured in the same run (which would let
+entries form) or keep the arm study as is (entries stay rare). Evidence: `evidence/hosted-pr245-7392644-entry-formation.json`.
