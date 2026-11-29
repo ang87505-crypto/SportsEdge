@@ -59,7 +59,20 @@ const completeSummary=()=>({header:{id:'401999991',competitions:[{id:'401999991'
   athletes:Array.from({length:5},(_,i)=>({athlete:{id:String(100+t*10+i),displayName:'Synthetic '+t+' '+i},didNotPlay:false,stats:['48','20','5','4']}))}]}))}});
 test('a DNP absent from a complete stored final summary is independently verified without trusting the stored grade',()=>{
  const evidence={eventId:'401999991',athleteId:'999',homeAbbr:'BOS',awayAbbr:'NY',body:completeSummary()};
- assert.deepEqual(regradeWithSummary({stat:'points',line:20.5},null,evidence),{state:'graded',outcome:'void_dnp',actual:null,evidence:'complete_final_summary_absence'});
+ assert.deepEqual(regradeWithSummary({stat:'points',line:20.5},null,evidence),{state:'graded',outcome:'void_dnp',actual:null,evidence:'complete_final_summary_absence',periods:4,periodSource:'header'});
+ // ESPN summary headers can omit the period: absence is then proven only if BOTH teams' minutes match the same total.
+ const noPeriod=structuredClone(evidence);delete noPeriod.body.header.competitions[0].status.period;
+ assert.deepEqual(regradeWithSummary({stat:'points',line:20.5},null,noPeriod),
+  {state:'graded',outcome:'void_dnp',actual:null,evidence:'complete_final_summary_absence',periods:4,periodSource:'team_minutes'});
+ const otNoPeriod=structuredClone(noPeriod);
+ for(const a of otNoPeriod.body.boxscore.players.flatMap(t=>t.statistics[0].athletes))a.stats[0]='53'; // 5 x 53 = 265 = one overtime
+ assert.equal(regradeWithSummary({stat:'points',line:20.5},null,otNoPeriod).periods,5);
+ const mixed=structuredClone(otNoPeriod);for(const a of mixed.body.boxscore.players[0].statistics[0].athletes)a.stats[0]='48'; // 240 vs 265
+ assert.deepEqual(regradeWithSummary({stat:'points',line:20.5},null,mixed),{state:'NO_BOX_SCORE',summary:'team_minutes'});
+ const offGrid=structuredClone(noPeriod);for(const t of offGrid.body.boxscore.players)for(const a of t.statistics[0].athletes)a.stats[0]='50'; // 250
+ assert.deepEqual(regradeWithSummary({stat:'points',line:20.5},null,offGrid),{state:'NO_BOX_SCORE',summary:'team_minutes'});
+ for(const bad of ['4',null,3,21,4.5]){const e=structuredClone(evidence);e.body.header.competitions[0].status.period=bad;
+  assert.deepEqual(regradeWithSummary({stat:'points',line:20.5},null,e),{state:'NO_BOX_SCORE',summary:'invalid_period'},String(bad));}
 });
 test('missing, partial, wrong-game and unfinal summary evidence never manufactures a DNP void',()=>{
  const evidence={eventId:'401999991',athleteId:'999',homeAbbr:'BOS',awayAbbr:'NY',body:completeSummary()};

@@ -76,12 +76,15 @@ out.entries=entries.map(e=>{
    stored:res?{outcome:res.outcome,actual:res.actual===null?null:Number(res.actual),revision:res.revision,gradedAt:res.graded_at}:null,
    boxScore:game?{source:game.source,status:game.game_status,dnp:game.did_not_play,minutes:game.minutes===null?null:Number(game.minutes),
     points:game.points,rebounds:game.rebounds,assists:game.assists,retrievedAt:game.retrieved_at,revision:game.revision}:null,
-   regrade:rg,voidEvidence:rg.evidence&&raw?{rawResponseId:raw.id,receivedAt:raw.received_at,method:rg.evidence}:null,
+   regrade:rg,voidEvidence:rg.evidence&&raw?{rawResponseId:raw.id,receivedAt:raw.received_at,method:rg.evidence,periods:rg.periods,periodSource:rg.periodSource}:null,
    // What independent evidence existed for this leg (identifiers only): explains an ungraded leg without trusting its stored grade.
    evidence:{linked:!!link,espnEventId:link?.espn_event_id??null,playerGameId:res?.player_game_id??null,
     summariesFetched:!!(link&&voidEvents.includes(link.espn_event_id)),
     summariesStored:link&&voidEvents.includes(link.espn_event_id)?storedSummaries.filter(r=>r.external_id===link.espn_event_id).length:null,
-    summaryInGradeWindow:!!raw},
+    summaryInGradeWindow:!!raw,
+    // Shape only (key names and a type), never values: shows which completeness inputs the stored summary carries.
+    summaryStatusKeys:raw?Object.keys(raw.body?.header?.competitions?.[0]?.status??{}).sort():null,
+    summaryPeriodType:raw?typeof raw.body?.header?.competitions?.[0]?.status?.period:null},
    leg:rg.state==='graded'&&p?.side?legOf(p.side,rg.outcome):null};
  });
  const s=settlements.get(Number(e.id))??null;

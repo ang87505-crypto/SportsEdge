@@ -32,19 +32,24 @@ export function regradeWithSummary(obs,game,evidence){
  if(summary.status!=='final')return rejected('not_final');
  if(summary.rejectedRows)return rejected('rejected_rows');
  if(summary.homeAbbr!==homeAbbr||summary.awayAbbr!==awayAbbr)return rejected('team_mismatch');
- if(!Number.isSafeInteger(period)||period<4||period>20)return rejected('invalid_period');
- const expectedMinutes=240+25*(period-4);
+ // ESPN summary headers may omit the period (scoreboard payloads carry it). A present period must be valid; an absent
+ // one is replaced by a stricter consistency proof: both teams' minute totals must match the SAME 240+25k total.
+ if(period!==undefined&&(!Number.isSafeInteger(period)||period<4||period>20))return rejected('invalid_period');
+ const totals=[];
  for(const team of [homeAbbr,awayAbbr]){
   const players=summary.players.filter(p=>p.teamAbbr===team&&!p.didNotPlay);
   const raw=comp.competitors?.find(c=>c.team?.abbreviation===team),score=raw?.score;
   if(players.length<5)return rejected('team_players');
   if(typeof score!=='string'||!/^\d{1,3}$/.test(score))return rejected('team_score');
   if(players.reduce((n,p)=>n+p.points,0)!==Number(score))return rejected('team_points');
-  if(Math.abs(players.reduce((n,p)=>n+p.minutes,0)-expectedMinutes)>5)return rejected('team_minutes');
+  totals.push(players.reduce((n,p)=>n+p.minutes,0));
  }
+ const periodsOf=m=>{const k=Math.round((m-240)/25);return k>=0&&k<=16&&Math.abs(m-(240+25*k))<=5?4+k:null;};
+ const periods=period!==undefined?period:periodsOf(totals[0]);
+ if(periods===null||totals.some(m=>Math.abs(m-(240+25*(periods-4)))>5))return rejected('team_minutes');
  const player=summary.players.find(p=>p.athleteId===athleteId);
  if(player)return regrade(obs,{game_status:'final',did_not_play:player.didNotPlay,points:player.points,rebounds:player.rebounds,assists:player.assists});
- return {state:'graded',outcome:'void_dnp',actual:null,evidence:'complete_final_summary_absence'};
+ return {state:'graded',outcome:'void_dnp',actual:null,evidence:'complete_final_summary_absence',periods,periodSource:period!==undefined?'header':'team_minutes'};
 }
 export const legOf=(side,outcome)=>outcome==='more'||outcome==='less'?(outcome===side?'win':'loss'):'void';
 

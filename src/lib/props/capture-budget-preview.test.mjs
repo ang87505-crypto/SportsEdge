@@ -36,3 +36,32 @@ test('a newly proposed earlier request must not overbook a request already sched
  const charges=[...input.charges.map(q=>({...q,at:'2026-11-27T23:20:00Z'})),...r.scheduled];
  for(const row of r.scheduled){const t=Date.parse(row.at);assert.ok(charges.filter(q=>Date.parse(q.at)<=t&&Date.parse(q.at)>t-86400000).reduce((n,q)=>n+q.credits,0)<=7);}
 });
+// Independent oracle: the live SQL rule counts a reservation while reserved_at > now - interval (strict), see
+// props_v1.sql props_budget_state. Written here from that SQL text, not from the module under test.
+const sqlUsed=(charges,t,windowMs)=>charges.filter(q=>Date.parse(q.at)<=t&&Date.parse(q.at)>t-windowMs).reduce((n,q)=>n+q.credits,0);
+test('every proposed call is affordable under the SQL rolling rule at its own time and at every later booked call',()=>{
+ let seed=20261129;const rnd=()=>(seed=(seed*1103515245+12345)%2147483648)/2147483648;
+ const now=Date.parse('2026-11-28T12:00:00Z'),H=3600_000;
+ for(let run=0;run<300;run++){
+  const charges=Array.from({length:Math.floor(rnd()*4)},()=>({at:new Date(now-Math.floor(rnd()*40)*H-Math.floor(rnd()*60)*60_000).toISOString(),credits:3}));
+  const candidates=Array.from({length:1+Math.floor(rnd()*5)},(_,i)=>{const from=now+Math.floor(rnd()*30)*H;
+   return c('g'+i,new Date(from).toISOString(),new Date(from+(1+Math.floor(rnd()*6))*H).toISOString());});
+  const r=scheduleCapturePrimaries({nowIso:new Date(now).toISOString(),policy:BUDGET_POLICY_V2,providerRemaining:null,charges,candidates});
+  assert.equal(r.scheduled.length+r.infeasible.length,candidates.length);
+  const all=[...charges,...r.scheduled];
+  for(const s of all.filter(q=>Date.parse(q.at)>=now)){
+   const t=Date.parse(s.at);
+   assert.ok(sqlUsed(all,t,86400_000)<=BUDGET_POLICY_V2.dailyCredits,`run ${run}: daily cap at ${s.at}`);
+   assert.ok(sqlUsed(all,t,30*86400_000)<=BUDGET_POLICY_V2.monthlyCredits,`run ${run}: monthly cap at ${s.at}`);
+  }
+  for(const s of r.scheduled){const w=candidates.find(x=>x.eventId===s.eventId).windows[0];
+   assert.ok(Date.parse(s.at)>=Date.parse(w.from)&&Date.parse(s.at)<Date.parse(w.to)&&Date.parse(s.at)>=now,`run ${run}: inside window`);}
+ }
+});
+test('a reservation exactly 24 h old no longer counts under SQL; the preview waits 1 ms longer (conservative, never early)',()=>{
+ const at='2026-11-27T12:00:00Z',t=Date.parse(at)+86400_000;
+ assert.equal(sqlUsed([{at,credits:7}],t,86400_000),0);
+ const r=scheduleCapturePrimaries({nowIso:'2026-11-28T11:00:00Z',policy:BUDGET_POLICY_V2,providerRemaining:null,
+  charges:[{at,credits:7}],candidates:[c('g','2026-11-28T11:00:00Z','2026-11-28T13:00:00Z')]});
+ assert.deepEqual(r.scheduled,[{eventId:'g',at:'2026-11-28T12:00:00.001Z',credits:3}]);
+});
