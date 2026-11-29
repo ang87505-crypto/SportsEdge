@@ -52,8 +52,9 @@ jobs:
           appendFileSync(process.env.GITHUB_STEP_SUMMARY,
             `## NBA pipeline: ${r.status}\n\nA successful diagnostic job is not a clean-ledger verdict.\n\n`+
             '```json\n'+JSON.stringify({status:r.status,verificationComplete:r.verificationComplete,
-              issueCounts:r.issueCounts,unavailable:r.unavailable,capture:r.captureReconciliation,monotoneShadow:r.monotoneShadow},null,2)+'\n```\n');
+              issueCounts:r.issueCounts,unavailable:r.unavailable,capture:r.captureReconciliation,monotoneShadow:r.monotoneShadow,tipoff:r.tipoff},null,2)+'\n```\n');
           if(r.status!=='CLEAN')console.log('::warning::NBA pipeline findings require review; see the diagnostic summary.');
+          if(r.tipoff?.status!=='CLEAN')console.log('::warning::Verified tip-off chronology is '+r.tipoff?.status+'; see the diagnostic summary.');
           if(r.monotoneShadow?.status!=='CLEAN')console.log('::warning::Research shadow provenance is '+r.monotoneShadow?.status+'; see the diagnostic summary.');
           JS
       - name: Reconcile entries, DNP source evidence and virtual cents (read-only)

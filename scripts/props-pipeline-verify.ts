@@ -11,6 +11,7 @@ import {verifyPipeline,type Input} from '../src/lib/props/pipeline-verify.ts';
 import {pipelineReportAvailability} from '../src/lib/props/pipeline-report.ts';
 import {verifyShadowProvenance,type ShadowRow} from '../src/lib/props/shadow-provenance.ts';
 import {MONOTONE_SHADOW} from '../src/lib/props/monotone-shadow.ts';
+import {verifyTipoffChronology,type TipLink} from '../src/lib/props/tipoff-chronology.ts';
 
 const FROM=(process.env.FROM||'2026-11-07')+'T00:00:00Z';
 if(!/^\d{4}-\d{2}-\d{2}T00:00:00Z$/.test(FROM))throw new Error('FROM must be YYYY-MM-DD');
@@ -64,6 +65,10 @@ for(let i=0;i<baselineIds.length;i+=200)shadowBaselines.push(...await read.selec
 const monotoneShadow=shadowRows.state!=='READ'?{status:'BLOCKED',state:shadowRows.state}:
  verifyShadowProvenance({rows:shadowRows.rows,observations,baselines:shadowBaselines,
   pickPredictionIds:picks.map(k=>k.prediction_id),results},MONOTONE_SHADOW);
+// Verified tip-off chronology (read-only): official starts linked at grading versus every stored decision.
+const tipLinks=await optional<TipLink>('props_game_links','select=provider_event_id,espn_event_id,provider_start,espn_start','provider_event_id');
+const tipoff=tipLinks.state!=='READ'?{status:'BLOCKED',state:tipLinks.state}:
+ verifyTipoffChronology({links:tipLinks.rows,observations,predictions,picks,entries,legs});
 
 const rawReport={
  databaseHost:propsStoreConfig().host,from:FROM,readOnly:true,
@@ -75,6 +80,7 @@ const rawReport={
   plans:plans.rows,claims:claims.rows,claimOutcomes:claimOutcomes.rows,runs,pennyCohorts:pennyCohorts.rows,pennyEntries:pennyEntries.rows,
   pennySettlements:pennySettlements.rows}),
  monotoneShadow,
+ tipoff,
 };
 const report=pipelineReportAvailability(rawReport,rawReport.tableStates);
 const out=process.argv[2];
