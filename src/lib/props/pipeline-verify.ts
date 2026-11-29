@@ -11,6 +11,7 @@ import {SELECTION_VERSION_V2,OBSERVATION_RULES,MODEL_VERSION} from './contract.t
 import {playerKey} from './identity.ts';
 import {pennyJointPpm,pennyReturnCents} from '../lab/penny-paper.ts';
 import type {MarketView} from './market.ts';
+import {captureCoverage,type CoveragePlan} from './capture-coverage.ts';
 
 export type Obs={id:number;run_id:number;platform:string;provider_event_id:string;player_name:string;stat:string;line:number|string;
  lock_at:string;commence_time:string;provider_last_update:string;ingested_at:string};
@@ -23,10 +24,10 @@ export type Result={id:number;observation_id:number;revision:number;outcome:stri
 export type Settle={entry_id:number;outcome:string;settled_at:string};
 export type Account={id:number;slug:string;platform:string;selection_version:string};
 export type View={observation_id:number;run_id:number;flags:string[]|null};
-export type Plan={id:number;slate_date:string;provider_event_id:string;selected:boolean;commence_time:string;planned_at:string};
+export type Plan=CoveragePlan&{planned_at:string};
 export type Claim={id:number;plan_id:number;run_id:number;provider_event_id:string;capture_key:string;claimed_at:string};
 export type ClaimOutcome={capture_id:number;outcome:string;dfs_lines:number|null;minutes_to_tip:number|string|null};
-export type Run={id:number;kind:string;slot_key:string;status:string;outcome:string;started_at:string;start_delay_seconds:number|null};
+export type Run={id:number;kind:string;slot_key:string;status:string;outcome:string;started_at:string;start_delay_seconds:number|null;summary?:Record<string,unknown>|null};
 export type PennyEntry={id:number;source_entry_id:number;probability_ppm:number|null;payout_multiplier_milli:number|null;stake_cents:number;
  reference_stake_cents:number;reason:string;recorded_at:string;lock_at:string;inputs:{availableCents?:number;usedTodayCents?:number;
  referenceAvailableCents?:number;referenceUsedTodayCents?:number;legs?:{probability:number|string;side:string;pick_id:number}[]}};
@@ -249,6 +250,8 @@ export function verifyPipeline(x:Input){
   entries,
   settlement:{...settlement,overdueGrades:overdueGrades.length,overdueByEvent},
   capture:{...capture,minutesToTip:dist(capture.minutesToTip)},
+  captureReconciliation:captureCoverage({nowIso:x.nowIso,plans:x.plans,observations:x.observations,
+   claims:x.claims,outcomes:x.claimOutcomes,runs:x.runs}),
   quotes:{ageMinutes:dist(quoteAge),ingestToLockMinutes:dist(ingestToLock),olderThan60Min:staleQuotes},
   runs,
   penny,

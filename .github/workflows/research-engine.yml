@@ -4,7 +4,7 @@ name: Research engine (AI 2.0)
 on:
   workflow_dispatch:
   workflow_run:
-    workflows: ['NBA props paper cycle', 'NBA props research receipts']
+    workflows: ['NBA props paper cycle', 'NBA props research receipts', 'Forward paper studies']
     types: [completed]
     branches: [main]
   schedule:
@@ -63,7 +63,7 @@ jobs:
         run: |
           set -o pipefail
           node --experimental-strip-types --no-warnings scripts/research-engine.ts --registry research/engine/registry.json \
-            --out "$RUNNER_TEMP/engine" --state "$RUNNER_TEMP/engine" --sports-ledger --evaluate-forward \
+            --out "$RUNNER_TEMP/engine" --state "$RUNNER_TEMP/engine" --sports-ledger --evaluate-forward --sports-ablation \
             --props-research research-data \
             $( [ -d research-data/kalshi-independent/nyc-weather/multisource-v1 ] && echo --weather-forward research-data/kalshi-independent/nyc-weather/multisource-v1 ) \
             $( [ -f research-data/summary.json ] && echo --stock-research research-data/summary.json ) | tee -a "$GITHUB_STEP_SUMMARY"

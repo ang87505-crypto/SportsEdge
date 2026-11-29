@@ -23,6 +23,25 @@ const raw=(observations,predictions,results=[])=>({
  observations,predictions,results,picks:[],entryLegs:[]
 });
 
+test('watch rows expose original skipped and unscorable reasons without turning watch confidence into entry eligibility',()=>{
+ const r=raw([ob(1),ob(2,'nba-200','Extreme'),ob(3,'nba-300','Missing Player')],
+  [pr(1),pr(2,2,.85,.15),pr(3,3,null,null,null,{status:'unscorable',reason:'player_not_found',athlete_id:null})]);
+ r.picks=[{id:11,prediction_id:1,selection_version:'props-select-v1',status:'recorded',side:'more',reason:'edge_band'},
+  {id:12,prediction_id:2,selection_version:'props-select-v1',status:'skipped',side:null,reason:'extreme_disagreement'},
+  {id:13,prediction_id:3,selection_version:'props-select-v1',status:'skipped',side:null,reason:'unscorable'}];
+ const w=watchOnlyLedger(r);
+ assert.equal(w.rows.find(r=>r.observationId===1).selectionStatus,'recorded');
+ const extreme=w.filter(.8)[0];assert.equal(extreme.probability,.85);assert.equal(extreme.selectionStatus,'skipped');
+ assert.equal(extreme.selectionReason,'extreme_disagreement');assert.equal(extreme.selectionVersion,'props-select-v1');
+ assert.equal(w.rows.find(r=>r.observationId===3).forecastReason,'player_not_found');
+ assert.equal(w.report(0).unscored,1);
+});
+test('an as-of watch replay cannot expose a future pick decision or fabricate a missing reason',()=>{
+ const r=raw([ob(1)],[pr(1)]);r.picks=[{id:1,prediction_id:1,selection_version:'props-select-v1',status:'recorded',side:'more',
+  decided_at:'2026-11-15T00:00:00Z',reason:'edge_band'}];
+ const row=watchOnlyLedger(r).rows[0];assert.equal(row.selectionStatus,'none');assert.equal(row.selectionReason,null);
+});
+
 test('Watch Only includes every archived valid line, including low-confidence and unscorable ones',()=>{
  const rows=[ob(1),ob(2,'nba-200','Sample Two'),ob(3,'nba-300','No History')];
  const l=watchOnlyLedger(raw(rows,[pr(1),pr(2,2,.56,.44)] ,[gr(1),gr(2,'less',5)]));

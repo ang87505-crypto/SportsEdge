@@ -7,41 +7,49 @@
       "id": "NBA-T01",
       "title": "Reconcile available, selected and captured games",
       "acceptance": "Every missing past selection has an evidenced reason; future scheduled selections are excluded from missed-game counts.",
-      "status": "UNTOUCHED",
-      "implementation": "NOT_ASSESSED",
+      "status": "PARTIAL",
+      "implementation": "IMPLEMENTED_IN_CANDIDATE",
       "productionWitness": null,
-      "blockers": [],
-      "nextAction": "Inspect current implementation and referenced receipts."
+      "blockers": [
+        "Need the new expanded hosted coverage receipt to attribute all 11 historical misses individually."
+      ],
+      "nextAction": "Read PR #244 pipeline artifact after its exact-head CI."
     },
     {
       "id": "NBA-T02",
       "title": "Reproduce and repair the rolling-budget collision",
       "acceptance": "The failing scenario passes after the repair, caps still hold, and a genuine later capture verifies the intended behavior.",
-      "status": "UNTOUCHED",
-      "implementation": "NOT_ASSESSED",
+      "status": "PARTIAL",
+      "implementation": "VERIFIED_IN_TESTS",
       "productionWitness": null,
-      "blockers": [],
-      "nextAction": "Inspect current implementation and referenced receipts."
+      "blockers": [
+        "Frozen capture-v1 is unchanged. Proposal needs new capture protocol/version and reviewed release; no genuine later capture witness."
+      ],
+      "nextAction": "Review candidate preview and feasibility constraints; never rewrite old plans."
     },
     {
       "id": "NBA-T03",
       "title": "Integrate the post-release experiment manifest",
       "acceptance": "The reviewed manifest is integrated through the authorized release process and the freeze check matches the released files.",
-      "status": "UNTOUCHED",
-      "implementation": "NOT_ASSESSED",
+      "status": "PARTIAL",
+      "implementation": "VERIFIED_IN_TESTS",
       "productionWitness": null,
-      "blockers": [],
-      "nextAction": "Inspect current implementation and referenced receipts."
+      "blockers": [
+        "Candidate includes #240; not integrated into released main."
+      ],
+      "nextAction": "Release through the existing approval/freeze process and run its main freeze check."
     },
     {
       "id": "NBA-T04",
       "title": "Integrate and surface the pipeline verifier",
       "acceptance": "A current main-branch read-only receipt is available and its actual findings, including ISSUES, are visible and understandable.",
-      "status": "UNTOUCHED",
-      "implementation": "NOT_ASSESSED",
+      "status": "PARTIAL",
+      "implementation": "VERIFIED_IN_TESTS",
       "productionWitness": null,
-      "blockers": [],
-      "nextAction": "Inspect current implementation and referenced receipts."
+      "blockers": [
+        "#241 integrated and extended in #244 candidate. Needs main-branch diagnostic receipt after authorized release."
+      ],
+      "nextAction": "Inspect exact-head CI diagnostics and visible ISSUES/INCOMPLETE summary."
     },
     {
       "id": "NBA-T05",
@@ -67,11 +75,13 @@
       "id": "NBA-T07",
       "title": "Verify every captured prediction and the 60%+ views",
       "acceptance": "Stored counts reconcile with the UI, platform duplicates are handled explicitly, and every captured candidate has its original forecast and decision reason.",
-      "status": "UNTOUCHED",
-      "implementation": "NOT_ASSESSED",
+      "status": "PARTIAL",
+      "implementation": "VERIFIED_IN_TESTS",
       "productionWitness": null,
-      "blockers": [],
-      "nextAction": "Inspect current implementation and referenced receipts."
+      "blockers": [
+        "Candidate retains original skipped/unscorable reasons and confidence definitions. Production/UI count reconciliation remains."
+      ],
+      "nextAction": "Verify deployed saved-line counts and original reasons on desktop/mobile after release."
     },
     {
       "id": "NBA-T08",
@@ -97,11 +107,13 @@
       "id": "NBA-T10",
       "title": "Resolve the old DNP diagnostic gap and preserve correct grading",
       "acceptance": "Actual settlements reconcile; any surviving false diagnostic is corrected without rewriting valid results, and a genuine later correction remains auditable.",
-      "status": "UNTOUCHED",
-      "implementation": "NOT_ASSESSED",
+      "status": "PARTIAL",
+      "implementation": "VERIFIED_IN_TESTS",
       "productionWitness": null,
-      "blockers": [],
-      "nextAction": "Inspect current implementation and referenced receipts."
+      "blockers": [
+        "Old opaque provider keys collapsed to NaN; fixed in candidate. Complete stored final summaries now support independent DNP absence checks. Hosted legacy audit still required."
+      ],
+      "nextAction": "Run authorized read-only hosted audit and reconcile all DNP source receipts."
     },
     {
       "id": "NBA-T11",
@@ -117,11 +129,13 @@
       "id": "NBA-T12",
       "title": "Witness the penny cohort's first eligible entry",
       "acceptance": "Both arms mirror the same eligible before-lock source entry once, stakes match the frozen policy, and its later returns are independently checked.",
-      "status": "UNTOUCHED",
-      "implementation": "NOT_ASSESSED",
+      "status": "WAITING_FOR_EVENT",
+      "implementation": "EXISTING_PRODUCER",
       "productionWitness": null,
-      "blockers": [],
-      "nextAction": "Inspect current implementation and referenced receipts."
+      "blockers": [
+        "Latest observed penny worker has zero source entries since registration; never backfill."
+      ],
+      "nextAction": "Wait for an eligible source entry; recompute both arms and actual later returns."
     },
     {
       "id": "NBA-T13",
@@ -137,11 +151,13 @@
       "id": "NBA-T14",
       "title": "Connect the four ablation experiments to automatic evidence",
       "acceptance": "Each of the four studies consumes its own valid forward receipt automatically or reports a specific remaining blocker; historical output is not credited as forward.",
-      "status": "UNTOUCHED",
-      "implementation": "NOT_ASSESSED",
+      "status": "PARTIAL",
+      "implementation": "VERIFIED_IN_TESTS",
       "productionWitness": null,
-      "blockers": [],
-      "nextAction": "Inspect current implementation and referenced receipts."
+      "blockers": [
+        "Candidate engine consumes frozen ablation rows for all four existing studies. Needs approved deployment and actual main-branch producer/consumer receipt."
+      ],
+      "nextAction": "Verify final candidate CI, then observe real automatic engine consumption after release."
     },
     {
       "id": "NBA-T15",
@@ -177,11 +193,13 @@
       "id": "NBA-T18",
       "title": "Continue the registered forward evaluation gates",
       "acceptance": "Each model receives its actual protocol verdict after valid evidence accumulates; no threshold is lowered and no promotion is automatic.",
-      "status": "UNTOUCHED",
-      "implementation": "NOT_ASSESSED",
+      "status": "WAITING_FOR_EVENT",
+      "implementation": "EXISTING_PRODUCERS",
       "productionWitness": null,
-      "blockers": [],
-      "nextAction": "Inspect current implementation and referenced receipts."
+      "blockers": [
+        "v1 31/50 games, 81/100 decisions; v2 12/14 dates, 22/50 games, 46/100 decisions; monotone 46/500 lines, 1/14 dates, 2/50 games, 5/100 decisions."
+      ],
+      "nextAction": "Keep registered gates unchanged; review later immutable forward receipts."
     },
     {
       "id": "NBA-T19",
@@ -233,5 +251,6 @@
       "blockers": [],
       "nextAction": "Audit the final connected NBA workflow after actionable engineering."
     }
-  ]
+  ],
+  "pr": "https://github.com/ang87505-crypto/SportsEdge/pull/244"
 }

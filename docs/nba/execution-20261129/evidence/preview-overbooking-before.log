@@ -1,0 +1,36 @@
+✔ reproduce collision: 3 prior credits plus two 3-credit requests exceed 7 until after the earlier window (9.325443ms)
+✔ proposed repair chooses a later feasible game and waits for the actual rolling expiry without raising caps (0.690963ms)
+✔ monthly cap, provider floor, failed/unknown reservations and closed windows remain binding (2.002323ms)
+✖ a newly proposed earlier request must not overbook a request already scheduled later (6.746433ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 186.377803
+
+✖ failing tests:
+
+test at src/lib/props/capture-budget-preview.test.mjs:32:1
+✖ a newly proposed earlier request must not overbook a request already scheduled later (6.746433ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(charges.filter(q=>Date.parse(q.at)<=t&&Date.parse(q.at)>t-86400000).reduce((n,q)=>n+q.credits,0)<=7)
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/da842a16cb67/SportsEdge/src/lib/props/capture-budget-preview.test.mjs:37:66)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

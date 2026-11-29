@@ -34,6 +34,7 @@ export default function Page({searchParams}:{searchParams:Search}){
    <p>The existing collection job fetches PrizePicks and Pick6 lines through The Odds API. SportsEdge already stores eligible line observations and pregame model probabilities in its own Supabase database. The existing settlement job grades the recorded observations later. This page only reads that history; it never enters a contest, creates a virtual entry, places a bet or changes the current collector.</p>
    <p><strong>Every captured line</strong> does not mean every line currently on PrizePicks: only games, players and markets that the budgeted collector obtained are present. The same line from PrizePicks and Pick6 can appear twice as a source record; accuracy and unique-line totals count the market once. An unscorable line remains visible but contributes no hit or miss. Lines with unreliable or late source timestamps are excluded.</p>
    <p>A 60% forecast is a model estimate, <strong>not</strong> a verified 60% chance, a positive expected return or an available payout. The source time shown is the timestamp recorded by the odds provider. No dollar amounts appear in Watch Only because no wager or paper stake exists.</p>
+   <p>The 60%, 70% and 80% filters use the original unconditional probability of the more likely side. Ties retain their own probability. The frozen pick policy accepts only 60–80% side probability with no more than 5% tie risk. Above-80% forecasts remain visible here with their original skipped reason. A recorded pick is separate from a virtual entry.</p>
   </Details>
  </>;
 }
@@ -86,12 +87,14 @@ async function Live({searchParams}:{searchParams:Search}){
     <p className="quiet" style={{marginTop:12}}>{daily.lines} stored source records; {daily.uniqueLines} unique lines. Matching PrizePicks/Pick6 records are retained but not double-counted in accuracy. Source: The Odds API (no PrizePicks login).</p>
    </div>
    <div className="chat-table-scroll"><table className="chat-table predictions-table">
-    <thead><tr>{['Player / game','Captured line','Model call','Original confidence','Provider updated (UTC)','Result','Source'].map(h=><th scope="col" key={h}>{h}</th>)}</tr></thead>
+    <thead><tr>{['Player / game','Captured line','Model call','Original confidence','Pick decision','Provider updated (UTC)','Result','Source'].map(h=><th scope="col" key={h}>{h}</th>)}</tr></thead>
     <tbody>{display.map(row=><tr key={row.observationId} className={row.isUnique?undefined:'quiet'}>
      <th scope="row">{row.player}<small className="quiet"> · {row.game}</small></th>
      <td>{row.stat} {row.line}</td>
      <td>{row.side??'No score'}</td>
      <td>{row.probability===null?'No probability':percent(row.probability)}{row.tieProbability!==null&&row.tieProbability>.05?<small className="quiet"> · tie risk</small>:null}</td>
+     <td><small>{row.selectionStatus==='none'?'No stored decision':row.selectionStatus==='recorded'?'Recorded pick':'Skipped'}
+      <span className="quiet"> · {(row.selectionReason??row.forecastReason??'reason unavailable').replaceAll('_',' ')}</span></small></td>
      <td><small>{ts(row.providerUpdatedAt)}<span className="quiet"> · saved {ts(row.recordedAt)}</span></small></td>
      <td><Badge tone={state[row.outcome].tone}>{state[row.outcome].label}</Badge>{row.actual===null?null:<small className="quiet"> · actual {row.actual}</small>}</td>
      <td><small>{PLATFORM_LABEL[row.platform as Platform]??row.platform}{row.isUnique?'':' · same line'}</small></td>

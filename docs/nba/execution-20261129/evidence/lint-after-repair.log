@@ -1,0 +1,28 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> sportsedge-temp@0.1.0 lint
+> eslint
+
+
+/workspace/scratch/da842a16cb67/SportsEdge/scripts/browser-smoke.mjs
+  29:3  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+
+/workspace/scratch/da842a16cb67/SportsEdge/src/lib/assistant/command-center-conversation.test.mjs
+  4:65   warning  'unsupportedQuestion' is defined but never used    @typescript-eslint/no-unused-vars
+  4:111  warning  'manualOperationAnswer' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/da842a16cb67/SportsEdge/src/lib/prediction-markets/kalshi/nws-cli.test.mjs
+  102:9  warning  'id' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/da842a16cb67/SportsEdge/src/lib/prediction-markets/kalshi/nws.test.mjs
+  10:18  warning  'request' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/da842a16cb67/SportsEdge/src/lib/prediction-markets/kalshi/weather-memory.test.mjs
+  92:9  warning  'id' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/da842a16cb67/SportsEdge/src/lib/server/alpaca-owner-first-order.test.mjs
+   3:9  warning  'createHash' is defined but never used       @typescript-eslint/no-unused-vars
+  11:8  warning  'expiry' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+✖ 8 problems (0 errors, 8 warnings)
+

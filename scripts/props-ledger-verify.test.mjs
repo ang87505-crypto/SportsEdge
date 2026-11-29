@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {regrade,legOf,auditEntry,accountingIdentity} from './props-ledger-verify-lib.mjs';
+import {regrade,regradeWithSummary,legOf,auditEntry,accountingIdentity,indexRows} from './props-ledger-verify-lib.mjs';
 import {settleEntry} from '../src/lib/props/rules.ts';
 
 test('the ledger audit can only GET and never calls an RPC or the Odds API',()=>{
@@ -51,4 +51,29 @@ test('accounting identity flags impossible rows instead of hiding them',()=>{
  const x=accountingIdentity([{entry_id:1,stake_cents:500,outcome:'lost',profit_cents:0},{entry_id:2,stake_cents:500,outcome:'won',profit_cents:null},
   {entry_id:3,stake_cents:500,outcome:'won',profit_cents:-500}]);
  assert.equal(x.problems.length,3);
+});
+const completeSummary=()=>({header:{id:'401999991',competitions:[{id:'401999991',date:'2026-11-12T01:00:00Z',
+ status:{period:4,type:{name:'STATUS_FINAL',completed:true}},competitors:[
+  {homeAway:'home',score:'100',team:{abbreviation:'BOS'}},{homeAway:'away',score:'100',team:{abbreviation:'NY'}}]}]},
+ boxscore:{players:['BOS','NY'].map((abbreviation,t)=>({team:{abbreviation},statistics:[{keys:['minutes','points','rebounds','assists'],
+  athletes:Array.from({length:5},(_,i)=>({athlete:{id:String(100+t*10+i),displayName:'Synthetic '+t+' '+i},didNotPlay:false,stats:['48','20','5','4']}))}]}))}});
+test('a DNP absent from a complete stored final summary is independently verified without trusting the stored grade',()=>{
+ const evidence={eventId:'401999991',athleteId:'999',homeAbbr:'BOS',awayAbbr:'NY',body:completeSummary()};
+ assert.deepEqual(regradeWithSummary({stat:'points',line:20.5},null,evidence),{state:'graded',outcome:'void_dnp',actual:null,evidence:'complete_final_summary_absence'});
+});
+test('missing, partial, wrong-game and unfinal summary evidence never manufactures a DNP void',()=>{
+ const evidence={eventId:'401999991',athleteId:'999',homeAbbr:'BOS',awayAbbr:'NY',body:completeSummary()};
+ const mutations=[e=>e.eventId='401999992',e=>e.body.boxscore.players.pop(),e=>e.body.boxscore.players[0].statistics[0].athletes.pop(),
+  e=>e.body.header.competitions[0].status.type.completed=false,e=>e.body.header.competitions[0].competitors[0].score='101'];
+ for(const mutate of mutations){const e=structuredClone(evidence);mutate(e);assert.deepEqual(regradeWithSummary({stat:'points',line:20.5},null,e),{state:'NO_BOX_SCORE'});}
+ assert.deepEqual(regradeWithSummary({stat:'points',line:20.5},null,null),{state:'NO_BOX_SCORE'});
+ const played=regradeWithSummary({stat:'points',line:20.5},null,{...evidence,athleteId:'100'});
+ assert.equal(played.outcome,'less');assert.equal(played.actual,20);
+});
+test('opaque provider event keys do not collapse to NaN and lose the stored game linkage',()=>{
+ const rows=[{provider_event_id:'a05c295062d5e2b8e9fa633c2797880e',espn_event_id:'401999991'},
+  {provider_event_id:'3167a4072c65c9314c71d0fe49be8e28',espn_event_id:'401999992'}];
+ const indexed=indexRows(rows,'provider_event_id');assert.equal(indexed.size,2);
+ assert.equal(indexed.get(rows[0].provider_event_id).espn_event_id,'401999991');
+ assert.equal(indexRows([{id:'7',stat:'points'}]).get(7).stat,'points');
 });

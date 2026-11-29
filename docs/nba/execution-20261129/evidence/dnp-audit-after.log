@@ -1,0 +1,16 @@
+✔ the ledger audit can only GET and never calls an RPC or the Odds API (2.222205ms)
+✔ re-grade uses only the box score: more/less/tie, DNP and postponed void, missing evidence stays ungraded (0.764289ms)
+✔ entry audit: verified, pending, wrong stored grade, wrong payout, pick after lock (0.541153ms)
+✔ accounting identity: 3 won / 6 lost $5 Power Play nets exactly $0.00; Pick6 unknowns stay out of profit and ROI (0.621671ms)
+✔ accounting identity flags impossible rows instead of hiding them (0.174095ms)
+✔ a DNP absent from a complete stored final summary is independently verified without trusting the stored grade (1.592142ms)
+✔ missing, partial, wrong-game and unfinal summary evidence never manufactures a DNP void (0.832279ms)
+✔ opaque provider event keys do not collapse to NaN and lose the stored game linkage (0.160685ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 129.628356

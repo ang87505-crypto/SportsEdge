@@ -1,15 +1,41 @@
 /** Pure re-grading for the props ledger audit. Grades only from stored final box scores; never from a prediction. */
+import {parseSummary} from '../src/lib/props/boxscore.ts';
 export const STAT_KEY={points:'points',rebounds:'rebounds',assists:'assists'};
+/** Provider event identities are opaque strings; database bigint identities are normalized to numbers. */
+export const indexRows=(rows,key='id')=>new Map(rows.map(row=>[key==='provider_event_id'?String(row[key]):Number(row[key]),row]));
 
 /** Independent grade of one line from its stored box-score row (null row = no evidence yet). */
 export function regrade(obs,game){
  if(!game)return {state:'NO_BOX_SCORE'};
  if(game.game_status==='postponed'||game.game_status==='canceled')return {state:'graded',outcome:'void_postponed',actual:null};
+ if(game.game_status!=='final')return {state:'NOT_FINAL'};
  if(game.did_not_play)return {state:'graded',outcome:'void_dnp',actual:null};
  const v=game[STAT_KEY[obs.stat]];
  if(v===null||v===undefined)return {state:'MISSING_STAT'};
  const line=Number(obs.line),actual=Number(v);
+ if(!Number.isFinite(line)||!Number.isFinite(actual)||actual<0)return {state:'INVALID_STAT'};
  return {state:'graded',outcome:actual>line?'more':actual<line?'less':'tie',actual};
+}
+/** Absence is evidence only in a matched final summary with both full team totals, not in a missing player row. */
+export function regradeWithSummary(obs,game,evidence){
+ if(game||!evidence)return regrade(obs,game);
+ const {eventId,athleteId,homeAbbr,awayAbbr,body}=evidence;
+ if(!eventId||!athleteId||!homeAbbr||!awayAbbr)return regrade(obs,null);
+ const summary=parseSummary(body,eventId);
+ if(summary.status!=='final'||summary.rejectedRows||summary.homeAbbr!==homeAbbr||summary.awayAbbr!==awayAbbr)return regrade(obs,null);
+ const comp=body?.header?.competitions?.[0],period=comp?.status?.period;
+ if(!Number.isSafeInteger(period)||period<4||period>20)return regrade(obs,null);
+ const expectedMinutes=240+25*(period-4);
+ for(const team of [homeAbbr,awayAbbr]){
+  const players=summary.players.filter(p=>p.teamAbbr===team&&!p.didNotPlay);
+  const raw=comp.competitors?.find(c=>c.team?.abbreviation===team),score=raw?.score;
+  if(players.length<5||typeof score!=='string'||!/^\d{1,3}$/.test(score)||
+   players.reduce((n,p)=>n+p.points,0)!==Number(score)||
+   Math.abs(players.reduce((n,p)=>n+p.minutes,0)-expectedMinutes)>5)return regrade(obs,null);
+ }
+ const player=summary.players.find(p=>p.athleteId===athleteId);
+ if(player)return regrade(obs,{game_status:'final',did_not_play:player.didNotPlay,points:player.points,rebounds:player.rebounds,assists:player.assists});
+ return {state:'graded',outcome:'void_dnp',actual:null,evidence:'complete_final_summary_absence'};
 }
 export const legOf=(side,outcome)=>outcome==='more'||outcome==='less'?(outcome===side?'win':'loss'):'void';
 

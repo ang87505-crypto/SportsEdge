@@ -8,6 +8,7 @@
 import {writeFileSync} from 'node:fs';
 import {propsStore,propsStoreConfig} from '../src/lib/server/props-store.ts';
 import {verifyPipeline,type Input} from '../src/lib/props/pipeline-verify.ts';
+import {pipelineReportAvailability} from '../src/lib/props/pipeline-report.ts';
 
 const FROM=(process.env.FROM||'2026-11-07')+'T00:00:00Z';
 if(!/^\d{4}-\d{2}-\d{2}T00:00:00Z$/.test(FROM))throw new Error('FROM must be YYYY-MM-DD');
@@ -41,17 +42,17 @@ const results=(await all<Input['results'][number]>('props_line_results','select=
 const settlements=(await all<Input['settlements'][number]>('props_entry_settlements','select=entry_id,outcome,settled_at','entry_id')).filter(s=>entryIds.has(s.entry_id));
 const accounts=await read.select<Input['accounts'][number]>('props_accounts','select=id,slug,platform,selection_version&limit=50');
 const views=(await optional<Input['views'][number]>('props_market_views','select=id,observation_id,run_id,flags'));
-const plans=await optional<Input['plans'][number]>('props_capture_plans','select=id,slate_date,provider_event_id,selected,commence_time,planned_at&commence_time='+since);
+const plans=await optional<Input['plans'][number]>('props_capture_plans','select=id,plan_version,slate_date,provider_event_id,home_team,away_team,selected,selection_rank,arm,reason,commence_time,planned_at&commence_time='+since);
 const claims=await optional<Input['claims'][number]>('props_captures','select=id,plan_id,run_id,provider_event_id,capture_key,claimed_at&claimed_at='+since);
 const claimOutcomes=await optional<Input['claimOutcomes'][number]>('props_capture_outcomes','select=capture_id,outcome,dfs_lines,minutes_to_tip&recorded_at='+since,'capture_id');
-const runs=await all<Input['runs'][number]>('props_runs','select=id,kind,slot_key,status,outcome,started_at,start_delay_seconds&started_at='+since);
+const runs=await all<Input['runs'][number]>('props_runs','select=id,kind,slot_key,status,outcome,started_at,start_delay_seconds,summary&started_at='+since);
 const pennyCohorts=await optional<Input['pennyCohorts'][number]>('props_penny_cohorts','select=id,registered_at');
 const pennyEntries=await optional<Input['pennyEntries'][number]>('props_penny_entries',
  'select=id,source_entry_id,probability_ppm,payout_multiplier_milli,stake_cents,reference_stake_cents,reason,recorded_at,lock_at,inputs');
 const pennySettlements=await optional<Input['pennySettlements'][number]>('props_penny_settlements',
  'select=id,penny_entry_id,revision,grade_ids,outcome,multiplier_milli,return_cents,profit_cents,reference_return_cents,reference_profit_cents,recorded_at');
 
-const report={
+const rawReport={
  databaseHost:propsStoreConfig().host,from:FROM,readOnly:true,
  tableStates:{props_market_views:views.state,props_capture_plans:plans.state,props_captures:claims.state,props_capture_outcomes:claimOutcomes.state,
   props_penny_cohorts:pennyCohorts.state,props_penny_entries:pennyEntries.state,props_penny_settlements:pennySettlements.state},
@@ -61,6 +62,7 @@ const report={
   plans:plans.rows,claims:claims.rows,claimOutcomes:claimOutcomes.rows,runs,pennyCohorts:pennyCohorts.rows,pennyEntries:pennyEntries.rows,
   pennySettlements:pennySettlements.rows}),
 };
+const report=pipelineReportAvailability(rawReport,rawReport.tableStates);
 const out=process.argv[2];
 if(out)writeFileSync(out,JSON.stringify(report,null,1));
 console.log(JSON.stringify(report,null,1));

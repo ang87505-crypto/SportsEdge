@@ -12,8 +12,8 @@ export type ResearchRaw={nowIso:string;windowStart:string;control:{state:string;
  observations:{id:number;platform:Platform;provider_event_id:string;home_team:string;away_team:string;lock_at:string;
   player_name:string;stat:Stat;line:number;provider_last_update:string;ingested_at:string;recorded_at:string}[];
  predictions:{id:number;observation_id:number;model_version:string;status:string;athlete_id:string|null;
-  p_more:number|null;p_less:number|null;p_tie:number|null;data_cutoff:string;predicted_at:string;mean?:number|null}[];
- picks:{id:number;prediction_id:number;selection_version:string;status:string;side:'more'|'less'|null}[];
+  p_more:number|null;p_less:number|null;p_tie:number|null;data_cutoff:string;predicted_at:string;mean?:number|null;reason?:string|null}[];
+ picks:{id:number;prediction_id:number;selection_version:string;status:string;side:'more'|'less'|null;reason?:string;decided_at?:string}[];
  results:{observation_id:number;revision:number;outcome:string;actual:number|null;graded_at:string}[];
  entryLegs:{entry_id:number;pick_id:number}[]};
 

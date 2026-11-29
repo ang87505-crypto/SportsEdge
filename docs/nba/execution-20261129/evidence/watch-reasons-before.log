@@ -1,0 +1,68 @@
+✖ watch rows expose original skipped and unscorable reasons without turning watch confidence into entry eligibility (3.764314ms)
+✖ an as-of watch replay cannot expose a future pick decision or fabricate a missing reason (0.422769ms)
+✔ Watch Only includes every archived valid line, including low-confidence and unscorable ones (0.981548ms)
+✔ same line on PrizePicks and Pick6 remains visible twice but never inflates accuracy (0.522576ms)
+✔ grade corrections after the game replace old results and future grades stay unknown (0.411563ms)
+✔ a forecast cannot predate the line actual database receipt, even when ingestion was earlier (0.262445ms)
+✔ replay preserves the original forecast and exposes only the grade revision available as of its clock (0.297937ms)
+✔ pending is not a loss; ties and voids do not affect directional win rate (1.035287ms)
+✔ daily accuracy changes with valid grades only and never with future outcomes (0.765652ms)
+✔ historical or malformed records cannot be forged into pregame predictions (0.845999ms)
+✔ Watch Only source has no provider, write, entry, scraping or staking operation (0.676501ms)
+✔ global totals use the first received qualifying source, not alphabetical platform display order (0.437601ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 10
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 249.631593
+
+✖ failing tests:
+
+test at src/lib/props/watch-only.test.mjs:26:1
+✖ watch rows expose original skipped and unscorable reasons without turning watch confidence into entry eligibility (3.764314ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'recorded'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/da842a16cb67/SportsEdge/src/lib/props/watch-only.test.mjs:33:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'recorded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/props/watch-only.test.mjs:39:1
+✖ an as-of watch replay cannot expose a future pick decision or fabricate a missing reason (0.422769ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'none'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/da842a16cb67/SportsEdge/src/lib/props/watch-only.test.mjs:42:46)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'none',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

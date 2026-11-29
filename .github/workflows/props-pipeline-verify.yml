@@ -14,6 +14,8 @@ on:
     paths:
       - src/lib/props/pipeline-verify.ts
       - src/lib/props/pipeline-verify.test.mjs
+      - src/lib/props/pipeline-report*
+      - src/lib/props/capture-coverage*
       - scripts/props-pipeline-verify.ts
       - .github/workflows/props-pipeline-verify.yml
 permissions:
@@ -34,10 +36,27 @@ jobs:
         with:
           node-version: '24'
       - name: Unit tests (no database)
-        run: node --experimental-strip-types --no-warnings --test src/lib/props/pipeline-verify.test.mjs
+        run: node --experimental-strip-types --no-warnings --test src/lib/props/pipeline-verify.test.mjs src/lib/props/pipeline-report.test.mjs src/lib/props/capture-coverage.test.mjs
       - name: Verify (read-only)
         env:
           SPORTSEDGE_PROPS_SUPABASE_URL: ${{ secrets.SPORTSEDGE_PROPS_SUPABASE_URL }}
           SPORTSEDGE_PROPS_SUPABASE_SERVICE_KEY: ${{ secrets.SPORTSEDGE_PROPS_SUPABASE_SERVICE_KEY }}
           FROM: ${{ inputs.from || '2026-11-07' }}
-        run: node --experimental-strip-types --no-warnings scripts/props-pipeline-verify.ts props-pipeline-verify.json > /dev/null && cat props-pipeline-verify.json
+        run: |
+          node --experimental-strip-types --no-warnings scripts/props-pipeline-verify.ts props-pipeline-verify.json > /dev/null
+          cat props-pipeline-verify.json
+          node --input-type=module - <<'JS'
+          import {readFileSync,appendFileSync} from 'node:fs';
+          const r=JSON.parse(readFileSync('props-pipeline-verify.json','utf8'));
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+            `## NBA pipeline: ${r.status}\n\nA successful diagnostic job is not a clean-ledger verdict.\n\n`+
+            '```json\n'+JSON.stringify({status:r.status,verificationComplete:r.verificationComplete,
+              issueCounts:r.issueCounts,unavailable:r.unavailable,capture:r.captureReconciliation},null,2)+'\n```\n');
+          if(r.status!=='CLEAN')console.log('::warning::NBA pipeline findings require review; see the diagnostic summary.');
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nba-pipeline-${{ github.run_id }}
+          path: props-pipeline-verify.json
+          if-no-files-found: ignore

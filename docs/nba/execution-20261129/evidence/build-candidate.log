@@ -1,0 +1,86 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> sportsedge-temp@0.1.0 build
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 31ms
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+- Cache Components enabled
+- Partial Prefetching enabled
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 4.1s
+  Running TypeScript ...
+  Finished TypeScript in 8.2s ...
+  Collecting page data using 8 workers ...
+  Generating static pages using 8 workers (0/53) ...
+  Generating static pages using 8 workers (13/53) 
+  Generating static pages using 8 workers (26/53) 
+  Generating static pages using 8 workers (39/53) 
+✓ Generating static pages using 8 workers (53/53) in 566ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ◐ /
+├ ○ /_not-found
+├ ƒ /api/assistant
+├ ƒ /api/command
+├ ○ /api/internal/alpaca-paper
+├ ƒ /api/internal/alpaca-paper/draft
+├ ƒ /api/internal/alpaca-paper/drafts
+├ ƒ /api/internal/alpaca-paper/one-order
+├ ƒ /api/internal/alpaca-paper/preflight
+├ ƒ /api/internal/alpaca-paper/reconciliation
+├ ƒ /api/internal/alpaca-paper/session
+├ ƒ /api/internal/alpaca-paper/staging
+├ ƒ /api/internal/alpaca-paper/view
+├ ƒ /api/internal/collect-markets
+├ ƒ /api/internal/data-health
+├ ƒ /api/internal/kalshi-paper
+├ ƒ /api/internal/kalshi-paper/tick
+├ ƒ /api/internal/moneyline-refresh
+├ ƒ /api/internal/nba-paper/run
+├ ƒ /api/internal/paper-auto
+├ ƒ /api/internal/paper-auto/kickoff
+├ ƒ /api/internal/props/control
+├ ƒ /api/internal/research
+├ ƒ /api/internal/research-cycle
+├ ƒ /api/internal/scheduler/[slot]
+├ ƒ /api/research
+├ ƒ /api/research/kalshi-health
+├ ƒ /api/research/moneyline-health
+├ ƒ /api/sports
+├ ○ /api/version
+├ ◐ /assistant
+├ ◐ /automation
+├ ○ /dashboard
+├ ○ /guide
+├ ◐ /lab
+├ ◐ /paper-betting
+├ ◐ /paper-betting/predictions
+├ ◐ /paper-betting/props
+├ ◐ /paper-betting/props-research
+├ ◐ /paper-betting/watch
+├ ◐ /prediction-markets/kalshi
+├ ○ /progress
+├ ○ /research/backtest
+├ ○ /research/epl
+├ ◐ /research/nba
+├ ○ /sports
+├ ○ /stocks
+├ ○ /stocks/alpaca
+├ ○ /stocks/journal
+├ ○ /stocks/paper-auto
+├ ◐ /stocks/research
+└ ○ /testing
+
+
+○  (Static)             prerendered as static content
+◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content
+ƒ  (Dynamic)            server-rendered on demand
+
