@@ -304,14 +304,12 @@
       "id": "NBA-T20",
       "title": "Verify actual scheduled recovery and health reporting",
       "acceptance": "An actual eligible slate reaches the intended capture/settle path; missed windows, late jobs, blocked entries and safety-brake state are reported accurately.",
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "implementation": "VERIFIED_IN_TESTS (existing backup-coverage, scheduler, worker tests)",
-      "productionWitness": "PR #245 verifier receipts: 330 runs, 0 failed/abandoned, 0 stuck; collect COMPLETED 31, BUDGET_EXHAUSTED 5, NOTHING_DUE 249; settle COMPLETED 44; start delay p50 2,225 s, p90 4,112 s, max 38,040 s",
-      "blockers": [
-        "Safety-brake state was not re-read from hosted evidence in this session; capture/settle witnesses exist but no new capture code was released."
-      ],
-      "nextAction": "Add brake state to the verifier receipt or read it from the props dashboard after release; keep backups as the primary practical trigger.",
-      "operational": "OBSERVED_HOSTED_READ_ONLY",
+      "productionWitness": "PR #245 verifier receipts: 330 runs, 0 failed/abandoned, 0 stuck; collect COMPLETED 31, BUDGET_EXHAUSTED 5, NOTHING_DUE 249; settle COMPLETED 44; start delay p50 2,225 s, p90 4,112 s, max 38,040 s; safety brake after settle runs 46252863938 and 46284184863: trip=false, n=150, hit rate 0.5933, Wilson upper 0.6687 >= break-even 0.577 (independently recomputed 0.6687)",
+      "blockers": [],
+      "nextAction": "Optional: surface brake state on the owner page; keep Vercel backups as the practical trigger given GitHub cron gaps.",
+      "operational": "OBSERVED_PRODUCTION_RUNS (main 3747776)",
       "findings": {
         "ghCron": "Since 2026-11-28T11:00Z props-tick ran 3x from GitHub schedule and 19x via Vercel backup dispatch; backups carry capture.",
         "weeklyLearn": "2026-11-29: Vercel backup dispatched at 16:33Z; GitHub schedule fired 8.5 h late at 18:31Z; second run SKIPPED_SHADOW_CAPACITY (no duplicate training; all three shadow slots occupied).",
@@ -355,7 +353,7 @@
       "implementation": "IN_PROGRESS",
       "productionWitness": null,
       "blockers": [
-        "T21 chat coverage gap and remaining T20 brake check; release-dependent acceptance for T02-T04, T07, T14, T15."
+        "T21 interactive journey review (filters, detail views, chat answers) against real records; release-dependent acceptance for T02-T04, T07, T14, T15."
       ],
       "nextAction": "Resolve the T21 coverage answer, then rerun the cumulative suite, PostgreSQL suite and CI and reassess readiness.",
       "operational": "NOT_RELEASED",

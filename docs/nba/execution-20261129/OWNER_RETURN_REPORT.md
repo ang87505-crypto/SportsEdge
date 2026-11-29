@@ -2,10 +2,10 @@
 
 **Readiness: NOT_READY_FOR_POLISH** (candidate only; nothing released). No known open P0/P1 software defect remains in
 the NBA core flow, and every hosted read-only audit on the candidate is CLEAN except the 11 already-explained historical
-capture misses. Two actionable items are not yet done, so an unqualified readiness label would overstate the result:
+capture misses. One actionable item is not yet done, so an unqualified readiness label would overstate the result:
 (1) an interactive desktop/mobile journey review (filters, detail views, chat answers) against real records — a read-only
 production page check passed (6 NBA routes × 2 widths, 0 overflow, bankroll matches the audit) but interaction was not
-exercised; (2) safety-brake state is not yet read from hosted evidence. Release-, decision- and event-dependent
+exercised. (Safety-brake state is now observed: not tripped, 89/150, Wilson upper 66.9% vs 57.7% break-even.) Release-, decision- and event-dependent
 acceptance is listed separately below.
 
 ## Identities
@@ -25,9 +25,9 @@ acceptance is listed separately below.
 
 | Status | Count | Tasks |
 | --- | --- | --- |
-| VERIFIED | 7 | T01, T08, T09, T11, T13, T19, T22 |
+| VERIFIED | 8 | T01, T08, T09, T11, T13, T19, T20, T22 |
 | VERIFIED, event witness pending | 1 | T10 (genuine later grade correction not yet occurred) |
-| PARTIAL — engineering verified, release pending | 6 | T03, T04, T07, T14, T15, plus T20 (brake read open) |
+| PARTIAL — engineering verified, release pending | 5 | T03, T04, T07, T14, T15 |
 | PARTIAL — work remaining | 2 | T21 (journey review), T23 (final readiness) |
 | DECISION_PENDING | 4 | T02, T05, T16, T17 |
 | WAITING_FOR_EVENT | 2 | T12, T18 |
@@ -106,4 +106,4 @@ sudo bash scripts/verify-props-sql.sh            # disposable PostgreSQL only
 ```
 
 Next actionable task: NBA-T21 desktop/mobile journey review on the PR #245 preview, reconciled with the latest verifier
-receipt; then NBA-T20 brake state; then reassess readiness (T23).
+receipt; then reassess readiness (T23).
