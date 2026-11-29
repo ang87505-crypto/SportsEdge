@@ -12,6 +12,7 @@ import {pipelineReportAvailability} from '../src/lib/props/pipeline-report.ts';
 import {verifyShadowProvenance,type ShadowRow} from '../src/lib/props/shadow-provenance.ts';
 import {MONOTONE_SHADOW} from '../src/lib/props/monotone-shadow.ts';
 import {verifyTipoffChronology,type TipLink} from '../src/lib/props/tipoff-chronology.ts';
+import {summarizeEntryFormation,type FormationRun} from '../src/lib/props/entry-formation.ts';
 
 const FROM=(process.env.FROM||'2026-11-07')+'T00:00:00Z';
 if(!/^\d{4}-\d{2}-\d{2}T00:00:00Z$/.test(FROM))throw new Error('FROM must be YYYY-MM-DD');
@@ -69,6 +70,9 @@ const monotoneShadow=shadowRows.state!=='READ'?{status:'BLOCKED',state:shadowRow
 const tipLinks=await optional<TipLink>('props_game_links','select=provider_event_id,espn_event_id,provider_start,espn_start','provider_event_id');
 const tipoff=tipLinks.state!=='READ'?{status:'BLOCKED',state:tipLinks.state}:
  verifyTipoffChronology({links:tipLinks.rows,observations,predictions,picks,entries,legs});
+// Entry formation since the penny cohort's registration (or the report start): recorded entries or the worker's reason.
+const pennySince=pennyCohorts.rows.map(c=>c.registered_at).filter(Boolean).sort()[0]??FROM;
+const entryFormation=summarizeEntryFormation(runs as unknown as FormationRun[],pennySince);
 
 const rawReport={
  databaseHost:propsStoreConfig().host,from:FROM,readOnly:true,
@@ -81,6 +85,7 @@ const rawReport={
   pennySettlements:pennySettlements.rows}),
  monotoneShadow,
  tipoff,
+ entryFormation,
 };
 const report=pipelineReportAvailability(rawReport,rawReport.tableStates);
 const out=process.argv[2];
