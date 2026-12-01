@@ -1,0 +1,37 @@
+{
+ "schema": "props-research-evidence-v1",
+ "asOf": "2026-12-01T16:44:04.945Z",
+ "runId": "46694688428-1",
+ "sourceCommit": "374777627189a965afa2c7f77919e6354aa8146b",
+ "activeModel": "props-nb-minutes-rate-v1",
+ "protocolSha256": "9d28ceb335b79372c397931c04bc283822f3fa5d36528041f5b24b3145531e60",
+ "gap": {
+  "version": "props-gap-shrink-v1",
+  "protocolId": "props-gap-shrink-20261112-v1",
+  "forwardStartsAt": "2026-11-12T12:00:00Z",
+  "baseline": {
+   "n": 871,
+   "brier": 0.26408209336777416,
+   "logLoss": 0.7721627230408267
+  },
+  "candidate": {
+   "n": 871,
+   "brier": 0.2633898480629656,
+   "logLoss": 0.7704459149787677
+  },
+  "progress": {
+   "dates": 17,
+   "games": 32,
+   "pending": 0,
+   "voided": 34,
+   "preRegistration": 216,
+   "invalid": 0,
+   "missingMean": 0
+  },
+  "interval": null,
+  "status": "collecting",
+  "promotionEnabled": false,
+  "profitabilityDemonstrated": false
+ },
+ "sha256": "9171777bbcbfadd81b05f287c8eea18d982d5f19c04251dfce77d323ccbf63d1"
+}
