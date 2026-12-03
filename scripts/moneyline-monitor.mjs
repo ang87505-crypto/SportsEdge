@@ -25,6 +25,8 @@ export function moneylineJob(job,health,nowMs,released){
   health.state==='OK'&&(health.issues.length||!/^moneyline-h2h-\d{4}-\d{2}-\d{2}$/.test(health.expectedSlot)||health.run?.status!=='completed'||!Number.isSafeInteger(health.run.id)||health.run.id<1||!health.tracks?.nba||!health.tracks?.soccer))
   return {...base,status:'STALE',detail:'Daily moneyline receipt health is unavailable or unverified. No successful refresh is inferred.'};
  const common={...base,slots7d:health.slots7d,nextPlanned:health.nextPlanned.filter(t=>Date.parse(t)>nowMs)};
+ if(health.state==='PENDING'&&health.run&&['queued','running'].includes(health.run.status)&&Number.isSafeInteger(health.run.id)&&health.run.id>0)
+  return {...common,status:'RUNNING',detail:`Daily slot ${health.expectedSlot} is in progress as research run #${health.run.id}, inside its grace window. Not yet a completed refresh.`};
  if(health.state==='PENDING')return {...common,status:'PENDING_FIRST_RUN',
   detail:health.run?`Research run #${health.run.id} has not produced a verified completed daily receipt yet.`:
    'Awaiting the planned daily collection receipt. A planned firing or dispatch is not a completed refresh.'};

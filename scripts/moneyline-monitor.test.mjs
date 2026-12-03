@@ -44,3 +44,9 @@ test('the reader performs no request while OFF and does not retry an unavailable
  assert.equal((await readMoneylineJob(job,{released:true,now:()=>now,readHealth})).status,'STALE');
  assert.equal(reads,1);
 });
+test('a run in progress inside the grace window reads as running, not as a first run pending',()=>{
+ const h=health();h.state='PENDING';h.tracks=null;h.run={id:43,status:'running',createdAt:'2026-11-28T11:00:30Z',finishedAt:null};
+ const j=moneylineJob(job,h,now,true);assert.equal(j.status,'RUNNING');assert.match(j.detail,/research run #43/);assert.match(j.detail,/Not yet a completed refresh/);
+ const none={...h,run:null};assert.equal(moneylineJob(job,none,now,true).status,'PENDING_FIRST_RUN');
+ const issue={...h,issues:['UNVERIFIED_RUN']};assert.equal(moneylineJob(job,issue,now,true).status,'STALE');
+});
