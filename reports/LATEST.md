@@ -7,9 +7,9 @@ Research only. No candidate is active and broker writes stay off. Pre-registrati
 | Source | Attempts | Last status | Last success | Failures |
 |---|---|---|---|---|
 | openfigi-cusip | 7 | OK | 2026-11-17T04:43:42Z | 0 |
-| qmom-holdings | 41 | INCOMPLETE | 2026-12-02T04:43:45Z | 7 |
+| qmom-holdings | 42 | OK | 2026-12-03T04:43:45Z | 7 |
 | sec-company-tickers | 1 | OK | 2026-11-10T17:34:55Z | 0 |
-| sec-edgar-13f | 449 | OK | 2026-12-03T00:40:19Z | 156 |
+| sec-edgar-13f | 452 | OK | 2026-12-03T04:43:45Z | 156 |
 | sec-form345-dataset | 45 | OK | 2026-11-27T17:50:18Z | 2 |
 | sec-xbrl-companyfacts | 134 | OK | 2026-11-10T17:34:55Z | 0 |
 
