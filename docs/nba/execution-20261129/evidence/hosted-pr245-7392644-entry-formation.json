@@ -1,0 +1,101 @@
+{
+ "source": "props-pipeline-verify on PR #245 head 7392644 (read-only)",
+ "workflowJob": 141452285223,
+ "generatedAt": "2026-11-29T18:42:19.934Z",
+ "entryFormation": {
+  "since": "2026-11-28T07:37:37.232413+00:00",
+  "collectRunsWithEntrySummary": 2,
+  "recorded": 0,
+  "byReason": {
+   "PICKS_TOO_CLOSE_TO_LOCK": 1,
+   "TOO_FEW_DISTINCT_GAMES": 3
+  },
+  "completedWithoutSummary": 0,
+  "attempts": [
+   {
+    "run": 314,
+    "slot": "collect-tick-2026-11-28T19:00",
+    "outcome": "COMPLETED",
+    "platform": "pick6",
+    "recorded": 0,
+    "refused": 0,
+    "reason": "PICKS_TOO_CLOSE_TO_LOCK",
+    "eligiblePicks": 1,
+    "distinctGames": 0,
+    "usablePicks": 0
+   },
+   {
+    "run": 314,
+    "slot": "collect-tick-2026-11-28T19:00",
+    "outcome": "COMPLETED",
+    "platform": "prizepicks",
+    "recorded": 0,
+    "refused": 0,
+    "reason": "TOO_FEW_DISTINCT_GAMES",
+    "eligiblePicks": 5,
+    "distinctGames": 1,
+    "usablePicks": 3
+   },
+   {
+    "run": 319,
+    "slot": "collect-tick-2026-11-29T00:00",
+    "outcome": "COMPLETED",
+    "platform": "pick6",
+    "recorded": 0,
+    "refused": 0,
+    "reason": "TOO_FEW_DISTINCT_GAMES",
+    "eligiblePicks": 3,
+    "distinctGames": 1,
+    "usablePicks": 2
+   },
+   {
+    "run": 319,
+    "slot": "collect-tick-2026-11-29T00:00",
+    "outcome": "COMPLETED",
+    "platform": "prizepicks",
+    "recorded": 0,
+    "refused": 0,
+    "reason": "TOO_FEW_DISTINCT_GAMES",
+    "eligiblePicks": 10,
+    "distinctGames": 1,
+    "usablePicks": 5
+   }
+  ]
+ },
+ "penny": {
+  "registered": true,
+  "registeredAt": "2026-11-28T07:37:37.232413+00:00",
+  "entries": 0,
+  "settlements": 0,
+  "mismatches": 0,
+  "byReason": {},
+  "sourceEntriesSinceRegistration": 0,
+  "sourceEntriesNotMirrored": 0
+ },
+ "captureReconciliationLastSlates": [
+  {
+   "date": "2026-11-27",
+   "listedGames": 11,
+   "selectedGames": 2,
+   "capturedGames": 2,
+   "sourceLines": 78,
+   "selectedAwaitingStart": 0
+  },
+  {
+   "date": "2026-11-28",
+   "listedGames": 5,
+   "selectedGames": 3,
+   "capturedGames": 2,
+   "sourceLines": 63,
+   "selectedAwaitingStart": 0
+  },
+  {
+   "date": "2026-11-29",
+   "listedGames": 2,
+   "selectedGames": 2,
+   "capturedGames": 0,
+   "sourceLines": 0,
+   "selectedAwaitingStart": 2
+  }
+ ]
+}

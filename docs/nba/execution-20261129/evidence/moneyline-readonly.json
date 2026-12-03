@@ -1,0 +1,188 @@
+{
+  "at": "2026-11-29T11:28:08.497Z",
+  "project": "fzyjazhvkstvwwzjhlrr",
+  "readOnly": true,
+  "accounts": [
+    {
+      "id": 2,
+      "slug": "nba-elo-research-v1",
+      "initial_cents": 100000,
+      "positions": 8,
+      "settled": 8,
+      "open": 0,
+      "won": 5,
+      "lost": 3,
+      "profit_cents": 1550,
+      "equity_cents": 101550
+    },
+    {
+      "id": 3,
+      "slug": "nba-elo-100x10-v1",
+      "initial_cents": 100000,
+      "positions": 0,
+      "settled": 0,
+      "open": 0,
+      "won": 0,
+      "lost": 0,
+      "profit_cents": 0,
+      "equity_cents": 100000
+    }
+  ],
+  "positions": [
+    {
+      "id": 2,
+      "selection": "Detroit Pistons",
+      "stake_cents": 1000,
+      "american_odds": -118,
+      "outcome": "won",
+      "profit_cents": 847,
+      "placed_at": "2026-10-08 23:24:34.170589+00",
+      "settled_at": "2026-10-30 06:53:27.549813+00"
+    },
+    {
+      "id": 3,
+      "selection": "New York Knicks",
+      "stake_cents": 990,
+      "american_odds": -184,
+      "outcome": "lost",
+      "profit_cents": -990,
+      "placed_at": "2026-10-08 23:24:34.175156+00",
+      "settled_at": "2026-10-30 06:53:27.551646+00"
+    },
+    {
+      "id": 4,
+      "selection": "Oklahoma City Thunder",
+      "stake_cents": 980,
+      "american_odds": 120,
+      "outcome": "won",
+      "profit_cents": 1176,
+      "placed_at": "2026-10-08 23:24:34.176341+00",
+      "settled_at": "2026-10-30 06:53:27.551699+00"
+    },
+    {
+      "id": 5,
+      "selection": "Charlotte Hornets",
+      "stake_cents": 1010,
+      "american_odds": 104,
+      "outcome": "lost",
+      "profit_cents": -1010,
+      "placed_at": "2026-10-30 07:05:36.493315+00",
+      "settled_at": "2026-11-24 18:50:37.089162+00"
+    },
+    {
+      "id": 6,
+      "selection": "Orlando Magic",
+      "stake_cents": 1000,
+      "american_odds": 182,
+      "outcome": "won",
+      "profit_cents": 1820,
+      "placed_at": "2026-10-30 07:05:36.500413+00",
+      "settled_at": "2026-11-24 18:50:37.089287+00"
+    },
+    {
+      "id": 7,
+      "selection": "Los Angeles Lakers",
+      "stake_cents": 990,
+      "american_odds": -130,
+      "outcome": "lost",
+      "profit_cents": -990,
+      "placed_at": "2026-10-30 07:05:36.502191+00",
+      "settled_at": "2026-11-24 18:50:37.089298+00"
+    },
+    {
+      "id": 8,
+      "selection": "Detroit Pistons",
+      "stake_cents": 980,
+      "american_odds": -282,
+      "outcome": "won",
+      "profit_cents": 348,
+      "placed_at": "2026-10-30 07:05:36.503861+00",
+      "settled_at": "2026-11-24 18:50:37.089306+00"
+    },
+    {
+      "id": 9,
+      "selection": "Miami Heat",
+      "stake_cents": 970,
+      "american_odds": -278,
+      "outcome": "won",
+      "profit_cents": 349,
+      "placed_at": "2026-10-30 07:05:36.505451+00",
+      "settled_at": "2026-11-24 18:50:37.089315+00"
+    }
+  ],
+  "latestDailySlots": [
+    {
+      "slot_key": "moneyline-h2h-2026-11-28",
+      "claimed_at": "2026-11-28 11:57:02.0761+00",
+      "run_id": 6,
+      "status": "completed",
+      "finished_at": "2026-11-28 11:57:27.211472+00",
+      "receipt": {
+        "runId": 6,
+        "status": "refreshed",
+        "nba": {
+          "track": "nba",
+          "outcome": "saved",
+          "gamesStored": 9,
+          "skippedLive": 0,
+          "oddsInserted": 96,
+          "oddsVerified": 96,
+          "pricesOffered": 96,
+          "providerGames": 9,
+          "rejectedEvents": 0,
+          "skippedMarkets": 0,
+          "newestSourceObservedAt": "2026-11-28T11:57:01.000Z"
+        },
+        "automaticRetry": false,
+        "realMoneyEnabled": false,
+        "automaticBettingEnabled": false
+      }
+    }
+  ],
+  "independentDecimalRecomputation": {
+    "profitCents": 1550,
+    "equityCents": 101550,
+    "rows": [
+      {
+        "positionId": 2,
+        "expectedProfitCents": 847,
+        "storedProfitCents": 847
+      },
+      {
+        "positionId": 3,
+        "expectedProfitCents": -990,
+        "storedProfitCents": -990
+      },
+      {
+        "positionId": 4,
+        "expectedProfitCents": 1176,
+        "storedProfitCents": 1176
+      },
+      {
+        "positionId": 5,
+        "expectedProfitCents": -1010,
+        "storedProfitCents": -1010
+      },
+      {
+        "positionId": 6,
+        "expectedProfitCents": 1820,
+        "storedProfitCents": 1820
+      },
+      {
+        "positionId": 7,
+        "expectedProfitCents": -990,
+        "storedProfitCents": -990
+      },
+      {
+        "positionId": 8,
+        "expectedProfitCents": 348,
+        "storedProfitCents": 348
+      },
+      {
+        "positionId": 9,
+        "expectedProfitCents": 349,
+        "storedProfitCents": 349
+      }
+    ]
+  }
+}

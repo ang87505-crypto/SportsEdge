@@ -5,7 +5,7 @@
  *
  * Deduplication is only for analytics. Source/platform rows remain visible.
  */
-import {MODEL_VERSION,OBSERVATION_RULES} from './contract.ts';
+import {MODEL_VERSION,OBSERVATION_RULES,SELECTION_VERSION} from './contract.ts';
 import {playerKey} from './identity.ts';
 import {validProbabilities,type ResearchRaw} from './research.ts';
 
@@ -19,6 +19,8 @@ export type WatchRow={
  tieProbability:number|null;outcome:WatchOutcome;actual:number|null;gradedAt:string|null;
  gradeRevision:number|null;gradeOutcome:string|null;
  isUnique:boolean;status:'scored'|'unscorable';source:'the_odds_api';
+ selectionStatus:'recorded'|'skipped'|'none';selectionReason:string|null;selectionVersion:string|null;
+ forecastReason:string|null;
 };
 export type WatchTotals={
  lines:number;uniqueLines:number;games:number;graded:number;wins:number;losses:number;
@@ -48,6 +50,9 @@ export function watchOnlyLedger(r:ResearchRaw,asOf=r.nowIso){
  for(const p of [...r.predictions].sort((a,b)=>a.id-b.id)){
   if(p.model_version===MODEL_VERSION&&!predictions.has(p.observation_id))predictions.set(p.observation_id,p);
  }
+ const decisions=new Map<number,ResearchRaw['picks'][number]>();
+ for(const k of [...r.picks].sort((a,b)=>a.id-b.id))if(k.selection_version===SELECTION_VERSION&&
+  (!k.decided_at||valid(time(k.decided_at))&&time(k.decided_at)<=now)&&!decisions.has(k.prediction_id))decisions.set(k.prediction_id,k);
  const results=new Map<number,ResearchRaw['results'][number]>();
  for(const grade of r.results){
   const t=time(grade.graded_at);
@@ -74,6 +79,7 @@ export function watchOnlyLedger(r:ResearchRaw,asOf=r.nowIso){
   const isUnique=!seenGlobal.has(key);
   seenGlobal.add(key);
   const p=predictions.get(o.id);
+  const decision=p?decisions.get(p.id):undefined;
   const validForecast=Boolean(p&&p.status==='scored'&&p.athlete_id&&
    p.p_more!==null&&p.p_less!==null&&p.p_tie!==null&&
    validProbabilities({pMore:Number(p.p_more),pLess:Number(p.p_less),pTie:Number(p.p_tie)})&&
@@ -103,7 +109,9 @@ export function watchOnlyLedger(r:ResearchRaw,asOf=r.nowIso){
    tieProbability:validForecast?Number(p!.p_tie):null,outcome,
    actual:correctGrade?actual:null,gradedAt:correctGrade?grade!.graded_at:null,
    gradeRevision:correctGrade?grade!.revision:null,gradeOutcome:correctGrade?grade!.outcome:null,
-   isUnique,status:validForecast?'scored':'unscorable',source:'the_odds_api'});
+   isUnique,status:validForecast?'scored':'unscorable',source:'the_odds_api',
+   selectionStatus:decision?.status==='recorded'?'recorded':decision?.status==='skipped'?'skipped':'none',
+   selectionReason:decision?.reason??null,selectionVersion:decision?.selection_version??null,forecastReason:p?.reason??null});
  }
  rows.sort((a,b)=>b.lockAt.localeCompare(a.lockAt)||a.player.localeCompare(b.player)||a.line-b.line||a.platform.localeCompare(b.platform));
  const filter=(threshold:number,dates?:string,platform?:string)=>{

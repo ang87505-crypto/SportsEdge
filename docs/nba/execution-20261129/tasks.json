@@ -1,0 +1,383 @@
+{
+  "schema": "nba-execution-tasks-v1",
+  "baseCommit": "374777627189a965afa2c7f77919e6354aa8146b",
+  "branch": "nba/autonomous-v04-20261129",
+  "tasks": [
+    {
+      "id": "NBA-T01",
+      "title": "Reconcile available, selected and captured games",
+      "acceptance": "Every missing past selection has an evidenced reason; future scheduled selections are excluded from missed-game counts.",
+      "status": "VERIFIED",
+      "implementation": "VERIFIED_IN_TESTS",
+      "productionWitness": "evidence/hosted-candidate-pipeline.json @ 2026-11-29T11:22:55.963Z",
+      "blockers": [],
+      "nextAction": "Re-confirmed on PR #245 runs (11 selected_game_never_claimed, all DAILY_CAP-attributed); main-branch receipt with T04 after release.",
+      "operational": "OBSERVED_HOSTED_READ_ONLY"
+    },
+    {
+      "id": "NBA-T02",
+      "title": "Reproduce and repair the rolling-budget collision",
+      "acceptance": "The failing scenario passes after the repair, caps still hold, and a genuine later capture verifies the intended behavior.",
+      "status": "DECISION_PENDING",
+      "implementation": "VERIFIED_IN_TESTS",
+      "productionWitness": null,
+      "blockers": [
+        "Frozen capture-v1 is unchanged. Proposal needs new capture protocol/version and reviewed release; no genuine later capture witness."
+      ],
+      "nextAction": "Owner decision: decisions/T02-capture-planning.md (recommend option B). Independent checks added (SQL-rule oracle, exact 24 h boundary).",
+      "operational": "NOT_RELEASED"
+    },
+    {
+      "id": "NBA-T03",
+      "title": "Integrate the post-release experiment manifest",
+      "acceptance": "The reviewed manifest is integrated through the authorized release process and the freeze check matches the released files.",
+      "status": "PARTIAL",
+      "implementation": "VERIFIED_IN_TESTS",
+      "productionWitness": null,
+      "blockers": [
+        "Candidate includes #240; not integrated into released main."
+      ],
+      "nextAction": "After the stock-gate freeze lifts and an authorized release: run experiment-freeze-check on main (candidate is FROZEN_MATCH at 5327b08).",
+      "findings": {
+        "freezeCheck": "FROZEN_MATCH (no drift, no recorded changes) at 0b3c3a7 against manifest frozen at 3747776",
+        "vsPR240": "manifest byte-identical to #240 head cca0612"
+      },
+      "operational": "NOT_RELEASED"
+    },
+    {
+      "id": "NBA-T04",
+      "title": "Integrate and surface the pipeline verifier",
+      "acceptance": "A current main-branch read-only receipt is available and its actual findings, including ISSUES, are visible and understandable.",
+      "status": "PARTIAL",
+      "implementation": "VERIFIED_IN_TESTS",
+      "productionWitness": null,
+      "blockers": [
+        "#241 integrated and extended in #244 candidate. Needs main-branch diagnostic receipt after authorized release."
+      ],
+      "nextAction": "Inspect exact-head CI diagnostics and visible ISSUES/INCOMPLETE summary.",
+      "operational": "NOT_RELEASED (candidate runs observed on PR #245 against hosted data)",
+      "findings": {
+        "extensions": "leg-level DNP evidence, shadow provenance, verified tip-off chronology, entry formation",
+        "readOnly": "GET-only store; ledger script GET-only (tested)",
+        "publicLogs": "Repository is public: verifier job logs (including database host and diagnostic IDs, no player names or credentials) are publicly readable.",
+        "prSecrets": "pull_request runs on same-repo branches receive the service key; fork PRs do not. Owner may prefer main-only or environment-gated secrets."
+      }
+    },
+    {
+      "id": "NBA-T05",
+      "title": "Compare broader original-line sources",
+      "acceptance": "A source decision identifies what coverage is actually attainable and what remains unavailable; no free-feed capability is assumed.",
+      "status": "DECISION_PENDING",
+      "implementation": "NOT_APPLICABLE (source assessment)",
+      "productionWitness": "research-and-source-review.md: existing licensed feed sample (1,299 observations, 267 qualifying decisions); PrizePicks terms 16(l) restrict automated access; manual import has no genuine pre-lock sample",
+      "blockers": [
+        "Owner source decision; recommendation: keep the approved feed; no verified permitted alternative."
+      ],
+      "nextAction": "Owner: confirm keeping the existing feed (recommended) or name a permitted source to sample.",
+      "operational": "NOT_APPLICABLE"
+    },
+    {
+      "id": "NBA-T06",
+      "title": "Implement the selected additional-line ingestion path",
+      "acceptance": "A genuine pregame record is admitted once and later graded without being represented as a provider-sourced line; invalid and after-lock cases are refused.",
+      "status": "CONDITIONAL",
+      "implementation": "NOT_STARTED (no selected source)",
+      "productionWitness": null,
+      "blockers": [
+        "Depends on a T05 source selection; no speculative importer built."
+      ],
+      "nextAction": "None until T05 selects a permitted source.",
+      "operational": "NOT_APPLICABLE"
+    },
+    {
+      "id": "NBA-T07",
+      "title": "Verify every captured prediction and the 60%+ views",
+      "acceptance": "Stored counts reconcile with the UI, platform duplicates are handled explicitly, and every captured candidate has its original forecast and decision reason.",
+      "status": "PARTIAL",
+      "implementation": "VERIFIED_IN_TESTS",
+      "productionWitness": null,
+      "blockers": [
+        "Candidate retains original skipped/unscorable reasons and confidence definitions. Production/UI count reconciliation remains."
+      ],
+      "nextAction": "After release: reconcile deployed watch/predictions counts with the verifier receipt on desktop and mobile.",
+      "operational": "NOT_RELEASED"
+    },
+    {
+      "id": "NBA-T08",
+      "title": "Prove zero extra odds requests for saved-line tracking",
+      "acceptance": "Saved-line replay and grading produce the expected results with zero additional odds-provider calls and no per-bet AI call.",
+      "status": "VERIFIED",
+      "implementation": "VERIFIED_IN_TESTS",
+      "productionWitness": null,
+      "blockers": [],
+      "nextAction": "None; re-run with the cumulative suite.",
+      "operational": "NOT_APPLICABLE (static/offline property of the code paths)",
+      "findings": {
+        "tests": [
+          "scripts/props-saved-data-boundary.test.mjs (import graph from 11 NBA read entry points; positive controls)",
+          "scripts/props-watch-replay.test.mjs (network refused)",
+          "src/lib/server/props-research-data.test.mjs (select-only)",
+          "src/lib/command/watch-only.test.mjs (no odds call)"
+        ],
+        "limits": "Chat (/api/command) can call an Anthropic model per question only when COMMAND_LLM_ENABLED with key, ledger and a daily cap <= $50; never per bet. Production env not readable here."
+      }
+    },
+    {
+      "id": "NBA-T09",
+      "title": "Verify timestamps, locks, identity and duplicate handling",
+      "acceptance": "After an applicable change, current sources and any importer pass chronology/identity checks; existing clean evidence can close the unchanged path.",
+      "status": "VERIFIED",
+      "implementation": "VERIFIED_IN_TESTS",
+      "productionWitness": "evidence/hosted-pr245-9cc63b4-tipoff.json @ 2026-11-29T18:35:52Z: 0 predictions/picks after lock, 0 cutoff after prediction, min lock lead 70 min (267 lines), 47 entries 0 problems 0 duplicate real lines; verified tip-off check CLEAN on 36/36 linked games",
+      "blockers": [],
+      "nextAction": "Owner decision (optional hardening): lock at min(feed start, official start) or entry guard >= 12 min before feed lock, as a new protocol version.",
+      "operational": "OBSERVED_HOSTED_READ_ONLY",
+      "findings": {
+        "officialStartOffset": "All 36 linked games: official ESPN start is exactly 10 min earlier than the odds-feed start used as lock. Observation lockBufferMs (10 min) keeps every prediction before the official start; entries form within the capture run (min lead 70 min). The DB entry guard alone (2 min before feed lock) would allow an entry up to 8 min after official start: recorded as an owner decision (lock definition is frozen)."
+      }
+    },
+    {
+      "id": "NBA-T10",
+      "title": "Resolve the old DNP diagnostic gap and preserve correct grading",
+      "acceptance": "Actual settlements reconcile; any surviving false diagnostic is corrected without rewriting valid results, and a genuine later correction remains auditable.",
+      "status": "VERIFIED_PENDING_EVENT",
+      "implementation": "VERIFIED_IN_TESTS",
+      "productionWitness": "evidence/hosted-pr245-6c1692b.json @ 2026-11-29T18:31:50.581Z: money audit CLEAN, 47/47 entries VERIFIED, 6 DNP voids independently proven",
+      "blockers": [
+        "A genuine later result correction has not occurred; the append-only revision path is covered by existing replay/SQL tests until one does."
+      ],
+      "nextAction": "Re-run the main-branch verifier after an authorized release; record the first genuine grade correction when it occurs.",
+      "findings": {
+        "before": "6 SETTLED_BUT_UNGRADED (34, 35, 37, 39, 44, 47), each one stored void_dnp leg",
+        "cause": "Diagnostic error: the audit required header status.period, which stored ESPN summary headers do not carry (proved by periodSource=team_minutes on all six).",
+        "repair": "6cb8ae5 names the failed check; 6c1692b proves absence from both teams' matching 240+25k minute totals when the period is absent. No stored grade or settlement changed.",
+        "rawResponses": [
+          701,
+          801,
+          973
+        ]
+      },
+      "operational": "OBSERVED_HOSTED_READ_ONLY (candidate diagnostic on PR #245; main-branch receipt after release)"
+    },
+    {
+      "id": "NBA-T11",
+      "title": "Reconcile virtual money and payout provenance",
+      "acceptance": "Each priced account balances to integer cents; unknown payouts remain visibly unknown and separate from real or broker-reported money.",
+      "status": "VERIFIED",
+      "implementation": "VERIFIED_IN_TESTS",
+      "productionWitness": "evidence/hosted-pr245-6c1692b.json: accounting identity holds for all 4 props accounts; prizepicks-v1 -250 cents on 16,000 staked (independent: 20x-500 + 9x+1000 + 3x+250), bankroll 49,750; pick6-v1 15 unknown-payout entries (7,500 cents) excluded from profit/ROI and shown without a bankroll",
+      "blockers": [],
+      "nextAction": "Recheck page/chat balances during T21 with the same dated evidence.",
+      "operational": "OBSERVED_HOSTED_READ_ONLY",
+      "findings": {
+        "sql": "props_record_entry locks the account row; funds = initial + known profit - open/unknown stakes; daily limit inside the lock",
+        "tests": "database/props/tests/props_entry_race.sh (two sessions, B waits ~2 s then PROPS_ENTRY_BANKROLL; mutation without the lock fails) and props_entry_race_fixture.sql (daily limit)"
+      }
+    },
+    {
+      "id": "NBA-T12",
+      "title": "Witness the penny cohort's first eligible entry",
+      "acceptance": "Both arms mirror the same eligible before-lock source entry once, stakes match the frozen policy, and its later returns are independently checked.",
+      "status": "WAITING_FOR_EVENT",
+      "implementation": "VERIFIED_IN_TESTS",
+      "productionWitness": null,
+      "blockers": [
+        "First eligible two-game source entry after 2026-11-28T07:37:37Z; never backfill. Likely rare until a capture-v2 decision lets one run see two games."
+      ],
+      "nextAction": "Read entryFormation and penny sections of the next verifier receipt; when a source entry is recorded, recompute both arms and later returns.",
+      "operational": "WAITING_FOR_EVENT",
+      "findings": {
+        "zeroEntries": "evidence/hosted-pr245-7392644-entry-formation.json: 2 collect runs since registration, each with picks from one game only (TOO_FEW_DISTINCT_GAMES x3, PICKS_TOO_CLOSE_TO_LOCK x1); entries need two games before first lock. Interaction of frozen capture arms and entry rules (see decisions/T02-capture-planning.md).",
+        "policyFixtures": "0.65^2 x 0.98 = 0.41405 -> 8 cents; 0.75^2 x 0.98 = 0.55125 -> 21 cents; flat 10 cents (penny-paper tests)"
+      }
+    },
+    {
+      "id": "NBA-T13",
+      "title": "Verify the newly released recalibration shadow after outcomes",
+      "acceptance": "A genuine forecast-to-result pair reaches the comparison, with the original registration boundary and model hashes preserved.",
+      "status": "VERIFIED",
+      "implementation": "VERIFIED_IN_TESTS",
+      "productionWitness": "evidence/hosted-engine-46252983230.json (46 admitted pairs on main engine 3747776) + evidence/hosted-pr245-6c1692b.json monotoneShadow CLEAN: 63/63 rows frozen digests, research-only, post-registration, before lock, baseline-linked, never picked",
+      "blockers": [],
+      "nextAction": "None for T13; research verdict continues under T18.",
+      "findings": {
+        "pairs": 46,
+        "dates": 1,
+        "games": 2,
+        "decisions": 5,
+        "refusedAfterLock": 0,
+        "invalidPredictions": 0,
+        "excludedBeforeRegistration": 819,
+        "unpaired": 320,
+        "ungraded": 5,
+        "verdict": "INSUFFICIENT_DATA (46/500 lines, 1/14 dates, 2/50 games, 5/100 decisions)"
+      },
+      "operational": "OBSERVED_HOSTED_READ_ONLY",
+      "research": "COLLECTING (T18 gate: 46/500 lines, 1/14 dates, 2/50 games, 5/100 decisions at 2026-11-29T10:34Z)"
+    },
+    {
+      "id": "NBA-T14",
+      "title": "Connect the four ablation experiments to automatic evidence",
+      "acceptance": "Each of the four studies consumes its own valid forward receipt automatically or reports a specific remaining blocker; historical output is not credited as forward.",
+      "status": "PARTIAL",
+      "implementation": "VERIFIED_IN_TESTS",
+      "productionWitness": null,
+      "blockers": [
+        "Candidate engine consumes frozen ablation rows for all four existing studies. Needs approved deployment and actual main-branch producer/consumer receipt."
+      ],
+      "nextAction": "After release: confirm research-engine consumes ablation receipts for all four studies (main currently lists them as evidence gaps).",
+      "operational": "NOT_RELEASED"
+    },
+    {
+      "id": "NBA-T15",
+      "title": "Resolve the four registered v2 challenger integrations",
+      "acceptance": "Every registration has an evidenced producer/consumer path or a recorded retirement/blocker; none remains RUNNING by label alone.",
+      "status": "PARTIAL",
+      "implementation": "VERIFIED_IN_TESTS",
+      "productionWitness": null,
+      "blockers": [
+        "Needs authorized release so the scheduled props-research snapshot and research engine run this code on main."
+      ],
+      "nextAction": "After release: confirm the next research-data props-research receipt carries the v2 block and the engine moves the four registrations off label-only RUNNING.",
+      "operational": "NOT_RELEASED",
+      "research": "NOT_TESTED_FORWARD (retrospective NO_CLEAR_EFFECT for all four)",
+      "findings": {
+        "recovered": "scorer byte-identical from 035625f; spec eee835a5; frozen artifact from PR #164 report (63008b3) digest 5a61e9c9",
+        "producer": "research snapshot evaluateChallengersV2 on real captured lines vs recal baseline",
+        "consumer": "research-engine propsResearchV2Results per variant",
+        "protocolNote": "Registered forward fold named proxy lines; producer uses real lines under the registered real-line review gate. Owner may confirm this reading."
+      }
+    },
+    {
+      "id": "NBA-T16",
+      "title": "Add opponent-rate and low-minutes forward producers",
+      "acceptance": "Genuine future forecasts are frozen, graded and consumed by the appropriate experiment; live selections remain unchanged.",
+      "status": "DECISION_PENDING",
+      "implementation": "NOT_STARTED (protocol requires separate approval)",
+      "productionWitness": null,
+      "blockers": [
+        "Both protocols require a separately approved forward shadow; fit season 2025-26 and boundary are part of that approval (decisions/T16-T17-research-scope.md)."
+      ],
+      "nextAction": "Owner: approve or decline the forward shadows; on approval fit on pinned player_box_2026.csv and reuse the T15 producer/consumer pattern (low-minutes first).",
+      "operational": "NOT_RELEASED",
+      "research": "QUALIFIES_FOR_FORWARD_TEST (retrospective only)"
+    },
+    {
+      "id": "NBA-T17",
+      "title": "Resolve injury/rotation source scope",
+      "acceptance": "Either an evidenced authorized source contract is selected or the feature is clearly deferred; no invented injury inputs or presumed accuracy gain.",
+      "status": "DECISION_PENDING",
+      "implementation": "NOT_APPLICABLE",
+      "productionWitness": null,
+      "blockers": [
+        "No authorized timestamped pre-lock injury/rotation source exists."
+      ],
+      "nextAction": "Owner: confirm explicit deferral (recommended) per decisions/T16-T17-research-scope.md.",
+      "operational": "NOT_APPLICABLE",
+      "research": "NOT_TESTED"
+    },
+    {
+      "id": "NBA-T18",
+      "title": "Continue the registered forward evaluation gates",
+      "acceptance": "Each model receives its actual protocol verdict after valid evidence accumulates; no threshold is lowered and no promotion is automatic.",
+      "status": "WAITING_FOR_EVENT",
+      "implementation": "EXISTING_PRODUCERS",
+      "productionWitness": null,
+      "blockers": [
+        "v1 31/50 games, 81/100 decisions; v2 12/14 dates, 22/50 games, 46/100 decisions; monotone 46/500 lines, 1/14 dates, 2/50 games, 5/100 decisions."
+      ],
+      "nextAction": "Keep gates unchanged; read later immutable engine receipts (v1 31/50 games, 81/100 decisions; v2 22/50 games, 46/100; monotone 46/500 lines at 2026-11-29T10:34Z).",
+      "research": "COLLECTING"
+    },
+    {
+      "id": "NBA-T19",
+      "title": "Turn calibration and error evidence into bounded research",
+      "acceptance": "Any change proposal cites a specific diagnostic and independent evaluation plan; no claim that adding layers or increasing stake improves accuracy.",
+      "status": "VERIFIED",
+      "implementation": "NOT_APPLICABLE (decision task)",
+      "productionWitness": "evidence/hosted-engine-46252983230.json sportsScorecard: 956 non-tie lines, 36 games, 19 dates; 120/201 picks = 59.70% (95% 52.8-66.2%); mean confidence 65.04%; gap 5.34 pts (-2.72..+13.54); Brier 0.250605 vs 0.25 (diff -0.0063..+0.0073)",
+      "blockers": [],
+      "nextAction": "None; revisit when T18 gates or a new pre-registered hypothesis justify it. No profitability claim.",
+      "research": "INCONCLUSIVE (no justified change)"
+    },
+    {
+      "id": "NBA-T20",
+      "title": "Verify actual scheduled recovery and health reporting",
+      "acceptance": "An actual eligible slate reaches the intended capture/settle path; missed windows, late jobs, blocked entries and safety-brake state are reported accurately.",
+      "status": "VERIFIED",
+      "implementation": "VERIFIED_IN_TESTS (existing backup-coverage, scheduler, worker tests)",
+      "productionWitness": "PR #245 verifier receipts: 330 runs, 0 failed/abandoned, 0 stuck; collect COMPLETED 31, BUDGET_EXHAUSTED 5, NOTHING_DUE 249; settle COMPLETED 44; start delay p50 2,225 s, p90 4,112 s, max 38,040 s; safety brake after settle runs 46252863938 and 46284184863: trip=false, n=150, hit rate 0.5933, Wilson upper 0.6687 >= break-even 0.577 (independently recomputed 0.6687)",
+      "blockers": [],
+      "nextAction": "Optional: surface brake state on the owner page; keep Vercel backups as the practical trigger given GitHub cron gaps.",
+      "operational": "OBSERVED_PRODUCTION_RUNS (main 3747776)",
+      "findings": {
+        "ghCron": "Since 2026-11-28T11:00Z props-tick ran 3x from GitHub schedule and 19x via Vercel backup dispatch; backups carry capture.",
+        "weeklyLearn": "2026-11-29: Vercel backup dispatched at 16:33Z; GitHub schedule fired 8.5 h late at 18:31Z; second run SKIPPED_SHADOW_CAPACITY (no duplicate training; all three shadow slots occupied).",
+        "entryFormation": "Blocked entries now reported per run (T12)."
+      }
+    },
+    {
+      "id": "NBA-T21",
+      "title": "Finish NBA pages, chatbot answers and owner controls",
+      "acceptance": "The same evidence produces consistent answers across pages/chat; actual protected controls and relevant failure states behave as specified.",
+      "status": "PARTIAL",
+      "implementation": "VERIFIED_IN_TESTS (existing assistant/page tests; CI desktop+mobile browser smoke on c3ad180)",
+      "productionWitness": "evidence/production-nba-pages-review.json: 6 NBA routes x 2 widths on production main, all 200, 0 px overflow, GET only; bankroll $497.50 matches hosted audit; anonymous owner-control GET refused 401",
+      "blockers": [
+        "Candidate interactive review needs the PR #245 Vercel preview; this environment's network allowlist admits only the production host (preview request refused by the proxy, HTTP 403, 2026-11-29T20:30Z). Production runs main, not the candidate watch-page changes; a local build has no database.",
+        "Owner usability acceptance after an authorized release."
+      ],
+      "nextAction": "Owner (or a session whose environment allows the preview host): review /paper-betting/watch, /props, /predictions, /props-research and /research/nba on the PR #245 preview at desktop and mobile widths, compare counts with evidence/hosted-pr245-*.json.",
+      "operational": "NOT_RELEASED",
+      "findings": {
+        "chatCoverage": "Current-slate coverage IS answered: whyNoPicks (src/lib/props/no-picks.ts, tested) reports each planned game as captured, budget-refused, waiting for its window or missed. Not in chat: the historical multi-slate selected-vs-missed table (T01 diagnostics only) - an enhancement, not a broken answer.",
+        "unprivileged": "Saved-data read paths cannot reach write/paid code (T08 import-graph test)."
+      }
+    },
+    {
+      "id": "NBA-T22",
+      "title": "Reconcile old NBA moneyline paper work and current scope",
+      "acceptance": "The old batch has an accurate settled/unknown record and the moneyline track has explicit operational scope; no duplicate collector or unapproved automatic wager path.",
+      "status": "VERIFIED",
+      "implementation": "NOT_APPLICABLE (reconciliation)",
+      "productionWitness": "evidence/moneyline-readonly.json: nba-elo-research-v1 8 positions settled (5 won, 3 lost), +1,550 cents, equity 101,550; independent Decimal half-up recomputation matches all 8; nba-elo-100x10-v1 0 positions, 100,000",
+      "blockers": [],
+      "nextAction": "None; daily saved-odds collection only; placement remains owner-controlled; no automatic wager path added.",
+      "operational": "OBSERVED_HOSTED_READ_ONLY (dated 2026-11-29T11:28Z)"
+    },
+    {
+      "id": "NBA-T23",
+      "title": "Close NBA acceptance and stale release records",
+      "acceptance": "One current NBA completion record lists accepted behavior, source coverage, waiting research and every remaining genuine blocker; review T01\u2013T22, full current-source journey and overlapping PRs without repeating completed approvals.",
+      "status": "PARTIAL",
+      "implementation": "IN_PROGRESS",
+      "productionWitness": null,
+      "blockers": [
+        "T21 interactive journey review (filters, detail views, chat answers) against real records; release-dependent acceptance for T02-T04, T07, T14, T15."
+      ],
+      "nextAction": "Resolve the T21 coverage answer, then rerun the cumulative suite, PostgreSQL suite and CI and reassess readiness.",
+      "operational": "NOT_RELEASED",
+      "findings": {
+        "audit": "Self-review by the implementing agent (no separate reviewer). Final diff since ea9b76c: 29 code/test files, no frozen file changed (FROZEN_MATCH at 5327b08), no production write path or credential added, grants only in disposable fixtures."
+      }
+    }
+  ],
+  "pr": "https://github.com/ang87505-crypto/SportsEdge/pull/245",
+  "continuation": {
+    "branch": "claude/stoic-hypatia-c063jk",
+    "basedOn": "ea9b76ce856f3306e738f5ec037c4f5ca5c1a6df",
+    "note": "Session-permitted continuation of PR #244 (fast-forward, history preserved). Successor draft PR follows the first push.",
+    "recovery": "2026-11-29T18:20Z: no remote branch newer than ea9b76c holds NBA work (219 heads checked; only automated research-data/ops-status moved). The previous conversation's \"599 tests, recovered v2 artifacts, low-minutes/v2 producers\" are not on any pushed branch and are recorded as unrecoverable; candidate baseline reproduced 585/0/11 with codeSha256 313141260c5b and disposable PostgreSQL 11/11 with zero skips."
+  },
+  "prHistory": [
+    "https://github.com/ang87505-crypto/SportsEdge/pull/244 (ea9b76c, superseded by #245 on the session branch)"
+  ],
+  "checkpoint": {
+    "at": "2026-11-29T20:10Z",
+    "codeHead": "c3ad180",
+    "docsHead": "(this commit)",
+    "cumulative": "evidence/checkpoint-11-final.json 614/0/11",
+    "postgres": "evidence/postgres-final-5327b08.log",
+    "ci": "c3ad180 all jobs success (skipped jobs are gated, not evidence)"
+  }
+}

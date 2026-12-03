@@ -1,0 +1,51 @@
+PROPS_V1_SQL_TESTS_PASS
+PROPS_BUDGET_V2_SQL_TESTS_PASS
+PROPS_MARKET_V1_SQL_TESTS_PASS
+PROPS_LEARNING_V1_SQL_TESTS_PASS
+PROPS_CAPTURE_V1_SQL_TESTS_PASS
+PROPS_BUDGET_V3_ACTUALS_SQL_TESTS_PASS
+PROPS_LAB_V1_SQL_TESTS_PASS
+PROPS_PENNY_PAPER_V1_SQL_TESTS_PASS
+NOTICE:  database "props_setup_t" does not exist, skipping
+Forward readiness missing-study-schema: NOT_READY (read-only query)
+FORWARD_STUDY_PRIVILEGES_PASS
+Forward readiness installed-and-repeated: READY (read-only query)
+Forward readiness excess-truncate-grant: NOT_READY (read-only query)
+Forward readiness grants-repaired-by-unchanged-bundle: READY (read-only query)
+Forward readiness legacy-disabled-trigger-regression: READY (read-only query)
+Forward readiness disabled-append-only-trigger: NOT_READY (read-only query)
+Forward readiness replica-only-append-only-trigger: NOT_READY (read-only query)
+Forward readiness always-enabled-append-only-trigger: READY (read-only query)
+Forward readiness origin-enabled-append-only-trigger: READY (read-only query)
+Forward readiness disabled-penny-freeze: NOT_READY (read-only query)
+Forward readiness restored-penny-freeze: READY (read-only query)
+Forward readiness replica-only-lab-chronology: NOT_READY (read-only query)
+Forward readiness restored-lab-chronology: READY (read-only query)
+Forward readiness append-only-missing-delete: NOT_READY (read-only query)
+Forward readiness restored-append-only-events: READY (read-only query)
+Forward readiness disabled-shadow-prediction-lock-guard: NOT_READY (read-only query)
+Forward readiness shadow-predictions-not-append-only: NOT_READY (read-only query)
+Forward readiness shadow-legacy-grants-reported-not-gated: READY (read-only query)
+NOTICE:  database "props_race_t" does not exist, skipping
+PROPS_ENTRY_DAILY_LIMIT_SQL_TESTS_PASS
+PROPS_ENTRY_FUNDS_RACE_PASS (B waited 2061 ms, refused PROPS_ENTRY_BANKROLL, 1 entry)
+✔ daily cycle end to end against the real schema (16703.15417ms)
+✔ collect still records lines and picks when the market tables are not migrated yet (6211.112325ms)
+✔ a promoted learning model picks into the v2 accounts while a shadow only scores (6832.062487ms)
+✔ a tampered active artifact falls back to the stats model and its accounts (7015.518114ms)
+✔ weekly learning loop: settle brake, train, evaluate, auto-switch, review and owner actions (17442.111658ms)
+✔ review fix: a learning-layer failure never costs the run its picks (13276.855028ms)
+✔ reliability: backup races, late arrivals and partial failures never repeat paid calls or entries (14106.70342ms)
+✔ monotone shadow: written before lock with source identity, and a failing shadow never changes picks or entries (18741.188979ms)
+✔ real PostgreSQL accepts the shadow once, preserves tie mass and source ID, and refuses a clock-crossed lock (1078.090627ms)
+✔ capture ticks end to end: plan once, windows, duplicate triggers, rolling budget carryover, picks and entries before lock (12707.637751ms)
+✔ accounting: the Nov 9->10 carryover refuses under v2 and prices exactly one game once v3 counts provider charges (3102.742817ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 100706.314228
+EXIT 0

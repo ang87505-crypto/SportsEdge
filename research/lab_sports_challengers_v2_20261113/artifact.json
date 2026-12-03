@@ -1,0 +1,178 @@
+{
+ "source": {
+  "report": "research/lab_sports_challengers_v2_20261113/report.json",
+  "commit": "63008b3b74710c8a3edd97b62bbc521005f40ab9",
+  "branch": "ai2/sports-challengers (PR #164, unmerged)",
+  "reportGitBlob": "b69582e8bab316ebd90a6ee85f92dfcd9dbb47b5", "reportSha256": "e9c76906491da3868994d8958f11a15113bec5f5ccfe3fc12f1fafc9907c191e",
+  "preRegistrationCommit": "035625f",
+  "committedAt": "2026-11-13T19:02:19Z",
+  "note": "Copied verbatim from report.artifact; weights frozen on all 2025-26 proxy lines before forwardStartsAt 2026-11-14T00:00:00Z."
+ },
+ "artifact": {
+  "experimentId": "lab-sports-challengers-v2",
+  "specSha256": "eee835a55f01aa22f3b7c25eea0b5c42138724a459ac31b6fe61397c1d8195d9",
+  "trainedOn": "all 2025-26 proxy lines",
+  "variants": {
+   "base": null,
+   "recal": {
+    "set": "recal",
+    "weights": {
+     "points": [
+      -0.09156513235408238,
+      0.47462927472799926
+     ],
+     "rebounds": [
+      -0.13131584543827246,
+      0.7970828004415177
+     ],
+     "assists": [
+      -0.11074637142456525,
+      0.823421259848782
+     ]
+    },
+    "lambda": {
+     "points": 0.01,
+     "rebounds": 0.01,
+     "assists": 0.01
+    },
+    "trainRows": {
+     "points": 23865,
+     "rebounds": 23865,
+     "assists": 23865
+    }
+   },
+   "side_asym": {
+    "set": "side_asym",
+    "weights": {
+     "points": [
+      0.07773207851036722,
+      0.26746550456245133,
+      0.9321443163133865
+     ],
+     "rebounds": [
+      -0.00790305814172222,
+      0.5186235147009718,
+      1.07366198789401
+     ],
+     "assists": [
+      -0.04395326980528006,
+      0.627304725978683,
+      0.9361148664606441
+     ]
+    },
+    "lambda": {
+     "points": 0.01,
+     "rebounds": 10,
+     "assists": 10
+    },
+    "trainRows": {
+     "points": 23865,
+     "rebounds": 23865,
+     "assists": 23865
+    }
+   },
+   "uncertainty": {
+    "set": "uncertainty",
+    "weights": {
+     "points": [
+      -0.06110075789294637,
+      0.9268242578901986,
+      -0.8249743478894898,
+      -0.696137768948675
+     ],
+     "rebounds": [
+      -0.11397247132817537,
+      1.1105019092994486,
+      -1.0105011219918707,
+      -0.1904364097549514
+     ],
+     "assists": [
+      -0.10525003827817309,
+      0.9334331636580457,
+      -0.3793695073020207,
+      -0.06554831991251668
+     ]
+    },
+    "lambda": {
+     "points": 0.01,
+     "rebounds": 0.01,
+     "assists": 10
+    },
+    "trainRows": {
+     "points": 23865,
+     "rebounds": 23865,
+     "assists": 23865
+    }
+   },
+   "line_gap": {
+    "set": "line_gap",
+    "weights": {
+     "points": [
+      -0.03417107880642685,
+      0.7564038556286322,
+      -0.2571638673172902
+     ],
+     "rebounds": [
+      -0.091992280951141,
+      0.9670979820964332,
+      -0.2860759754625295
+     ],
+     "assists": [
+      -0.08045186425513266,
+      0.9411960593162756,
+      -0.2583351783568944
+     ]
+    },
+    "lambda": {
+     "points": 10,
+     "rebounds": 10,
+     "assists": 0.01
+    },
+    "trainRows": {
+     "points": 23865,
+     "rebounds": 23865,
+     "assists": 23865
+    }
+   },
+   "all_new": {
+    "set": "all_new",
+    "weights": {
+     "points": [
+      0.031833623994433395,
+      0.5985782889468166,
+      0.9446020474946993,
+      -0.08513478341782534,
+      -0.16918915847833432,
+      -0.14019834224282512
+     ],
+     "rebounds": [
+      -0.017812224751109728,
+      0.734542677036696,
+      1.1736292596304596,
+      -0.5454080534345137,
+      0.043780977761995854,
+      -0.05350734826859854
+     ],
+     "assists": [
+      -0.043522725615488235,
+      0.763051402104984,
+      1.023794903616929,
+      -0.3006740107779339,
+      -0.025153848685010936,
+      -0.058614362022387755
+     ]
+    },
+    "lambda": {
+     "points": 10,
+     "rebounds": 1,
+     "assists": 10
+    },
+    "trainRows": {
+     "points": 23865,
+     "rebounds": 23865,
+     "assists": 23865
+    }
+   }
+  }
+ }
+}

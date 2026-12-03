@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {regrade,legOf,auditEntry,accountingIdentity} from './props-ledger-verify-lib.mjs';
+import {regrade,regradeWithSummary,legOf,auditEntry,accountingIdentity,indexRows} from './props-ledger-verify-lib.mjs';
 import {settleEntry} from '../src/lib/props/rules.ts';
 
 test('the ledger audit can only GET and never calls an RPC or the Odds API',()=>{
@@ -51,4 +51,55 @@ test('accounting identity flags impossible rows instead of hiding them',()=>{
  const x=accountingIdentity([{entry_id:1,stake_cents:500,outcome:'lost',profit_cents:0},{entry_id:2,stake_cents:500,outcome:'won',profit_cents:null},
   {entry_id:3,stake_cents:500,outcome:'won',profit_cents:-500}]);
  assert.equal(x.problems.length,3);
+});
+const completeSummary=()=>({header:{id:'401999991',competitions:[{id:'401999991',date:'2026-11-12T01:00:00Z',
+ status:{period:4,type:{name:'STATUS_FINAL',completed:true}},competitors:[
+  {homeAway:'home',score:'100',team:{abbreviation:'BOS'}},{homeAway:'away',score:'100',team:{abbreviation:'NY'}}]}]},
+ boxscore:{players:['BOS','NY'].map((abbreviation,t)=>({team:{abbreviation},statistics:[{keys:['minutes','points','rebounds','assists'],
+  athletes:Array.from({length:5},(_,i)=>({athlete:{id:String(100+t*10+i),displayName:'Synthetic '+t+' '+i},didNotPlay:false,stats:['48','20','5','4']}))}]}))}});
+test('a DNP absent from a complete stored final summary is independently verified without trusting the stored grade',()=>{
+ const evidence={eventId:'401999991',athleteId:'999',homeAbbr:'BOS',awayAbbr:'NY',body:completeSummary()};
+ assert.deepEqual(regradeWithSummary({stat:'points',line:20.5},null,evidence),{state:'graded',outcome:'void_dnp',actual:null,evidence:'complete_final_summary_absence',periods:4,periodSource:'header'});
+ // ESPN summary headers can omit the period: absence is then proven only if BOTH teams' minutes match the same total.
+ const noPeriod=structuredClone(evidence);delete noPeriod.body.header.competitions[0].status.period;
+ assert.deepEqual(regradeWithSummary({stat:'points',line:20.5},null,noPeriod),
+  {state:'graded',outcome:'void_dnp',actual:null,evidence:'complete_final_summary_absence',periods:4,periodSource:'team_minutes'});
+ const otNoPeriod=structuredClone(noPeriod);
+ for(const a of otNoPeriod.body.boxscore.players.flatMap(t=>t.statistics[0].athletes))a.stats[0]='53'; // 5 x 53 = 265 = one overtime
+ assert.equal(regradeWithSummary({stat:'points',line:20.5},null,otNoPeriod).periods,5);
+ const mixed=structuredClone(otNoPeriod);for(const a of mixed.body.boxscore.players[0].statistics[0].athletes)a.stats[0]='48'; // 240 vs 265
+ assert.deepEqual(regradeWithSummary({stat:'points',line:20.5},null,mixed),{state:'NO_BOX_SCORE',summary:'team_minutes'});
+ const offGrid=structuredClone(noPeriod);for(const t of offGrid.body.boxscore.players)for(const a of t.statistics[0].athletes)a.stats[0]='50'; // 250
+ assert.deepEqual(regradeWithSummary({stat:'points',line:20.5},null,offGrid),{state:'NO_BOX_SCORE',summary:'team_minutes'});
+ for(const bad of ['4',null,3,21,4.5]){const e=structuredClone(evidence);e.body.header.competitions[0].status.period=bad;
+  assert.deepEqual(regradeWithSummary({stat:'points',line:20.5},null,e),{state:'NO_BOX_SCORE',summary:'invalid_period'},String(bad));}
+});
+test('missing, partial, wrong-game and unfinal summary evidence never manufactures a DNP void',()=>{
+ const evidence={eventId:'401999991',athleteId:'999',homeAbbr:'BOS',awayAbbr:'NY',body:completeSummary()};
+ // Each rejected summary stays ungraded and names the check it failed; a rejection is never a grade.
+ const mutations=[[e=>e.eventId='401999992','wrong_event'],[e=>e.body.boxscore.players.pop(),'team_players'],
+  [e=>e.body.boxscore.players[0].statistics[0].athletes.pop(),'team_players'],
+  [e=>e.body.header.competitions[0].status.type.completed=false,'not_final'],
+  [e=>e.body.header.competitions[0].competitors[0].score='101','team_points'],
+  [e=>e.body.header.competitions[0].competitors[1].score='1000','team_score'],
+  [e=>e.body.header.competitions[0].status.period=3,'invalid_period'],
+  [e=>{for(const a of e.body.boxscore.players[1].statistics[0].athletes)a.stats[0]='40';},'team_minutes'],
+  [e=>e.homeAbbr='LAL','team_mismatch'],[e=>e.athleteId='','missing_identity']];
+ for(const [mutate,reason] of mutations){const e=structuredClone(evidence);mutate(e);
+  assert.deepEqual(regradeWithSummary({stat:'points',line:20.5},null,e),{state:'NO_BOX_SCORE',summary:reason},reason);}
+ // Overtime adds 25 team minutes per period: a 5-period summary must total 265, so regulation minutes are rejected.
+ const ot=structuredClone(evidence);ot.body.header.competitions[0].status.period=5;
+ assert.deepEqual(regradeWithSummary({stat:'points',line:20.5},null,ot),{state:'NO_BOX_SCORE',summary:'team_minutes'});
+ for(const a of ot.body.boxscore.players.flatMap(t=>t.statistics[0].athletes))a.stats[0]='53';
+ assert.equal(regradeWithSummary({stat:'points',line:20.5},null,ot).outcome,'void_dnp');
+ assert.deepEqual(regradeWithSummary({stat:'points',line:20.5},null,null),{state:'NO_BOX_SCORE'});
+ const played=regradeWithSummary({stat:'points',line:20.5},null,{...evidence,athleteId:'100'});
+ assert.equal(played.outcome,'less');assert.equal(played.actual,20);
+});
+test('opaque provider event keys do not collapse to NaN and lose the stored game linkage',()=>{
+ const rows=[{provider_event_id:'a05c295062d5e2b8e9fa633c2797880e',espn_event_id:'401999991'},
+  {provider_event_id:'3167a4072c65c9314c71d0fe49be8e28',espn_event_id:'401999992'}];
+ const indexed=indexRows(rows,'provider_event_id');assert.equal(indexed.size,2);
+ assert.equal(indexed.get(rows[0].provider_event_id).espn_event_id,'401999991');
+ assert.equal(indexRows([{id:'7',stat:'points'}]).get(7).stat,'points');
 });

@@ -7,7 +7,7 @@
  * Usage: FROM=2026-11-10 TO=2026-11-13 node --experimental-strip-types scripts/props-ledger-verify.mjs [out.json]
  */
 import {writeFileSync} from 'node:fs';
-import {regrade,legOf,auditEntry,accountingIdentity} from './props-ledger-verify-lib.mjs';
+import {regradeWithSummary,legOf,auditEntry,accountingIdentity,indexRows as byId} from './props-ledger-verify-lib.mjs';
 import {settleEntry} from '../src/lib/props/rules.ts';
 
 const env=process.env,url=env.SPORTSEDGE_PROPS_SUPABASE_URL??'',key=env.SPORTSEDGE_PROPS_SUPABASE_SERVICE_KEY??'';
@@ -21,7 +21,6 @@ async function get(path){
  return JSON.parse(text);
 }
 const inList=xs=>'in.('+[...new Set(xs)].join(',')+')';
-const byId=(rows,k='id')=>new Map(rows.map(r=>[Number(r[k]),r]));
 const out={schemaVersion:'props-ledger-verify-v1',at:new Date().toISOString(),from:FROM,to:TO};
 
 // Collect runs in range, with their own receipts (budget, entries / no-entry reasons).
@@ -50,6 +49,15 @@ const athleteIds=[...preds.values()].map(p=>p.athlete_id).filter(Boolean);
 const espnIds=[...links.values()].map(l=>l.espn_event_id);
 const allPg=athleteIds.length&&espnIds.length?await get(`props_player_games?select=id,source,espn_event_id,athlete_id,athlete_name,team_abbr,game_status,did_not_play,minutes,points,rebounds,assists,retrieved_at,revision&athlete_id=${inList(athleteIds)}&espn_event_id=${inList(espnIds.map(x=>`"${x}"`))}&order=revision.desc`):[];
 const settlements=ids.length?byId(await get(`props_entry_settlements?select=entry_id,outcome,wins,losses,voids,multiplier_milli,return_cents,profit_cents,payout_terms_version,settled_at&entry_id=${inList(ids)}`),'entry_id'):new Map();
+// Missing DNP player rows need independent stored source evidence, not the stored void label itself.
+const voidEvents=[...new Set([...latest.entries()].filter(([,r])=>r.outcome==='void_dnp'&&!r.player_game_id)
+ .map(([id])=>links.get(obs.get(id)?.provider_event_id)?.espn_event_id).filter(Boolean))];
+const storedSummaries=[];
+for(const event of voidEvents){
+ const rows=await get(`props_raw_responses?select=id,external_id,received_at,body&source=eq.espn_summary&endpoint=eq.summary&http_status=eq.200&external_id=eq.${encodeURIComponent(event)}&order=received_at.desc&limit=1000`);
+ if(rows.length>=1000)throw new Error('DNP_SOURCE_EVIDENCE_LIMIT');
+ storedSummaries.push(...rows);
+}
 
 out.entries=entries.map(e=>{
  const a=acc.get(Number(e.account_id));
@@ -58,14 +66,26 @@ out.entries=entries.map(e=>{
   const res=o&&latest.get(Number(o.id)),link=o&&links.get(o.provider_event_id);
   // Prefer the box-score row the grade used; otherwise the newest row for that player and game (evidence check).
   const game=(res?.player_game_id&&pgById.get(Number(res.player_game_id)))||allPg.find(g=>link&&g.espn_event_id===link.espn_event_id&&g.athlete_id===pr?.athlete_id)||null;
-  const rg=o?regrade(o,game):{state:'MISSING_LINE'};
+  const raw=link&&res?storedSummaries.find(r=>r.external_id===link.espn_event_id&&
+   Date.parse(r.received_at)<=Date.parse(res.graded_at)&&Date.parse(r.received_at)>Date.parse(o.lock_at)):null;
+  const rg=o?regradeWithSummary(o,game,raw?{eventId:link.espn_event_id,athleteId:pr?.athlete_id,
+   homeAbbr:link.home_abbr,awayAbbr:link.away_abbr,body:raw.body}:null):{state:'MISSING_LINE'};
   return {pickId:Number(l.pick_id),side:p?.side??null,pickDecidedAt:p?.decided_at??null,selection:p?.selection_version??null,
    model:pr?.model_version??null,games:pr?.inputs?.games??null,expMinutes:pr?.inputs?.expMinutes??null,pSide:pr?(p.side==='more'?Number(pr.p_more):Number(pr.p_less)):null,mean:pr?.mean===null||pr?.mean===undefined?null:Number(pr.mean),
    player:o?.player_name??null,stat:o?.stat??null,line:o?Number(o.line):null,game:o?`${o.away_team} @ ${o.home_team}`:null,lockAt:o?.lock_at??null,
    stored:res?{outcome:res.outcome,actual:res.actual===null?null:Number(res.actual),revision:res.revision,gradedAt:res.graded_at}:null,
    boxScore:game?{source:game.source,status:game.game_status,dnp:game.did_not_play,minutes:game.minutes===null?null:Number(game.minutes),
     points:game.points,rebounds:game.rebounds,assists:game.assists,retrievedAt:game.retrieved_at,revision:game.revision}:null,
-   regrade:rg,leg:rg.state==='graded'&&p?.side?legOf(p.side,rg.outcome):null};
+   regrade:rg,voidEvidence:rg.evidence&&raw?{rawResponseId:raw.id,receivedAt:raw.received_at,method:rg.evidence,periods:rg.periods,periodSource:rg.periodSource}:null,
+   // What independent evidence existed for this leg (identifiers only): explains an ungraded leg without trusting its stored grade.
+   evidence:{linked:!!link,espnEventId:link?.espn_event_id??null,playerGameId:res?.player_game_id??null,
+    summariesFetched:!!(link&&voidEvents.includes(link.espn_event_id)),
+    summariesStored:link&&voidEvents.includes(link.espn_event_id)?storedSummaries.filter(r=>r.external_id===link.espn_event_id).length:null,
+    summaryInGradeWindow:!!raw,
+    // Shape only (key names and a type), never values: shows which completeness inputs the stored summary carries.
+    summaryStatusKeys:raw?Object.keys(raw.body?.header?.competitions?.[0]?.status??{}).sort():null,
+    summaryPeriodType:raw?typeof raw.body?.header?.competitions?.[0]?.status?.period:null},
+   leg:rg.state==='graded'&&p?.side?legOf(p.side,rg.outcome):null};
  });
  const s=settlements.get(Number(e.id))??null;
  const audit=auditEntry({...e,platform:a?.platform,settlement:s},L,settleEntry);
@@ -121,6 +141,8 @@ out.lossAnalysis={graded:rows.length,note:'Small, correlated sample (legs share 
 for(const t of Object.values(tally)){t.hitRate=t.graded?t.hits/t.graded:null;t.brier=t.graded?t.brierSum/t.graded:null;delete t.brierSum;
  for(const m of [t.byStat,t.bySide])for(const b of Object.values(m)){b.hitRate=b.hits/b.graded;b.meanP=b.meanP/b.graded;}}
 out.pickRecord=tally;
+out.accounting=identities;
+out.status=out.entries.every(e=>e.audit.state==='VERIFIED')&&Object.values(identities).every(i=>i.identityHolds&&!i.problems.length)?'CLEAN':'ISSUES';
 if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify(out,null,1));
 // Compact report (the full JSON goes to the file): one line per run, entry and leg.
 const L=[];const $=c=>c===null||c===undefined?'n/a':(c<0?'-':'')+'$'+(Math.abs(c)/100).toFixed(2);

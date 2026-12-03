@@ -30,7 +30,9 @@ import {sportsDrift} from '../src/lib/lab/engine/drift.ts';
 import {sportsAlarms,ALARM_POLICY,type Coverage} from '../src/lib/lab/engine/alarms.ts';
 import {evidenceCoverage} from '../src/lib/lab/engine/evidence.ts';
 import {stockResearchResults} from '../src/lib/lab/engine/stock-research.ts';
-import {propsResearchResult,propsResearchFilename,verifyPropsResearchEvidence,PROPS_RESEARCH_DIRECTORY,PROPS_RESEARCH_FILE} from '../src/lib/lab/engine/props-research.ts';
+import {propsResearchResult,propsResearchV2Results,propsResearchFilename,verifyPropsResearchEvidence,PROPS_RESEARCH_DIRECTORY,PROPS_RESEARCH_FILE} from '../src/lib/lab/engine/props-research.ts';
+import {sportsAblationResults,type AblationInput} from '../src/lib/lab/engine/sports-ablation.ts';
+import {SPORTS_ABLATION_SPEC} from '../src/lib/lab/sports/spec.ts';
 
 const argv=process.argv;
 const opt=(n:string)=>{const i=argv.indexOf('--'+n);return i<0?null:argv[i+1];};
@@ -45,7 +47,7 @@ const runId=fingerprint({now,argv:argv.slice(2)}).slice(0,16);
 
 class Budget extends Error{constructor(){super('BUDGET_EXHAUSTED');this.name='Budget';}}
 
-type Ledger={rows:SportsRow[];preds:FrozenPrediction[];grades:Grade[];requests:number;artifacts?:ShadowArtifact[];coverage?:Coverage};
+type Ledger={rows:SportsRow[];preds:FrozenPrediction[];grades:Grade[];requests:number;artifacts?:ShadowArtifact[];coverage?:Coverage;ablation?:AblationInput};
 async function readLedger():Promise<Ledger>{
  if(!Number.isSafeInteger(LIMITS.maxLedgerRequests)||LIMITS.maxLedgerRequests<0||LIMITS.maxLedgerRequests>1000)throw new Error('INVALID_REQUEST_BUDGET');
  const url=process.env.SPORTSEDGE_PROPS_SUPABASE_URL??'',key=process.env.SPORTSEDGE_PROPS_SUPABASE_SERVICE_KEY??'';
@@ -123,7 +125,16 @@ async function readLedger():Promise<Ledger>{
  for(const e of events){if(Date.parse(e.at)>Date.parse(now))continue;const old=lastEvent.get(e.version);if(!old||Number(e.id)>old.id)lastEvent.set(e.version,{id:Number(e.id),event:e.event});}
  const shadows=[...lastEvent].filter(([v,e])=>/^props-learn-v\d+$/.test(v)&&['shadow_start','eligible'].includes(e.event)).map(([v])=>v);
  const artifacts:ShadowArtifact[]=shadows.length?await all('props_model_artifacts?select=version,sha256,artifact,created_at&version=in.('+shadows.join(',')+')&order=created_at.asc'):[];
- return {rows,preds:fp,grades:[...grades.values()],requests,artifacts,coverage};
+ let ablation:AblationInput|undefined;
+ if(flag('sports-ablation')){
+  const experiment=SPORTS_ABLATION_SPEC.id;
+  const registration=await all('props_lab_experiments?select=id,spec_sha256,artifact_sha256,registered_at&id=eq.'+experiment+'&order=id.asc');
+  const predictions=registration.length?await all('props_lab_predictions?select=id,observation_id,variant_id,spec_sha256,p_more,p_less,p_tie,data_cutoff,predicted_at'+
+   '&experiment_id=eq.'+experiment+'&predicted_at=lte.'+encodeURIComponent(now)+'&order=id.asc'):[];
+  const tampering=registration.length?await all('props_lab_prediction_tampering?select=id&experiment_id=eq.'+experiment+'&order=id.asc'):[];
+  ablation={registration,predictions,observations:obs,grades:results,tampering};
+ }
+ return {rows,preds:fp,grades:[...grades.values()],requests,artifacts,coverage,ablation};
 }
 
 function newExperiment(h:Hypothesis,dataFp:string):Experiment{
@@ -200,7 +211,19 @@ try{
      reg=r.registry;applied={id:e.id,from:e.status,to:n.to,changed:r.changed,observations:x.result.observations};
     }
    }
-   (report.domains as Record<string,unknown>).propsResearch={state:'CONNECTED',asOf:evidence.asOf,runId:evidence.runId,
+   // v2 challengers (registered baseline `recal`): each variant receives only its own result from the same rows.
+   const v2Applied:unknown[]=[];
+   for(const y of propsResearchV2Results(evidence,now)){
+    const ex=reg.experiments.find(z=>z.id===y.experimentId);
+    if(!ex){v2Applied.push({id:y.experimentId,skipped:'NOT_REGISTERED'});continue;}
+    if(ex.baseline!==y.baseline)throw Error('PROPS_RESEARCH_V2_BASELINE_MISMATCH');
+    fedByProducer.add(ex.id);
+    if(ex.status==='REJECTED'||ex.status==='FAILED'){v2Applied.push({id:ex.id,skipped:'TERMINAL_'+ex.status});continue;}
+    const n=nextStatus(ex,y.result);
+    const r=advance(reg,ex.id,n.to,n.reason,now,fingerprint({format:'props-research-v2-v1',result:y.result}),y.result,y.result.disposition);
+    reg=r.registry;v2Applied.push({id:ex.id,from:ex.status,to:n.to,changed:r.changed,observations:y.result.observations});
+   }
+   (report.domains as Record<string,unknown>).propsResearch={state:'CONNECTED',asOf:evidence.asOf,runId:evidence.runId,v2Applied,
     sourceCommit:evidence.sourceCommit,file,applied};
   }else (report.domains as Record<string,unknown>).propsResearch={state:'PENDING_FIRST_RECEIPT'};
  }
@@ -238,6 +261,20 @@ try{
     (report.forward as unknown[]).push({id:e.id,from:e.status,to:n.to,changed:t.changed,reason:n.reason,details:res.details});
    }
   }
+ }
+ const ablationInput=ledger?.ablation??(opt('sports-ablation-input')?JSON.parse(readFileSync(opt('sports-ablation-input')!,'utf8')):null);
+ if(ablationInput){
+  const ablation=sportsAblationResults(ablationInput,reg,now),applied:unknown[]=[];
+  for(const x of ablation.results){
+   const e=reg.experiments.find(e=>e.id===x.experimentId)!;
+   if(ablation.frozenPredictions>0)fedByProducer.add(e.id);
+   if(['REJECTED','FAILED','READY_FOR_REVIEW'].includes(e.status)){applied.push({id:e.id,skipped:'TERMINAL_'+e.status});continue;}
+   const n=nextStatus(e,x.result);
+   const r=advance(reg,e.id,n.to,n.reason,now,fingerprint({format:'sports-ablation-forward-v1',result:x.result}),x.result,x.result.reason);
+   reg=r.registry;applied.push({id:e.id,from:e.status,to:n.to,changed:r.changed,observations:x.result.observations,
+    dates:x.result.dates,games:x.result.clusters,decisions:x.result.decisions,details:x.result.details});
+  }
+  (report.domains as Record<string,unknown>).sportsAblation={state:ablation.state,frozenPredictions:ablation.frozenPredictions,applied};
  }
  if(opt('stock-weeks')){
   const weeks:StockWeek[]=JSON.parse(readFileSync(opt('stock-weeks')!,'utf8'));

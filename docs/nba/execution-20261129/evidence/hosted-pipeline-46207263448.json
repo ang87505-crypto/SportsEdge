@@ -1,0 +1,281 @@
+{
+  "sourceRun": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/46207263448",
+  "jobId": 141172708005,
+  "report": {
+    "databaseHost": "vfyzbliksooljxrlfadp.supabase.co",
+    "from": "2026-11-07T00:00:00Z",
+    "readOnly": true,
+    "tableStates": {
+      "props_market_views": "READ",
+      "props_capture_plans": "READ",
+      "props_captures": "READ",
+      "props_capture_outcomes": "READ",
+      "props_penny_cohorts": "READ",
+      "props_penny_entries": "READ",
+      "props_penny_settlements": "READ"
+    },
+    "rows": {
+      "observations": 1299,
+      "predictions": 3628,
+      "picks": 1299,
+      "entries": 47,
+      "legs": 94,
+      "results": 1236,
+      "settlements": 47,
+      "runs": 320,
+      "plans": 108,
+      "claims": 28
+    },
+    "generatedAt": "2026-11-29T00:37:28.213Z",
+    "status": "ISSUES",
+    "issueCounts": {
+      "selected_game_never_claimed": 11
+    },
+    "issues": [
+      {
+        "check": "selected_game_never_claimed",
+        "detail": "2026-11-14 2cc2c254049b0bd0a6219f70cbb0b69a"
+      },
+      {
+        "check": "selected_game_never_claimed",
+        "detail": "2026-11-14 a7cb6062530bd69eb6caee84a015abd0"
+      },
+      {
+        "check": "selected_game_never_claimed",
+        "detail": "2026-11-17 5ff20ee6933177d35e4f8c875842a0b4"
+      },
+      {
+        "check": "selected_game_never_claimed",
+        "detail": "2026-11-18 635a9b07c018a821e08b521ea473133b"
+      },
+      {
+        "check": "selected_game_never_claimed",
+        "detail": "2026-11-19 3c082b72aa002131c276ff5e24bada1b"
+      },
+      {
+        "check": "selected_game_never_claimed",
+        "detail": "2026-11-21 6cd4587453e4da55317b2c1e3576e75b"
+      },
+      {
+        "check": "selected_game_never_claimed",
+        "detail": "2026-11-21 232f705eea406644ff14ad17bcf9aea6"
+      },
+      {
+        "check": "selected_game_never_claimed",
+        "detail": "2026-11-22 15a079f55e23d26237844224f258c972"
+      },
+      {
+        "check": "selected_game_never_claimed",
+        "detail": "2026-11-23 ac6fb079d66ef35a2a77e22b5e94ef8d"
+      },
+      {
+        "check": "selected_game_never_claimed",
+        "detail": "2026-11-24 3167a4072c65c9314c71d0fe49be8e28"
+      },
+      {
+        "check": "selected_game_never_claimed",
+        "detail": "2026-11-28 a05c295062d5e2b8e9fa633c2797880e"
+      }
+    ],
+    "pickRule": {
+      "checked": 1299,
+      "mismatches": 0,
+      "recorded": 267,
+      "recordedOutsideBand": 0,
+      "bySelection": {
+        "props-select-v1": {
+          "below_threshold": 742,
+          "edge_band": 267,
+          "tie_risk": 257,
+          "unscorable": 27,
+          "extreme_disagreement": 6
+        }
+      }
+    },
+    "coverage": {
+      "qualifying": 267,
+      "withPick": 267,
+      "missing": 0,
+      "observeOnlyRecheck": 0,
+      "modelNotPickingInRun": 199,
+      "above80": 6,
+      "band60to80": 466
+    },
+    "chronology": {
+      "predictionsAfterLock": 0,
+      "picksAfterLock": 0,
+      "cutoffAfterPrediction": 0,
+      "lockLeadMinutes": {
+        "n": 267,
+        "min": 70,
+        "p50": 181,
+        "p90": 450,
+        "max": 480
+      }
+    },
+    "entries": {
+      "checked": 47,
+      "problems": 0,
+      "duplicateRealLines": 0
+    },
+    "settlement": {
+      "settled": 47,
+      "stale": 0,
+      "settledWithUngradedLeg": 0,
+      "overdueUnsettled": 0,
+      "revisedResults": 0,
+      "overdueGrades": 0,
+      "overdueByEvent": {}
+    },
+    "capture": {
+      "plannedGames": 108,
+      "selected": 41,
+      "notSelected": 67,
+      "selectedWithoutClaim": 11,
+      "selectedWithoutStoredLines": 0,
+      "unresolvedClaims": 0,
+      "outcomes": {
+        "stored": 28
+      },
+      "bySlate": {
+        "2026-11-12": {
+          "planned": 4,
+          "selected": 2,
+          "stored": 2
+        },
+        "2026-11-13": {
+          "planned": 9,
+          "selected": 2,
+          "stored": 2
+        },
+        "2026-11-14": {
+          "planned": 5,
+          "selected": 2,
+          "stored": 0
+        },
+        "2026-11-15": {
+          "planned": 9,
+          "selected": 2,
+          "stored": 2
+        },
+        "2026-11-16": {
+          "planned": 8,
+          "selected": 2,
+          "stored": 2
+        },
+        "2026-11-17": {
+          "planned": 4,
+          "selected": 3,
+          "stored": 2
+        },
+        "2026-11-18": {
+          "planned": 8,
+          "selected": 3,
+          "stored": 2
+        },
+        "2026-11-19": {
+          "planned": 2,
+          "selected": 2,
+          "stored": 1
+        },
+        "2026-11-20": {
+          "planned": 9,
+          "selected": 2,
+          "stored": 2
+        },
+        "2026-11-21": {
+          "planned": 6,
+          "selected": 4,
+          "stored": 2
+        },
+        "2026-11-22": {
+          "planned": 6,
+          "selected": 3,
+          "stored": 2
+        },
+        "2026-11-23": {
+          "planned": 8,
+          "selected": 3,
+          "stored": 2
+        },
+        "2026-11-24": {
+          "planned": 3,
+          "selected": 2,
+          "stored": 1
+        },
+        "2026-11-25": {
+          "planned": 9,
+          "selected": 2,
+          "stored": 2
+        },
+        "2026-11-27": {
+          "planned": 11,
+          "selected": 2,
+          "stored": 2
+        },
+        "2026-11-28": {
+          "planned": 5,
+          "selected": 3,
+          "stored": 2
+        },
+        "2026-11-29": {
+          "planned": 2,
+          "selected": 2,
+          "stored": 0
+        }
+      },
+      "minutesToTip": {
+        "n": 28,
+        "min": 71.9,
+        "p50": 232.6,
+        "p90": 469,
+        "max": 479.8
+      }
+    },
+    "quotes": {
+      "ageMinutes": {
+        "n": 1299,
+        "min": 0,
+        "p50": 1,
+        "p90": 1,
+        "max": 3
+      },
+      "ingestToLockMinutes": {
+        "n": 1299,
+        "min": 70,
+        "p50": 189,
+        "p90": 450,
+        "max": 480
+      },
+      "olderThan60Min": 0
+    },
+    "runs": {
+      "byKindOutcome": {
+        "backfill:completed:COMPLETED": 1,
+        "collect:completed:COMPLETED": 31,
+        "settle:completed:COMPLETED": 42,
+        "collect:completed:BUDGET_EXHAUSTED": 5,
+        "collect:completed:NOTHING_DUE": 241
+      },
+      "failedOrAbandoned": [],
+      "stuckRunning": [],
+      "startDelaySeconds": {
+        "n": 269,
+        "min": 367,
+        "p50": 2224,
+        "p90": 4112,
+        "max": 38040
+      }
+    },
+    "penny": {
+      "registered": true,
+      "registeredAt": "2026-11-28T07:37:37.232413+00:00",
+      "entries": 0,
+      "settlements": 0,
+      "mismatches": 0,
+      "byReason": {},
+      "sourceEntriesSinceRegistration": 0,
+      "sourceEntriesNotMirrored": 0
+    }
+  }
+}
