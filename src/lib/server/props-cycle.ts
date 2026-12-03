@@ -68,7 +68,9 @@ export const heartbeat=(d:CycleDeps,runId:number)=>d.store.rpc<{control:string}>
  * charges when the policy opts in (props_budget_v3_actuals.sql), otherwise every reservation in full, exactly as
  * props_reserve_credits counts. Used by the slot collect, the capture tick and (mirrored) the dashboard.
  */
-export async function budgetSnapshot(d:CycleDeps):Promise<{policy:BudgetPolicy;state:BudgetState;countsActuals:boolean}>{
+export async function budgetSnapshot(d:CycleDeps):Promise<{policy:BudgetPolicy;state:BudgetState;countsActuals:boolean;
+ /** Each counted reservation in the last 30 days with the credits the budget counts for it (props-capture-v2 planning). */
+ charges:{at:string;credits:number}[]}>{
  const now=d.now();
  const base='select=version,daily_credits,monthly_credits,provider_floor';
  const where='&active_from=lte.'+q(now)+'&order=active_from.desc&limit=1';
@@ -93,7 +95,8 @@ export async function budgetSnapshot(d:CycleDeps):Promise<{policy:BudgetPolicy;s
  return {countsActuals,policy:effectiveBudgetPolicy({version:String(pol.version),daily_credits:Number(pol.daily_credits),
   monthly_credits:Number(pol.monthly_credits),provider_floor:Number(pol.provider_floor)}),
   state:{used24h:rows.filter(r=>Date.parse(r.reserved_at)>dayAgo).reduce((a,r)=>a+eff(r),0),used30d:rows.reduce((a,r)=>a+eff(r),0),
-   providerRemaining:usage.length?Number(usage[0].requests_remaining):null}};
+   providerRemaining:usage.length?Number(usage[0].requests_remaining):null},
+  charges:rows.filter(r=>Date.parse(r.reserved_at)<=Date.parse(now)).map(r=>({at:new Date(r.reserved_at).toISOString(),credits:eff(r)}))};
 }
 
 export async function budgetState(d:CycleDeps):Promise<BudgetState>{return (await budgetSnapshot(d)).state;}

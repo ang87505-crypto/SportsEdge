@@ -19,6 +19,9 @@ import {scheduleCapturePrimaries,type CaptureCandidate,type RollingCharge} from 
 import type {BudgetPolicy} from './budget.ts';
 
 export const CAPTURE_PLAN_V2={...CAPTURE_PLAN_V1,version:'props-capture-v2'} as const satisfies CaptureConfig;
+/** The plan new slates are planned under. v1 rows already in the database keep their own windows. */
+export const ACTIVE_CAPTURE_PLAN:CaptureConfig=CAPTURE_PLAN_V2;
+export const CAPTURE_PLANS:readonly CaptureConfig[]=[CAPTURE_PLAN_V1,CAPTURE_PLAN_V2];
 export const SUBSTITUTE_REASON='selected_budget_substitute';
 export const REPLACED_REASON='budget_infeasible_replaced';
 
