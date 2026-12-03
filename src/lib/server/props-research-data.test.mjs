@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readResearchRows,loadPropsResearch} from './props-research-data.ts';
+import {readResearchRows,loadPropsResearch,loadT16PlayerGames,T16_PLAYER_GAMES_MAX} from './props-research-data.ts';
 
 test('read-only snapshot paginates beyond the server page limit without silently truncating',async()=>{
  const calls=[];const store={select:async(table,q)=>{calls.push(q);return q.includes('offset=0')?Array.from({length:500},(_,id)=>({id})):Array.from({length:7},(_,id)=>({id:500+id}));}};
@@ -21,4 +21,15 @@ test('snapshot calls select only, bounds time, pins model versions, and avoids a
  assert.match(calls.find(c=>c.table==='props_predictions').query,/model_version=eq.props-nb-minutes-rate-v1/);
  assert.match(calls.find(c=>c.table==='props_observations').query,/is_fixture=eq.false/);
  assert.ok(calls.filter(c=>c.table!=='props_control').every(c=>c.query.includes('=lte.2026-11-08T19%3A00%3A00Z')));
+});
+test('T16 player games: select only, this season, retrieved by now, its own larger limit, refused when saturated',async()=>{
+ const calls=[];
+ const store={select:async(table,query)=>{calls.push({table,query});return query.includes('offset=0')?[{espn_event_id:'1'}]:[];},
+  insert:()=>{throw new Error('unexpected mutation');},rpc:()=>{throw new Error('unexpected mutation');}};
+ const rows=await loadT16PlayerGames(store,'2026-12-05T18:00:00Z');
+ assert.equal(rows.length,1);assert.equal(calls[0].table,'props_player_games');
+ assert.match(calls[0].query,/game_start=gte\.2026-10-01T00%3A00%3A00Z/);assert.match(calls[0].query,/retrieved_at=lte\.2026-12-05T18%3A00%3A00Z/);
+ assert.ok(T16_PLAYER_GAMES_MAX>20000);
+ const full={select:async()=>Array.from({length:500},(_,id)=>({id}))};
+ await assert.rejects(loadT16PlayerGames(full,'2026-12-05T18:00:00Z'),/RESEARCH_SNAPSHOT_LIMIT/);
 });

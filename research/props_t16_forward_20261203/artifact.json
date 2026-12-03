@@ -1,0 +1,58 @@
+{
+ "generatedBy": "scripts/props-t16-fit.ts",
+ "artifact": {
+  "experimentIds": {
+   "lowMinutes": "props-nb-low-minutes-forward-v1",
+   "opponentRate": "props-nb-opponent-rate-forward-v1"
+  },
+  "owner": "approved 2026-12-03 (decision T16: both, research only, no live-pick change)",
+  "sources": {
+   "prior": {
+    "file": "player_box_2025.csv",
+    "season": "2024-25",
+    "sha256": "8e34c5b1b7629dda89483356b5ec40f76a0b534aa273a5ddd8d9ef23f3e0e4f7",
+    "role": "prior season: league rates, priors and NB dispersion for scoring the fit season"
+   },
+   "season": {
+    "file": "player_box_2026.csv",
+    "season": "2025-26",
+    "sha256": "7a4868da67ae7f6ebfba23389e04220be2e3f69d2e56a3942c02aa56f1becc89",
+    "role": "fit season: low-minutes m and s from realized minutes only; opponent beta per stat by minimum Brier on proxy lines"
+   },
+   "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_player_boxscores/<file>",
+   "license": "CC BY 4.0"
+  },
+  "forwardStartsAt": "2026-12-04T00:00:00Z",
+  "lowMinutes": {
+   "segmentMaxExpectedMinutes": 15,
+   "m": 0.9128,
+   "s": 0.4885,
+   "n": 3544
+  },
+  "opponentRate": {
+   "beta": {
+    "points": 1.2,
+    "rebounds": 0.9,
+    "assists": 0.9
+   },
+   "grid": [
+    0,
+    1.5
+   ],
+   "minOpponentGames": 10
+  },
+  "fit": {
+   "lines": 71595,
+   "pushes": 0,
+   "leakage": {
+    "checked": 880704,
+    "violations": 0
+   }
+  },
+  "basedOn": [
+   "research/props_low_minutes_v1_20261124",
+   "research/props_opponent_rate_v1_20261124"
+  ]
+ },
+ "artifactSha256": "0c16946326c7aa4c56fc4d333d69f78d2c8ecfbcb5bb0a7b75e631756dc718b9"
+}
