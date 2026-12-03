@@ -44,7 +44,8 @@ export const CAPTURE_PLAN_V1={
  /** A recheck (closing observation) needs at least this much time since the primary capture. */
  recheckMinGapMin:120,
 } as const;
-export type CaptureConfig=typeof CAPTURE_PLAN_V1;
+/** Any registered capture plan: props-capture-v1's fields with its own version string (v2 keeps every v1 value). */
+export type CaptureConfig=Omit<typeof CAPTURE_PLAN_V1,'version'>&{readonly version:string};
 export type Arm='early'|'late';
 export type CaptureKey='primary'|'retry'|'recheck';
 
