@@ -1,5 +1,7 @@
 /** Read-only reconciliation of stored slate plans against actual observations and completed tick receipts. */
 import {CAPTURE_PLAN_V1,planWindows,type PlanRow} from './capture-plan.ts';
+import {CAPTURE_PLAN_V2} from './capture-plan-v2.ts';
+const VERSIONS=new Set<string>([CAPTURE_PLAN_V1.version,CAPTURE_PLAN_V2.version]);
 
 export type CoveragePlan={id:number;slate_date:string;provider_event_id:string;selected:boolean;commence_time:string;
  plan_version?:string;home_team?:string;away_team?:string;selection_rank?:number;arm?:'early'|'late'|null;reason?:string};
@@ -11,7 +13,7 @@ const object=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&
 export function captureCoverage(input:{nowIso:string;plans:CoveragePlan[];observations:Observation[];claims:Capture[];
  outcomes:{capture_id:number;outcome:string}[];runs:CoverageRun[]}){
  const now=Date.parse(input.nowIso);if(!Number.isFinite(now))throw Error('COVERAGE_INVALID_CLOCK');
- const full=(p:CoveragePlan):p is CoveragePlan&PlanRow=>p.plan_version===CAPTURE_PLAN_V1.version&&
+ const full=(p:CoveragePlan):p is CoveragePlan&PlanRow=>VERSIONS.has(p.plan_version??'')&&
   (p.arm==='early'||p.arm==='late')&&typeof p.reason==='string';
  const outcomes=new Map(input.outcomes.map(o=>[o.capture_id,o.outcome]));
  const seen=new Set(input.observations.map(o=>o.provider_event_id));
@@ -29,7 +31,7 @@ export function captureCoverage(input:{nowIso:string;plans:CoveragePlan[];observ
   const evidence:{runId:number;at:string;reason:string}[]=[];
   let ticks:CoverageRun[]=[];
   if(full(p)){
-   const w=planWindows(p,input.plans.filter(full));
+   const w=planWindows(p,input.plans.filter(full).filter(x=>x.plan_version===p.plan_version));
    const ranges=p.arm==='early'?[[w.earlyFrom,w.earlyTo],[w.lateFrom,w.lateTo]]:[[w.lateFrom,w.lateTo]];
    ticks=input.runs.filter(r=>r.kind==='collect'&&r.slot_key.startsWith('collect-tick-')&&r.status==='completed'&&
     ranges.some(([a,b])=>Date.parse(r.started_at)>=Date.parse(a)&&Date.parse(r.started_at)<Date.parse(b)));

@@ -2,7 +2,7 @@
  * NBA player-prop PAPER worker (GitHub Actions or a manual shell).
  *   node --experimental-strip-types scripts/props-worker.ts <kind> [options]
  *     collect                      price upcoming games, predict, record picks/entries before lock
- *     tick                         event-aware capture (props-capture-v1); scheduled ticks need PROPS_COLLECTION_V2.tickEnabled
+ *     tick                         event-aware capture (props-capture-v2; v1 slates in flight finish under v1); scheduled ticks need PROPS_COLLECTION_V2.tickEnabled
  *     settle                       box scores -> grade lines -> settle entries
  *     backfill --from D --to D     current-season box scores (player logs), at most 25 dates
  *     status                       read-only: control, recent runs, budget

@@ -1,14 +1,15 @@
 /** Read-only, bounded ledger snapshot shared by the research page and the independent GitHub reporter. */
 import {propsStore,type PropsStore} from './props-store.ts';
-import {MODEL_VERSION,SELECTION_VERSION} from '../props/contract.ts';
+import {MODEL_VERSION,SELECTION_VERSION,PROPS_SEASON_START} from '../props/contract.ts';
+import type {PlayerGameRow} from '../lab/sports/t16-forward.ts';
 import type {ResearchRaw} from '../props/research.ts';
 
 const PAGE=500,MAX_ROWS=20000;
-export async function readResearchRows<T>(store:Pick<PropsStore,'select'>,table:string,query:string):Promise<T[]>{
+export async function readResearchRows<T>(store:Pick<PropsStore,'select'>,table:string,query:string,max=MAX_ROWS):Promise<T[]>{
  const all:T[]=[];
- for(let offset=0;offset<=MAX_ROWS;offset+=PAGE){
+ for(let offset=0;offset<=max;offset+=PAGE){
   const rows=await store.select<T>(table,query+'&limit='+PAGE+'&offset='+offset);
-  if(rows.length>PAGE||all.length+rows.length>MAX_ROWS)throw new Error('RESEARCH_SNAPSHOT_LIMIT');
+  if(rows.length>PAGE||all.length+rows.length>max)throw new Error('RESEARCH_SNAPSHOT_LIMIT');
   all.push(...rows);if(rows.length<PAGE)return all;
  }
  throw new Error('RESEARCH_SNAPSHOT_LIMIT');
@@ -62,4 +63,13 @@ export async function loadForecastTraceRaw(store:Pick<PropsStore,'select'>=props
  for(let i=0;i<recorded.length;i+=100)entryLegs.push(...await readResearchRows<ResearchRaw['entryLegs'][number]>(store,'props_entry_legs',
   'select=entry_id,pick_id&pick_id=in.('+recorded.slice(i,i+100).join(',')+')&order=entry_id.asc,pick_id.asc'));
  return {nowIso,windowStart,control:controls[0]??null,observations,predictions,picks,results,entryLegs};
+}
+
+/** NBA-T16 opponent-rate shadow input: this season's player-game rows retrieved by now. Own limit; callers isolate failures. */
+export const T16_PLAYER_GAMES_MAX=80000;
+export async function loadT16PlayerGames(store:Pick<PropsStore,'select'>=propsStore(),nowIso=new Date().toISOString()):Promise<PlayerGameRow[]>{
+ if(!Number.isFinite(Date.parse(nowIso)))throw new Error('RESEARCH_INVALID_CLOCK');
+ return readResearchRows<PlayerGameRow>(store,'props_player_games',
+  'select=espn_event_id,athlete_id,team_abbr,opponent_abbr,game_start,game_status,did_not_play,minutes,points,rebounds,assists,revision,retrieved_at'+
+  '&game_start=gte.'+encodeURIComponent(PROPS_SEASON_START)+'&retrieved_at=lte.'+encodeURIComponent(nowIso)+'&order=id.asc',T16_PLAYER_GAMES_MAX);
 }

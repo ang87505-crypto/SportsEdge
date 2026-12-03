@@ -5,7 +5,8 @@
 export const FROZEN_FILES={
  'props-paper-v1':[
   'src/data/props/model_v1.json','src/lib/props/model.ts','src/lib/props/features.ts','src/lib/props/contract.ts',
-  'src/lib/props/rules.ts','src/lib/props/budget.ts','src/lib/props/capture-plan.ts','src/lib/props/schedule.ts',
+  'src/lib/props/rules.ts','src/lib/props/budget.ts','src/lib/props/capture-plan.ts','src/lib/props/capture-plan-v2.ts','src/lib/props/capture-budget-preview.ts',
+  'src/lib/props/schedule.ts',
   'src/lib/props/brake.ts','src/lib/props/promotion.ts','src/lib/props/learn.ts','src/lib/props/normalize.ts',
   'src/lib/server/props-cycle.ts','src/lib/server/props-tick.ts','src/lib/server/props-active-model.ts',
   // The database defines the stakes, daily entry caps, bankroll, credit budget enforcement and pre-lock chronology
@@ -41,7 +42,7 @@ export function buildManifest({sha,read,commit,now,constants:c}){
     payoutTerms:c.PRIZEPICKS_TERMS_V1.version,pick6Payouts:'unknown (never valued)',
     budget:{version:c.ACTIVE_BUDGET_POLICY.version,daily:c.ACTIVE_BUDGET_POLICY.dailyCredits,monthly:c.ACTIVE_BUDGET_POLICY.monthlyCredits,
      floor:c.ACTIVE_BUDGET_POLICY.providerFloor},
-    capturePlan:{version:c.CAPTURE_PLAN_V1.version,windows:c.CAPTURE_PLAN_V1.windows},
+    capturePlan:{version:(c.ACTIVE_CAPTURE_PLAN??c.CAPTURE_PLAN_V1).version,windows:(c.ACTIVE_CAPTURE_PLAN??c.CAPTURE_PLAN_V1).windows},
     safetyBrake:c.BRAKE,promotionGate:c.REVIEW_GATE,
     dataSources:['The Odds API v4 (PrizePicks, Pick6, sportsbooks)','ESPN public box scores'],
     timestamps:'observations: provider_last_update, ingested_at, lock_at; predictions/picks refused at or after lock by the database',

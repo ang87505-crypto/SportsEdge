@@ -15,8 +15,9 @@ import {begin,finish,heartbeat,paidCall,storeRaw,storeEventReply,predictAndPick,
  ago,inList,type CycleDeps,type CycleResult,type ObsRow,type BookQuoteTally} from './props-cycle.ts';
 import {loadActiveModel} from './props-active-model.ts';
 import {parseEventList,type ListedEvent,type BookQuote} from '../props/normalize.ts';
-import {CAPTURE_PLAN_V1,planSlates,dueCaptures,captureState,slateDateOf,nextWindowOpen,
- type PlanRow,type CaptureRow,type CaptureKey} from '../props/capture-plan.ts';
+import {CAPTURE_PLAN_V1,dueCaptures,captureState,slateDateOf,nextWindowOpen,
+ type PlanRow,type CaptureRow,type CaptureKey,type DueCapture} from '../props/capture-plan.ts';
+import {ACTIVE_CAPTURE_PLAN,CAPTURE_PLANS,planSlatesV2} from '../props/capture-plan-v2.ts';
 import {canSpend} from '../props/budget.ts';
 import {MODEL_VERSION,SELECTION_VERSION,PLATFORMS,SPORTSBOOKS} from '../props/contract.ts';
 
@@ -24,12 +25,16 @@ type DbPlan=PlanRow&{id:number};
 type DbCapture={id:number;plan_id:number;provider_event_id:string;capture_key:CaptureKey;window_name:'early'|'late';claimed_at:string};
 type DbOutcome={capture_id:number;outcome:string;dfs_lines:number|null};
 
+/** New slates are planned with props-capture-v2 (NBA-T02 option B). Slates already planned under v1 finish under v1. */
+export {ACTIVE_CAPTURE_PLAN};
+const cfgOf=(p:PlanRow)=>CAPTURE_PLANS.find(c=>c.version===p.plan_version)??CAPTURE_PLAN_V1;
+
 /** Shared with the slot collect: the database's active policy and the effective rolling use it implies. */
 export const tickBudget=budgetSnapshot;
 
 async function loadPlans(d:CycleDeps,fromSlate:string){
  const plans=await d.store.select<DbPlan>('props_capture_plans','select=id,plan_version,slate_date,provider_event_id,home_team,away_team,'+
-  'commence_time,selected,selection_rank,arm,reason,planned_at&plan_version=eq.'+CAPTURE_PLAN_V1.version+'&slate_date=gte.'+fromSlate+'&order=id.asc&limit=500');
+  'commence_time,selected,selection_rank,arm,reason,planned_at&plan_version=in.('+CAPTURE_PLANS.map(c=>c.version).join(',')+')&slate_date=gte.'+fromSlate+'&order=id.asc&limit=500');
  const caps=plans.length?await d.store.select<DbCapture>('props_captures','select=id,plan_id,provider_event_id,capture_key,window_name,claimed_at'+
   '&plan_id='+inList(plans.map(p=>Number(p.id)))+'&limit=2000'):[];
  const outs=caps.length?await d.store.select<DbOutcome>('props_capture_outcomes','select=capture_id,outcome,dfs_lines&capture_id='+
@@ -45,7 +50,7 @@ export async function runTick(d:CycleDeps,slot:string,scheduledFor:string|null=n
  const start=await begin(d,'collect',slot,scheduledFor);
  if(start.outcome!=='STARTED'||!start.runId)return {kind:'collect',outcome:start.outcome,runId:start.runId??null,summary:{...start}};
  const runId=start.runId;
- const s:Record<string,unknown>={mode:'tick',planVersion:CAPTURE_PLAN_V1.version,startDelaySeconds:start.startDelaySeconds??null,
+ const s:Record<string,unknown>={mode:'tick',planVersion:ACTIVE_CAPTURE_PLAN.version,startDelaySeconds:start.startDelaySeconds??null,
   abandonedRecovered:start.abandoned??0,modelVersion:MODEL_VERSION,trigger:d.trigger??null};
  try{
   if(!d.odds){await finish(d,runId,false,'ODDS_NOT_CONFIGURED',s);return {kind:'collect',outcome:'ODDS_NOT_CONFIGURED',runId,summary:s};}
@@ -81,16 +86,24 @@ export async function runTick(d:CycleDeps,slot:string,scheduledFor:string|null=n
   // 2. Plan slates seen for the first time (written before any of their lines are requested).
   const fromSlate=slateDateOf(ago(now,36*3600_000));
   let {plans,captures}=await loadPlans(d,fromSlate);
-  const fresh=planSlates({events:listed.events,existing:plans,captures,nowIso:now,policy:budget.policy});
+  const v2=planSlatesV2({events:listed.events,existing:plans,captures,nowIso:now,policy:budget.policy,
+   charges:budget.charges,providerRemaining:budget.state.providerRemaining});
+  const fresh=v2.rows;
   if(fresh.length){
    const rows=fresh.map(p=>({...p,run_id:runId}));
    await d.store.insert('props_capture_plans',rows,{onConflict:'plan_version,provider_event_id',ignoreDuplicates:true});
    ({plans,captures}=await loadPlans(d,fromSlate));
   }
-  s.planned={newRows:fresh.length,newSelected:fresh.filter(p=>p.selected).length};
+  s.planned={newRows:fresh.length,newSelected:fresh.filter(p=>p.selected).length,feasibility:v2.feasibility};
 
   // 3. Captures due now, in priority order and within budget.
-  const plan=dueCaptures({plans,captures,nowIso:now,policy:budget.policy,state:budget.state});
+  // One call per plan version (v1 slates in flight at the switch finish under v1); primaries first, by deadline.
+  // Every claim below re-checks the live budget, so two calls can never overspend.
+  const parts=CAPTURE_PLANS.map(cfg=>dueCaptures({plans:plans.filter(p=>p.plan_version===cfg.version),captures,nowIso:now,
+   policy:budget.policy,state:budget.state,cfg}));
+  const byDeadline=(a:DueCapture,b:DueCapture)=>Number(a.captureKey!=='primary')-Number(b.captureKey!=='primary')||
+   a.plan.commence_time.localeCompare(b.plan.commence_time)||a.plan.provider_event_id.localeCompare(b.plan.provider_event_id);
+  const plan={due:parts.flatMap(x=>x.due).sort(byDeadline),deferred:parts.flatMap(x=>x.deferred)};
   s.deferred=plan.deferred;
   const observed:{obs:ObsRow;event:ListedEvent}[]=[];const quotes:BookQuote[]=[];const observeOnly=new Set<number>();
   const bookQuotes:BookQuoteTally={inserted:0,byBook:Object.fromEntries(SPORTSBOOKS.map(b=>[b,0]))};
@@ -148,7 +161,7 @@ export async function runTick(d:CycleDeps,slot:string,scheduledFor:string|null=n
    skippedDecisions:k.filter(x=>x.status!=='recorded').length,entriesCreated:e.length,observeOnlyLines:observeOnly.size,
    selectionVersion:(s.predictions as {selectionVersion?:string}|undefined)?.selectionVersion??SELECTION_VERSION};
   const slates:Record<string,Record<string,number>>={};
-  for(const pl of plans){const st=captureState(pl,captures,d.now(),CAPTURE_PLAN_V1,plans);const b=slates[pl.slate_date]??={};b[st]=(b[st]??0)+1;}
+  for(const pl of plans){const st=captureState(pl,captures,d.now(),cfgOf(pl),plans.filter(x=>x.plan_version===pl.plan_version));const b=slates[pl.slate_date]??={};b[st]=(b[st]??0)+1;}
   s.slates=slates;s.next=nextWindowOpen(plans,captures,d.now());
   s.platforms=PLATFORMS;
   const outcome=done.some(x=>x.outcome==='stored')?'COMPLETED':plan.due.length?'NO_LINES_CAPTURED':'NOTHING_DUE';

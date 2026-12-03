@@ -15,12 +15,12 @@ const sha=p=>createHash('sha256').update(read(p)).digest('hex');
 let commit=process.env.GITHUB_SHA??null;
 try{commit??=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();}catch{commit??=null;}
 
-const [{MODEL_VERSION,SELECTION_VERSION},{ACTIVE_BUDGET_POLICY},{REVIEW_GATE},{PRIZEPICKS_TERMS_V1},{BRAKE_WINDOW,BRAKE_MIN,BREAK_EVEN},{CAPTURE_PLAN_V1},{PAPER_AUTO_RELEASE}]=
+const [{MODEL_VERSION,SELECTION_VERSION},{ACTIVE_BUDGET_POLICY},{REVIEW_GATE},{PRIZEPICKS_TERMS_V1},{BRAKE_WINDOW,BRAKE_MIN,BREAK_EVEN},{CAPTURE_PLAN_V1},{PAPER_AUTO_RELEASE},{ACTIVE_CAPTURE_PLAN}]=
  await Promise.all(['../src/lib/props/contract.ts','../src/lib/props/budget.ts','../src/lib/props/promotion.ts','../src/lib/props/rules.ts',
-  '../src/lib/props/brake.ts','../src/lib/props/capture-plan.ts','../src/lib/stocks/paper-auto-release.ts'].map(p=>import(p)));
+  '../src/lib/props/brake.ts','../src/lib/props/capture-plan.ts','../src/lib/stocks/paper-auto-release.ts','../src/lib/props/capture-plan-v2.ts'].map(p=>import(p)));
 
 const manifest=buildManifest({sha,read,commit,now:new Date().toISOString(),constants:{MODEL_VERSION,SELECTION_VERSION,ACTIVE_BUDGET_POLICY,REVIEW_GATE,
- PRIZEPICKS_TERMS_V1,BRAKE:{window:BRAKE_WINDOW,min:BRAKE_MIN,breakEven:BREAK_EVEN},CAPTURE_PLAN_V1,PAPER_AUTO_RELEASE}});
+ PRIZEPICKS_TERMS_V1,BRAKE:{window:BRAKE_WINDOW,min:BRAKE_MIN,breakEven:BREAK_EVEN},CAPTURE_PLAN_V1,ACTIVE_CAPTURE_PLAN,PAPER_AUTO_RELEASE}});
 
 const [mode,file]=process.argv.slice(2);
 if(mode==='snapshot'){
