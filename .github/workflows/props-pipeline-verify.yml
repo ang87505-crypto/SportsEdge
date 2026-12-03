@@ -26,6 +26,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   verify:
+    # NBA-T04 (owner decision 2026-12-03): the repository is public, so the service key is only handed to runs on main.
+    # Pull requests (same-repo or fork) run the unit tests only.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -39,6 +41,7 @@ jobs:
       - name: Unit tests (no database)
         run: node --experimental-strip-types --no-warnings --test src/lib/props/pipeline-verify.test.mjs src/lib/props/pipeline-report.test.mjs src/lib/props/capture-coverage.test.mjs scripts/props-ledger-verify.test.mjs
       - name: Verify (read-only)
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
           SPORTSEDGE_PROPS_SUPABASE_URL: ${{ secrets.SPORTSEDGE_PROPS_SUPABASE_URL }}
           SPORTSEDGE_PROPS_SUPABASE_SERVICE_KEY: ${{ secrets.SPORTSEDGE_PROPS_SUPABASE_SERVICE_KEY }}
@@ -58,6 +61,7 @@ jobs:
           if(r.monotoneShadow?.status!=='CLEAN')console.log('::warning::Research shadow provenance is '+r.monotoneShadow?.status+'; see the diagnostic summary.');
           JS
       - name: Reconcile entries, DNP source evidence and virtual cents (read-only)
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
           SPORTSEDGE_PROPS_SUPABASE_URL: ${{ secrets.SPORTSEDGE_PROPS_SUPABASE_URL }}
           SPORTSEDGE_PROPS_SUPABASE_SERVICE_KEY: ${{ secrets.SPORTSEDGE_PROPS_SUPABASE_SERVICE_KEY }}
@@ -80,7 +84,7 @@ jobs:
           if(r.status!=='CLEAN')console.log('::warning::NBA accounting/source findings require review.');
           JS
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           name: nba-pipeline-${{ github.run_id }}
           path: |

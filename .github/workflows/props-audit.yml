@@ -12,7 +12,8 @@ permissions:
   contents: read
 jobs:
   audit:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    # NBA-T04 (owner decision 2026-12-03): the repository is public, so the service key is only handed to runs on main.
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
