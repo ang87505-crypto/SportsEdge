@@ -16,7 +16,7 @@ import {begin,finish,heartbeat,paidCall,storeRaw,storeEventReply,predictAndPick,
 import {loadActiveModel} from './props-active-model.ts';
 import {parseEventList,type ListedEvent,type BookQuote} from '../props/normalize.ts';
 import {CAPTURE_PLAN_V1,dueCaptures,captureState,slateDateOf,nextWindowOpen,
- type PlanRow,type CaptureRow,type CaptureKey,type CaptureConfig,type DueCapture} from '../props/capture-plan.ts';
+ type PlanRow,type CaptureRow,type CaptureKey,type DueCapture} from '../props/capture-plan.ts';
 import {ACTIVE_CAPTURE_PLAN,CAPTURE_PLANS,planSlatesV2} from '../props/capture-plan-v2.ts';
 import {canSpend} from '../props/budget.ts';
 import {MODEL_VERSION,SELECTION_VERSION,PLATFORMS,SPORTSBOOKS} from '../props/contract.ts';

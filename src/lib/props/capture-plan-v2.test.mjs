@@ -9,7 +9,7 @@ const NOV10=[['2026-11-11T00:30:00Z','New York Knicks','Milwaukee Bucks'],['2026
  ['2026-11-11T02:00:00Z','Phoenix Suns','LA Clippers'],['2026-11-11T02:00:00Z','Utah Jazz','Miami Heat'],
  ['2026-11-11T03:00:00Z','Sacramento Kings','Orlando Magic'],['2026-11-11T04:00:00Z','Portland Trail Blazers','Oklahoma City Thunder']]
  .map(([t,h,a],i)=>({id:'evtNOV10game'+i,commenceTime:t,homeTeam:h,awayTeam:a}));
-const strip=rows=>rows.map(({plan_version,...r})=>r);
+const strip=rows=>rows.map(r=>{const c={...r};delete c.plan_version;return c;});
 const v2=(nowIso,charges=[],extra={})=>planSlatesV2({events:NOV10,existing:[],nowIso,policy:BUDGET_POLICY_V2,charges,providerRemaining:480,...extra});
 
 test('config: v2 differs from v1 only in its version string (same salt, windows, costs)',()=>{
