@@ -7,9 +7,9 @@ Research only. No candidate is active and broker writes stay off. Pre-registrati
 | Source | Attempts | Last status | Last success | Failures |
 |---|---|---|---|---|
 | openfigi-cusip | 7 | OK | 2026-11-17T04:43:42Z | 0 |
-| qmom-holdings | 43 | OK | 2026-12-04T03:18:35Z | 7 |
+| qmom-holdings | 44 | OK | 2026-12-04T05:21:40Z | 7 |
 | sec-company-tickers | 1 | OK | 2026-11-10T17:34:55Z | 0 |
-| sec-edgar-13f | 455 | OK | 2026-12-04T03:18:35Z | 156 |
+| sec-edgar-13f | 458 | OK | 2026-12-04T05:21:40Z | 156 |
 | sec-form345-dataset | 45 | OK | 2026-11-27T17:50:18Z | 2 |
 | sec-xbrl-companyfacts | 134 | OK | 2026-11-10T17:34:55Z | 0 |
 
@@ -17,7 +17,7 @@ Research only. No candidate is active and broker writes stay off. Pre-registrati
 
 **Overall: NONE QUALIFIES**
 
-Dataset SHA-256 `db7b70db76fb0f2f8b40efacd9edc7d9b0e0a38a96874d17e474ab4c22a0b938`; code `8fcc6bf867bd877e157000ab4355709a5bb32040`; registry `498d9977c9672387…`. The 2017–2026 history was already inspected and the 136-stock universe is survivorship-biased: this is exploratory research data, not an untouched validation set.
+Dataset SHA-256 `1262ba60f3cdfe7e832c496f22e224135a09328544b86086bf8380ec640229e1`; code `4f16d61581a62a159dabfdb9f55124361affd97f`; registry `503fb2b805e72edd…`. The 2017–2026 history was already inspected and the 136-stock universe is survivorship-biased: this is exploratory research data, not an untouched validation set.
 
 - qmom-disclosure-follower-v1: not evaluated historically (no reliable historical holdings snapshots; forward only).
 
@@ -26,9 +26,9 @@ Dataset SHA-256 `db7b70db76fb0f2f8b40efacd9edc7d9b0e0a38a96874d17e474ab4c22a0b93
 | SPY buy-and-hold (dividends) | none | $112,002 | 14.5% | 0.84 | -33.8% |
 | Berkshire BRK.B | none | $103,956 | 13.6% | 0.75 | -29.6% |
 | QMOM (market price, distributions) | none | $81,187 | 10.8% | 0.51 | -40.5% |
-| Weekly strategy ($1,000, ~half invested) | 5 bps | $1,845 | 6.5% | 0.54 | -23.8% |
-| Weekly strategy ($1,000, ~half invested) | 10 bps | $1,777 | 6.1% | 0.52 | -24.8% |
-| Weekly strategy ($1,000, ~half invested) | 25 bps | $1,585 | 4.8% | 0.42 | -28.0% |
+| Weekly strategy ($1,000, ~half invested) | 5 bps | $1,835 | 6.4% | 0.54 | -24.3% |
+| Weekly strategy ($1,000, ~half invested) | 10 bps | $1,768 | 6.0% | 0.51 | -25.2% |
+| Weekly strategy ($1,000, ~half invested) | 25 bps | $1,576 | 4.8% | 0.42 | -28.4% |
 
 ### berkshire-13f-top5-paper-v1: FAILS
 
@@ -69,14 +69,14 @@ Exposure-matched SPY (continuous, 10 bps exposure): CAGR 13.9%, Sharpe 0.83.
 
 | momentum-quality-paper-v1 | Series | Cost/side | End value | Total | CAGR | Sharpe | Max DD | Turnover/yr | Exposure | End cash | Costs paid | Halted |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| | continuous | 0 bps | $145,837 | 386.1% | 17.6% | 0.78 | -35.0% | 9.8x | 97% | $2,842 | $0 | no |
-| | as-live | 0 bps | $44,892 | 49.6% | 4.2% | 0.56 | -11.9% | 1.7x | 17% | $44,892 | $0 | 2018-10-10 |
-| | continuous | 5 bps | $138,322 | 361.1% | 17.0% | 0.75 | -35.3% | 9.8x | 97% | $2,863 | $4,199 | no |
-| | as-live | 5 bps | $41,612 | 38.7% | 3.4% | 0.58 | -10.0% | 1.0x | 10% | $41,612 | $191 | 2018-02-08 |
-| | continuous | 10 bps | $131,662 | 338.9% | 16.4% | 0.73 | -35.1% | 9.8x | 97% | $2,306 | $8,127 | no |
-| | as-live | 10 bps | $41,417 | 38.1% | 3.4% | 0.58 | -10.1% | 1.0x | 10% | $41,417 | $382 | 2018-02-08 |
-| | continuous | 25 bps | $114,101 | 280.3% | 14.7% | 0.68 | -35.4% | 9.8x | 97% | $2,147 | $18,439 | no |
-| | as-live | 25 bps | $42,754 | 42.5% | 3.7% | 0.49 | -12.5% | 1.7x | 17% | $42,754 | $1,746 | 2018-10-10 |
+| | continuous | 0 bps | $120,676 | 302.3% | 15.4% | 0.70 | -34.8% | 9.8x | 97% | $2,187 | $0 | no |
+| | as-live | 0 bps | $43,543 | 45.1% | 3.9% | 0.52 | -12.0% | 1.7x | 17% | $43,543 | $0 | 2018-10-10 |
+| | continuous | 5 bps | $117,435 | 291.5% | 15.0% | 0.69 | -34.7% | 9.8x | 97% | $2,140 | $3,702 | no |
+| | as-live | 5 bps | $42,939 | 43.1% | 3.7% | 0.50 | -12.1% | 1.7x | 17% | $42,939 | $352 | 2018-10-10 |
+| | continuous | 10 bps | $112,781 | 275.9% | 14.6% | 0.67 | -34.7% | 9.8x | 97% | $46 | $7,240 | no |
+| | as-live | 10 bps | $42,561 | 41.9% | 3.7% | 0.49 | -12.2% | 1.7x | 17% | $42,561 | $701 | 2018-10-10 |
+| | continuous | 25 bps | $94,177 | 213.9% | 12.5% | 0.60 | -34.9% | 9.8x | 97% | $59 | $16,215 | no |
+| | as-live | 25 bps | $41,498 | 38.3% | 3.4% | 0.46 | -12.6% | 1.7x | 17% | $41,498 | $1,730 | 2018-10-10 |
 
 | Check (pre-registered) | Result |
 |---|---|
@@ -85,16 +85,16 @@ Exposure-matched SPY (continuous, 10 bps exposure): CAGR 13.9%, Sharpe 0.83.
 | cagr_above_exposure_matched_spy | pass |
 | cagr_positive_at_10_and_25bps | pass |
 | halt_exit_loss_within_15pct | pass |
-| max_drawdown_within_35pct | FAIL |
+| max_drawdown_within_35pct | pass |
 | no_unresolved_at_any_cost | pass |
 | sharpe_above_spy_buy_and_hold | FAIL |
 | sharpe_above_weekly | pass |
 
-Decisions 118; orders 252, filled 247, unfilled (gap 5, no bar 0, cash 0), reduced for cash 26, unavailable targets 0; dividends $10,248; unresolved 0; integrity mismatches 0.
+Decisions 118; orders 257, filled 252, unfilled (gap 5, no bar 0, cash 0), reduced for cash 33, unavailable targets 0; dividends $9,139; unresolved 0; integrity mismatches 0.
 
 | Year (continuous, 10 bps) | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
 |---|---|---|---|---|---|---|---|---|---|
-| | 4.0% | 29.8% | 60.3% | 13.4% | -11.7% | 21.4% | 13.6% | 6.5% | 4.0% |
+| | 3.2% | 32.6% | 41.5% | 14.7% | -11.6% | 21.3% | 10.9% | 6.5% | 3.8% |
 
 ## Forward paper ledgers (latest session 2026-12-03)
 

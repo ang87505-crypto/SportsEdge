@@ -1,0 +1,1006 @@
+{
+ "at": "2026-12-04T05:23:59Z",
+ "base_spec": {
+  "buffer": 0,
+  "cadence": "weekly",
+  "lookback": 252,
+  "model": "momentum"
+ },
+ "benchmarks": {
+  "spy": {
+   "dev": {
+    "cagr": 0.10980329061214888,
+    "end_value": 1873.6836698001753,
+    "max_drawdown": -0.33793888166449937,
+    "sharpe": 0.6334557777233373,
+    "total": 0.8661107131893997,
+    "vol": 0.19454515857664026,
+    "years": 5.988095238095238
+   },
+   "full": {
+    "cagr": 0.1444221627786877,
+    "end_value": 3777.1099809934753,
+    "max_drawdown": -0.33793888166449937,
+    "sharpe": 0.8453248721701169,
+    "total": 2.76184385552031,
+    "vol": 0.17853743038645845,
+    "years": 9.821428571428571
+   },
+   "holdout": {
+    "cagr": 0.20067432563536447,
+    "end_value": 3777.1099809934753,
+    "max_drawdown": -0.18754263088722167,
+    "sharpe": 1.2934932839481565,
+    "total": 1.0158738862234395,
+    "vol": 0.15011391808882718,
+    "years": 3.8333333333333335
+   },
+   "weight": 1.0
+  },
+  "spy-50": {
+   "dev": {
+    "cagr": 0.05793101238129261,
+    "end_value": 1403.8905610826791,
+    "max_drawdown": -0.18276140880743363,
+    "sharpe": 0.628047494084178,
+    "total": 0.40104773037687513,
+    "vol": 0.09722208268343871,
+    "years": 5.988095238095238
+   },
+   "full": {
+    "cagr": 0.07382762311291957,
+    "end_value": 2016.9819329904599,
+    "max_drawdown": -0.18276140880743363,
+    "sharpe": 0.8426240851073679,
+    "total": 1.0128976130789882,
+    "vol": 0.08928103567747939,
+    "years": 9.821428571428571
+   },
+   "holdout": {
+    "cagr": 0.09913925436666382,
+    "end_value": 2016.9819329904599,
+    "max_drawdown": -0.09656677472626685,
+    "sharpe": 1.2948347668180669,
+    "total": 0.4367088068709324,
+    "vol": 0.0751956099963375,
+    "years": 3.8333333333333335
+   },
+   "weight": 0.5
+  },
+  "spy-exposure-matched": {
+   "dev": {
+    "cagr": 0.061218573734281634,
+    "end_value": 1430.3910971621385,
+    "max_drawdown": -0.1927885569223906,
+    "sharpe": 0.6283750742569497,
+    "total": 0.42732165411742296,
+    "vol": 0.10304145124863502,
+    "years": 5.988095238095238
+   },
+   "full": {
+    "cagr": 0.07815642326033401,
+    "end_value": 2098.527470676215,
+    "max_drawdown": -0.1927885569223906,
+    "sharpe": 0.8427979089590656,
+    "total": 1.094024289300303,
+    "vol": 0.09462139284122884,
+    "years": 9.821428571428571
+   },
+   "holdout": {
+    "cagr": 0.10515784626802693,
+    "end_value": 2098.527470676215,
+    "max_drawdown": -0.1021667145988554,
+    "sharpe": 1.2947833091690357,
+    "total": 0.46710048380449454,
+    "vol": 0.07968539197523314,
+    "years": 3.8333333333333335
+   },
+   "weight": 0.5299192086304921
+  }
+ },
+ "caveats": [
+  "Universe is not survivorship-free (inherited from the weekly backtest).",
+  "Historical replay with fractional shares; not Alpaca fills and not a forward PAPER result.",
+  "Research only: no layer can change the live weekly strategy."
+ ],
+ "comparisons": [
+  {
+   "candidate": "base+market_regime",
+   "holdout": {
+    "lower95": -0.0021538146797752933,
+    "mean_weekly": -0.0009360795706803773,
+    "p_improve": 0.9555222388805598,
+    "upper95": 0.0001485139876278589,
+    "weeks": 201
+   },
+   "kind": "added",
+   "layer": "market_regime",
+   "p_adjusted": 1.0,
+   "reference": "base"
+  },
+  {
+   "candidate": "combined",
+   "holdout": {
+    "lower95": -0.0008653644756463695,
+    "mean_weekly": -0.0002061045751259167,
+    "p_improve": 0.6976511744127936,
+    "upper95": 0.00043673486711589567,
+    "weeks": 201
+   },
+   "kind": "removed",
+   "layer": "market_regime",
+   "p_adjusted": 1.0,
+   "reference": "combined-market_regime"
+  },
+  {
+   "candidate": "base+attention_spike",
+   "holdout": {
+    "lower95": 0.00010977458558600507,
+    "mean_weekly": 0.0007640949510204493,
+    "p_improve": 0.0069965017491254375,
+    "upper95": 0.001588358776651947,
+    "weeks": 201
+   },
+   "kind": "added",
+   "layer": "attention_spike",
+   "p_adjusted": 0.06296851574212894,
+   "reference": "base"
+  },
+  {
+   "candidate": "combined",
+   "holdout": {
+    "lower95": -2.589864442650623e-05,
+    "mean_weekly": 0.0001338645306133077,
+    "p_improve": 0.07396301849075462,
+    "upper95": 0.00036460774336293666,
+    "weeks": 201
+   },
+   "kind": "removed",
+   "layer": "attention_spike",
+   "p_adjusted": 0.5177411294352824,
+   "reference": "combined-attention_spike"
+  },
+  {
+   "candidate": "base+volatility_shock",
+   "holdout": {
+    "lower95": -0.0004379886062419367,
+    "mean_weekly": 0.00027337660826370983,
+    "p_improve": 0.255872063968016,
+    "upper95": 0.0010943934121094491,
+    "weeks": 201
+   },
+   "kind": "added",
+   "layer": "volatility_shock",
+   "p_adjusted": 1.0,
+   "reference": "base"
+  },
+  {
+   "candidate": "combined",
+   "holdout": {
+    "lower95": 4.094149744563994e-06,
+    "mean_weekly": 0.00015320579215213697,
+    "p_improve": 0.022988505747126436,
+    "upper95": 0.0003592496847908201,
+    "weeks": 201
+   },
+   "kind": "removed",
+   "layer": "volatility_shock",
+   "p_adjusted": 0.1839080459770115,
+   "reference": "combined-volatility_shock"
+  },
+  {
+   "candidate": "base+short_term_overreaction",
+   "holdout": {
+    "lower95": -0.001381814204519994,
+    "mean_weekly": -9.52038724964662e-05,
+    "p_improve": 0.55872063968016,
+    "upper95": 0.0012105584818085445,
+    "weeks": 201
+   },
+   "kind": "added",
+   "layer": "short_term_overreaction",
+   "p_adjusted": 1.0,
+   "reference": "base"
+  },
+  {
+   "candidate": "combined",
+   "holdout": {
+    "lower95": -0.0009952048669302788,
+    "mean_weekly": 1.988416083189272e-05,
+    "p_improve": 0.47276361819090457,
+    "upper95": 0.0009111005210740838,
+    "weeks": 201
+   },
+   "kind": "removed",
+   "layer": "short_term_overreaction",
+   "p_adjusted": 1.0,
+   "reference": "combined-short_term_overreaction"
+  },
+  {
+   "candidate": "combined",
+   "holdout": {
+    "lower95": -0.0018104383216928695,
+    "mean_weekly": -0.00016312512050863816,
+    "p_improve": 0.5642178910544727,
+    "upper95": 0.0015164792134612357,
+    "weeks": 201
+   },
+   "kind": "vs_base",
+   "layer": null,
+   "p_adjusted": 1.0,
+   "reference": "base"
+  }
+ ],
+ "data": {
+  "fingerprint": "1f22939a0068b34e09a8c4249b2d764e4f375ab526c26a456a50b7841a01102e",
+  "sessions": [
+   "2016-01-04",
+   "2026-11-06"
+  ],
+  "symbols_with_bars": 136
+ },
+ "experiment": "lab-stock-psychology-v1",
+ "fingerprints": {
+  "code_commit": "4f16d61581a62a159dabfdb9f55124361affd97f",
+  "universe_revision": "large-cap-v1-2026-11-09"
+ },
+ "kind": "lab-historical",
+ "periods": {
+  "dev": [
+   "2017-01-01",
+   "2022-12-31"
+  ],
+  "full": [
+   "2017-01-01",
+   "2026-11-06"
+  ],
+  "holdout": [
+   "2023-01-01",
+   "2026-11-06"
+  ]
+ },
+ "rules": {
+  "attention_ratio": 2.0,
+  "long_window": 252,
+  "overreaction_top_share": 0.1,
+  "reversal_window": 21,
+  "short_window": 20,
+  "volatility_ratio": 1.75
+ },
+ "unsupported": {
+  "crowd_concentration": "No point-in-time retail-flow or holdings-concentration data is collected.",
+  "earnings_surprise": "No point-in-time earnings estimates and announcement times are collected.",
+  "news_sentiment": "No licensed, timestamped news-sentiment feed is collected.",
+  "search_attention": "No timestamped search/attention data is collected."
+ },
+ "variants": {
+  "base": {
+   "avg_exposure": 0.5299192086304921,
+   "cost_bps": 10.0,
+   "dev": {
+    "cagr": 0.06323022812735957,
+    "end_value": 1443.6000883632682,
+    "max_drawdown": -0.2521445115907178,
+    "sharpe": 0.5088971576365328,
+    "total": 0.44360008836326825,
+    "vol": 0.13978260082447072,
+    "years": 5.988095238095238
+   },
+   "full": {
+    "cagr": 0.06213361043381305,
+    "end_value": 1807.6596805170516,
+    "max_drawdown": -0.2521445115907178,
+    "sharpe": 0.5250451327204667,
+    "total": 0.8076596805170515,
+    "vol": 0.13129814461077,
+    "years": 9.821428571428571
+   },
+   "holdout": {
+    "cagr": 0.06042283396657311,
+    "end_value": 1807.6596805170516,
+    "max_drawdown": -0.13326535975644205,
+    "sharpe": 0.5607441138531348,
+    "total": 0.25218867405761136,
+    "vol": 0.11681742832875394,
+    "years": 3.8333333333333335
+   },
+   "layers": [],
+   "turnover_per_year": 11.956519612305721
+  },
+  "base+attention_spike": {
+   "avg_exposure": 0.528075343490114,
+   "cost_bps": 10.0,
+   "dev": {
+    "cagr": 0.07002039771098034,
+    "end_value": 1499.6932428055034,
+    "max_drawdown": -0.21988428590969755,
+    "sharpe": 0.5593253339662574,
+    "total": 0.4996932428055034,
+    "vol": 0.1381629527581783,
+    "years": 5.988095238095238
+   },
+   "full": {
+    "cagr": 0.08327356560760757,
+    "end_value": 2193.7049466271465,
+    "max_drawdown": -0.21988428590969755,
+    "sharpe": 0.6904145447574587,
+    "total": 1.1937049466271463,
+    "vol": 0.12773052821592293,
+    "years": 9.821428571428571
+   },
+   "holdout": {
+    "cagr": 0.10430575097928285,
+    "end_value": 2193.7049466271465,
+    "max_drawdown": -0.11021989140752697,
+    "sharpe": 0.9613964183896391,
+    "total": 0.46276910771655055,
+    "vol": 0.10945334385091517,
+    "years": 3.8333333333333335
+   },
+   "layers": [
+    "attention_spike"
+   ],
+   "turnover_per_year": 13.107727522442723
+  },
+  "base+attention_spike@25bps": {
+   "avg_exposure": 0.5336062663694245,
+   "cost_bps": 25.0,
+   "dev": {
+    "cagr": 0.05375651052503483,
+    "end_value": 1368.2671734899295,
+    "max_drawdown": -0.249148346986668,
+    "sharpe": 0.44755113904190846,
+    "total": 0.36826717348992943,
+    "vol": 0.13856771099783685,
+    "years": 5.988095238095238
+   },
+   "full": {
+    "cagr": 0.06265253614489441,
+    "end_value": 1816.352355315727,
+    "max_drawdown": -0.249148346986668,
+    "sharpe": 0.5310422256831838,
+    "total": 0.816352355315727,
+    "vol": 0.1305586970097909,
+    "years": 9.821428571428571
+   },
+   "holdout": {
+    "cagr": 0.07669965091724795,
+    "end_value": 1816.352355315727,
+    "max_drawdown": -0.13904363623501326,
+    "sharpe": 0.6905473926439831,
+    "total": 0.3274836892292772,
+    "vol": 0.11695165430953458,
+    "years": 3.8333333333333335
+   },
+   "layers": [
+    "attention_spike"
+   ],
+   "turnover_per_year": 12.090173726138199
+  },
+  "base+market_regime": {
+   "avg_exposure": 0.43085638568438134,
+   "cost_bps": 10.0,
+   "dev": {
+    "cagr": 0.04690642874878015,
+    "end_value": 1315.8615647612287,
+    "max_drawdown": -0.22371539494405834,
+    "sharpe": 0.4615857060333353,
+    "total": 0.3158615647612286,
+    "vol": 0.11323883051088483,
+    "years": 5.988095238095238
+   },
+   "full": {
+    "cagr": 0.03297981009175732,
+    "end_value": 1375.3142189486136,
+    "max_drawdown": -0.22371539494405834,
+    "sharpe": 0.3561020559234275,
+    "total": 0.3753142189486136,
+    "vol": 0.10732652910573674,
+    "years": 9.821428571428571
+   },
+   "holdout": {
+    "cagr": 0.01159468441074174,
+    "end_value": 1375.3142189486136,
+    "max_drawdown": -0.10414514993960267,
+    "sharpe": 0.1671254622805403,
+    "total": 0.04518154172104949,
+    "vol": 0.09735901815410689,
+    "years": 3.8333333333333335
+   },
+   "layers": [
+    "market_regime"
+   ],
+   "turnover_per_year": 10.292653372347445
+  },
+  "base+market_regime@25bps": {
+   "avg_exposure": 0.43536951095945275,
+   "cost_bps": 25.0,
+   "dev": {
+    "cagr": 0.03279753102722327,
+    "end_value": 1213.1773649118813,
+    "max_drawdown": -0.24569139183853395,
+    "sharpe": 0.34151396715378496,
+    "total": 0.21317736491188133,
+    "vol": 0.11335679154459631,
+    "years": 5.988095238095238
+   },
+   "full": {
+    "cagr": 0.014027097602056005,
+    "end_value": 1146.6089523884962,
+    "max_drawdown": -0.24569139183853395,
+    "sharpe": 0.18106750443627476,
+    "total": 0.14660895238849614,
+    "vol": 0.11107452370455159,
+    "years": 9.821428571428571
+   },
+   "holdout": {
+    "cagr": -0.014614072972904735,
+    "end_value": 1146.6089523884962,
+    "max_drawdown": -0.15187010832281211,
+    "sharpe": -0.08329481366416684,
+    "total": -0.05487112968697727,
+    "vol": 0.10738678538111045,
+    "years": 3.8333333333333335
+   },
+   "layers": [
+    "market_regime"
+   ],
+   "turnover_per_year": 9.589657048960458
+  },
+  "base+short_term_overreaction": {
+   "avg_exposure": 0.4938461628782927,
+   "cost_bps": 10.0,
+   "dev": {
+    "cagr": 0.0584473474431062,
+    "end_value": 1405.1473594442527,
+    "max_drawdown": -0.17239580239902175,
+    "sharpe": 0.5267285109838445,
+    "total": 0.40514735944425273,
+    "vol": 0.12206541029076952,
+    "years": 5.988095238095238
+   },
+   "full": {
+    "cagr": 0.05805774651847129,
+    "end_value": 1740.6723815714122,
+    "max_drawdown": -0.17239580239902175,
+    "sharpe": 0.5665150693405181,
+    "total": 0.7406723815714122,
+    "vol": 0.11043548816629598,
+    "years": 9.821428571428571
+   },
+   "holdout": {
+    "cagr": 0.05744943327604335,
+    "end_value": 1740.6723815714122,
+    "max_drawdown": -0.07765472647230198,
+    "sharpe": 0.6704032107963813,
+    "total": 0.23878280087282966,
+    "vol": 0.08928633774705151,
+    "years": 3.8333333333333335
+   },
+   "layers": [
+    "short_term_overreaction"
+   ],
+   "turnover_per_year": 18.011748432969267
+  },
+  "base+short_term_overreaction@25bps": {
+   "avg_exposure": 0.4946324914778163,
+   "cost_bps": 25.0,
+   "dev": {
+    "cagr": 0.03544128790340184,
+    "end_value": 1231.8924821906883,
+    "max_drawdown": -0.20430619399915906,
+    "sharpe": 0.3459990475838918,
+    "total": 0.23189248219068825,
+    "vol": 0.12243710426997982,
+    "years": 5.988095238095238
+   },
+   "full": {
+    "cagr": 0.03674050147833796,
+    "end_value": 1425.2873314697017,
+    "max_drawdown": -0.20430619399915906,
+    "sharpe": 0.3815036371926979,
+    "total": 0.42528733146970166,
+    "vol": 0.11071572365523885,
+    "years": 9.821428571428571
+   },
+   "holdout": {
+    "cagr": 0.038773281342235455,
+    "end_value": 1425.2873314697017,
+    "max_drawdown": -0.08039924189551406,
+    "sharpe": 0.47038879999351946,
+    "total": 0.1569900393702357,
+    "vol": 0.0893807473366259,
+    "years": 3.8333333333333335
+   },
+   "layers": [
+    "short_term_overreaction"
+   ],
+   "turnover_per_year": 16.19415310761556
+  },
+  "base+volatility_shock": {
+   "avg_exposure": 0.5158505961424945,
+   "cost_bps": 10.0,
+   "dev": {
+    "cagr": 0.0590880652425636,
+    "end_value": 1410.2484590680901,
+    "max_drawdown": -0.21720592285438434,
+    "sharpe": 0.4980022306210976,
+    "total": 0.41024845906809015,
+    "vol": 0.13314180556818134,
+    "years": 5.988095238095238
+   },
+   "full": {
+    "cagr": 0.06592646231321408,
+    "end_value": 1872.0659589396691,
+    "max_drawdown": -0.21720592285438434,
+    "sharpe": 0.579903182228292,
+    "total": 0.8720659589396691,
+    "vol": 0.12323244638981073,
+    "years": 9.821428571428571
+   },
+   "holdout": {
+    "cagr": 0.07669727011615013,
+    "end_value": 1872.0659589396691,
+    "max_drawdown": -0.10363555251325851,
+    "sharpe": 0.7508170674601378,
+    "total": 0.32747243714540475,
+    "vol": 0.1059115724079187,
+    "years": 3.8333333333333335
+   },
+   "layers": [
+    "volatility_shock"
+   ],
+   "turnover_per_year": 13.015052707336443
+  },
+  "base+volatility_shock@25bps": {
+   "avg_exposure": 0.5168138285366245,
+   "cost_bps": 25.0,
+   "dev": {
+    "cagr": 0.04221019887166522,
+    "end_value": 1280.9086511667197,
+    "max_drawdown": -0.2447376042725914,
+    "sharpe": 0.37697793821323583,
+    "total": 0.2809086511667196,
+    "vol": 0.1333349047808251,
+    "years": 5.988095238095238
+   },
+   "full": {
+    "cagr": 0.05260884080010775,
+    "end_value": 1654.6032792888968,
+    "max_drawdown": -0.2447376042725914,
+    "sharpe": 0.47680274073524187,
+    "total": 0.6546032792888967,
+    "vol": 0.12360123307026474,
+    "years": 9.821428571428571
+   },
+   "holdout": {
+    "cagr": 0.06906069407412452,
+    "end_value": 1654.6032792888968,
+    "max_drawdown": -0.10568942850750196,
+    "sharpe": 0.6797099579603391,
+    "total": 0.29174182544695615,
+    "vol": 0.10662708757923581,
+    "years": 3.8333333333333335
+   },
+   "layers": [
+    "volatility_shock"
+   ],
+   "turnover_per_year": 12.027137829233292
+  },
+  "base@25bps": {
+   "avg_exposure": 0.5354669450670482,
+   "cost_bps": 25.0,
+   "dev": {
+    "cagr": 0.046726833882028806,
+    "end_value": 1314.5104285190891,
+    "max_drawdown": -0.27984224355244547,
+    "sharpe": 0.39641646470818476,
+    "total": 0.31451042851908917,
+    "vol": 0.14008686660925943,
+    "years": 5.988095238095238
+   },
+   "full": {
+    "cagr": 0.05104273357433309,
+    "end_value": 1630.5831847827098,
+    "max_drawdown": -0.27984224355244547,
+    "sharpe": 0.443680611789726,
+    "total": 0.6305831847827099,
+    "vol": 0.13189529652209503,
+    "years": 9.821428571428571
+   },
+   "holdout": {
+    "cagr": 0.05782029035556402,
+    "end_value": 1630.5831847827098,
+    "max_drawdown": -0.11596185245580604,
+    "sharpe": 0.5356206636133242,
+    "total": 0.24044902908811783,
+    "vol": 0.11796568772110565,
+    "years": 3.8333333333333335
+   },
+   "layers": [],
+   "turnover_per_year": 11.100758339083649
+  },
+  "combined": {
+   "avg_exposure": 0.4149833044064249,
+   "cost_bps": 10.0,
+   "dev": {
+    "cagr": 0.05232324210634354,
+    "end_value": 1357.1607613956523,
+    "max_drawdown": -0.161249503966312,
+    "sharpe": 0.5679509152731866,
+    "total": 0.35716076139565245,
+    "vol": 0.09833691058428942,
+    "years": 5.988095238095238
+   },
+   "full": {
+    "cagr": 0.053130004261017216,
+    "end_value": 1662.6667886926107,
+    "max_drawdown": -0.161249503966312,
+    "sharpe": 0.6085404016867536,
+    "total": 0.6626667886926108,
+    "vol": 0.09204978514472126,
+    "years": 9.821428571428571
+   },
+   "holdout": {
+    "cagr": 0.054391494840433374,
+    "end_value": 1662.6667886926107,
+    "max_drawdown": -0.07765989892852554,
+    "sharpe": 0.6925161499356448,
+    "total": 0.22510673457931962,
+    "vol": 0.08126092576645062,
+    "years": 3.8333333333333335
+   },
+   "layers": [
+    "market_regime",
+    "attention_spike",
+    "volatility_shock",
+    "short_term_overreaction"
+   ],
+   "turnover_per_year": 15.16359788011175
+  },
+  "combined-attention_spike": {
+   "avg_exposure": 0.4150728967634034,
+   "cost_bps": 10.0,
+   "dev": {
+    "cagr": 0.04870600817691062,
+    "end_value": 1329.4642358912242,
+    "max_drawdown": -0.16142870703133871,
+    "sharpe": 0.530768572953942,
+    "total": 0.3294642358912243,
+    "vol": 0.09882976474935784,
+    "years": 5.988095238095238
+   },
+   "full": {
+    "cagr": 0.04805511771139237,
+    "end_value": 1585.6276413919895,
+    "max_drawdown": -0.16142870703133871,
+    "sharpe": 0.5544721086391521,
+    "total": 0.5856276413919894,
+    "vol": 0.09236527195345454,
+    "years": 9.821428571428571
+   },
+   "holdout": {
+    "cagr": 0.04703916236956518,
+    "end_value": 1585.6276413919895,
+    "max_drawdown": -0.07765989892852565,
+    "sharpe": 0.6064966207532637,
+    "total": 0.19268168227860816,
+    "vol": 0.08124396401484196,
+    "years": 3.8333333333333335
+   },
+   "layers": [
+    "market_regime",
+    "volatility_shock",
+    "short_term_overreaction"
+   ],
+   "turnover_per_year": 15.046069625886508
+  },
+  "combined-attention_spike@25bps": {
+   "avg_exposure": 0.4157084244454159,
+   "cost_bps": 25.0,
+   "dev": {
+    "cagr": 0.030301254122277577,
+    "end_value": 1195.724243553014,
+    "max_drawdown": -0.18899613530674053,
+    "sharpe": 0.35105867214035646,
+    "total": 0.195724243553014,
+    "vol": 0.09903862518052674,
+    "years": 5.988095238095238
+   },
+   "full": {
+    "cagr": 0.02959237867531339,
+    "end_value": 1331.6543965694018,
+    "max_drawdown": -0.18899613530674053,
+    "sharpe": 0.36147554972417734,
+    "total": 0.3316543965694019,
+    "vol": 0.09255347356318912,
+    "years": 9.821428571428571
+   },
+   "holdout": {
+    "cagr": 0.028486011861687865,
+    "end_value": 1331.6543965694018,
+    "max_drawdown": -0.0804041083108542,
+    "sharpe": 0.38583901991862746,
+    "total": 0.11368018483298492,
+    "vol": 0.0813952593448394,
+    "years": 3.8333333333333335
+   },
+   "layers": [
+    "market_regime",
+    "volatility_shock",
+    "short_term_overreaction"
+   ],
+   "turnover_per_year": 13.726141559673028
+  },
+  "combined-market_regime": {
+   "avg_exposure": 0.4885905457992977,
+   "cost_bps": 10.0,
+   "dev": {
+    "cagr": 0.05283256845800155,
+    "end_value": 1361.098902251494,
+    "max_drawdown": -0.19122383943583565,
+    "sharpe": 0.5074945413561801,
+    "total": 0.3610989022514941,
+    "vol": 0.11438312735465488,
+    "years": 5.988095238095238
+   },
+   "full": {
+    "cagr": 0.05763028891084199,
+    "end_value": 1733.7778999137113,
+    "max_drawdown": -0.19122383943583565,
+    "sharpe": 0.5857330703325003,
+    "total": 0.7337778999137112,
+    "vol": 0.10512609609098335,
+    "years": 9.821428571428571
+   },
+   "holdout": {
+    "cagr": 0.0651686532672282,
+    "end_value": 1733.7778999137113,
+    "max_drawdown": -0.0776542130083856,
+    "sharpe": 0.7558672442528775,
+    "total": 0.2738074338651961,
+    "vol": 0.0887529237752255,
+    "years": 3.8333333333333335
+   },
+   "layers": [
+    "attention_spike",
+    "volatility_shock",
+    "short_term_overreaction"
+   ],
+   "turnover_per_year": 17.561240222009115
+  },
+  "combined-market_regime@25bps": {
+   "avg_exposure": 0.4893453625945617,
+   "cost_bps": 25.0,
+   "dev": {
+    "cagr": 0.030669787141804017,
+    "end_value": 1198.2876611383472,
+    "max_drawdown": -0.21029586482396267,
+    "sharpe": 0.3209977099276609,
+    "total": 0.19828766113834728,
+    "vol": 0.11464509819571003,
+    "years": 5.988095238095238
+   },
+   "full": {
+    "cagr": 0.03646256457868846,
+    "end_value": 1421.5389847831066,
+    "max_drawdown": -0.21029586482396267,
+    "sharpe": 0.39271659686810495,
+    "total": 0.4215389847831066,
+    "vol": 0.10537180421505075,
+    "years": 9.821428571428571
+   },
+   "holdout": {
+    "cagr": 0.045576752132705955,
+    "end_value": 1421.5389847831066,
+    "max_drawdown": -0.08039884464569313,
+    "sharpe": 0.5455343206648735,
+    "total": 0.1863086226162718,
+    "vol": 0.08897042334157702,
+    "years": 3.8333333333333335
+   },
+   "layers": [
+    "attention_spike",
+    "volatility_shock",
+    "short_term_overreaction"
+   ],
+   "turnover_per_year": 15.795933407249871
+  },
+  "combined-short_term_overreaction": {
+   "avg_exposure": 0.4300825390153351,
+   "cost_bps": 10.0,
+   "dev": {
+    "cagr": 0.059323692873894274,
+    "end_value": 1412.1282929020153,
+    "max_drawdown": -0.17922665781020586,
+    "sharpe": 0.5724914243679584,
+    "total": 0.41212829290201536,
+    "vol": 0.11157177563235098,
+    "years": 5.988095238095238
+   },
+   "full": {
+    "cagr": 0.0566490832867943,
+    "end_value": 1718.0446729845025,
+    "max_drawdown": -0.17922665781020586,
+    "sharpe": 0.578133728764532,
+    "total": 0.7180446729845025,
+    "vol": 0.10484337604808205,
+    "years": 9.821428571428571
+   },
+   "holdout": {
+    "cagr": 0.05248455133096663,
+    "end_value": 1718.0446729845025,
+    "max_drawdown": -0.10361495678200161,
+    "sharpe": 0.5946491210910669,
+    "total": 0.21663497687862998,
+    "vol": 0.09336664574249562,
+    "years": 3.8333333333333335
+   },
+   "layers": [
+    "market_regime",
+    "attention_spike",
+    "volatility_shock"
+   ],
+   "turnover_per_year": 12.142712968722991
+  },
+  "combined-short_term_overreaction@25bps": {
+   "avg_exposure": 0.43111679754763055,
+   "cost_bps": 25.0,
+   "dev": {
+    "cagr": 0.04646814730995552,
+    "end_value": 1312.566297274676,
+    "max_drawdown": -0.2028502261359345,
+    "sharpe": 0.4614834345659751,
+    "total": 0.3125662972746759,
+    "vol": 0.11206783750599168,
+    "years": 5.988095238095238
+   },
+   "full": {
+    "cagr": 0.04331490267955673,
+    "end_value": 1516.5811109340534,
+    "max_drawdown": -0.2028502261359345,
+    "sharpe": 0.4557546314668372,
+    "total": 0.5165811109340535,
+    "vol": 0.10521086290775666,
+    "years": 9.821428571428571
+   },
+   "holdout": {
+    "cagr": 0.03840818511744315,
+    "end_value": 1516.5811109340534,
+    "max_drawdown": -0.10566246111776101,
+    "sharpe": 0.449913271201876,
+    "total": 0.15543200681213598,
+    "vol": 0.09349732457662566,
+    "years": 3.8333333333333335
+   },
+   "layers": [
+    "market_regime",
+    "attention_spike",
+    "volatility_shock"
+   ],
+   "turnover_per_year": 11.372783419646746
+  },
+  "combined-volatility_shock": {
+   "avg_exposure": 0.4151312823790196,
+   "cost_bps": 10.0,
+   "dev": {
+    "cagr": 0.05135701700133666,
+    "end_value": 1349.7159329731394,
+    "max_drawdown": -0.16249234185843575,
+    "sharpe": 0.5578808977294358,
+    "total": 0.3497159329731394,
+    "vol": 0.09849250861056495,
+    "years": 5.988095238095238
+   },
+   "full": {
+    "cagr": 0.04920630837637763,
+    "end_value": 1602.8163791364245,
+    "max_drawdown": -0.16249234185843575,
+    "sharpe": 0.5666902391844334,
+    "total": 0.6028163791364245,
+    "vol": 0.09230055020932197,
+    "years": 9.821428571428571
+   },
+   "holdout": {
+    "cagr": 0.04585546194240764,
+    "end_value": 1602.8163791364245,
+    "max_drawdown": -0.07766063707207593,
+    "sharpe": 0.5897637018551594,
+    "total": 0.18752127020221088,
+    "vol": 0.08169350609827035,
+    "years": 3.8333333333333335
+   },
+   "layers": [
+    "market_regime",
+    "attention_spike",
+    "short_term_overreaction"
+   ],
+   "turnover_per_year": 14.799266731470002
+  },
+  "combined-volatility_shock@25bps": {
+   "avg_exposure": 0.4157619624071802,
+   "cost_bps": 25.0,
+   "dev": {
+    "cagr": 0.03295250525799487,
+    "end_value": 1214.2678502432007,
+    "max_drawdown": -0.1837040847520871,
+    "sharpe": 0.3780053993510204,
+    "total": 0.21426785024320072,
+    "vol": 0.09868383110607186,
+    "years": 5.988095238095238
+   },
+   "full": {
+    "cagr": 0.031174227262357856,
+    "end_value": 1351.885082674194,
+    "max_drawdown": -0.1837040847520871,
+    "sharpe": 0.3783381716953058,
+    "total": 0.35188508267419416,
+    "vol": 0.09246427027037396,
+    "years": 9.821428571428571
+   },
+   "holdout": {
+    "cagr": 0.028402482555521136,
+    "end_value": 1351.885082674194,
+    "max_drawdown": -0.08040477925408585,
+    "sharpe": 0.3833187958566381,
+    "total": 0.11333350578575452,
+    "vol": 0.08180726031862239,
+    "years": 3.8333333333333335
+   },
+   "layers": [
+    "market_regime",
+    "attention_spike",
+    "short_term_overreaction"
+   ],
+   "turnover_per_year": 13.524145304415402
+  },
+  "combined@25bps": {
+   "avg_exposure": 0.415617612468467,
+   "cost_bps": 25.0,
+   "dev": {
+    "cagr": 0.0338598473618863,
+    "end_value": 1220.6688146370639,
+    "max_drawdown": -0.1883064446706565,
+    "sharpe": 0.38734405306536535,
+    "total": 0.2206688146370639,
+    "vol": 0.09853325547116083,
+    "years": 5.988095238095238
+   },
+   "full": {
+    "cagr": 0.034742456971117885,
+    "end_value": 1398.5373595496426,
+    "max_drawdown": -0.1883064446706565,
+    "sharpe": 0.41650861331082634,
+    "total": 0.39853735954964264,
+    "vol": 0.09223380122785552,
+    "years": 9.821428571428571
+   },
+   "holdout": {
+    "cagr": 0.03612269994073247,
+    "end_value": 1398.5373595496426,
+    "max_drawdown": -0.08040410831085398,
+    "sharpe": 0.47659942658332893,
+    "total": 0.14571400758318176,
+    "vol": 0.08142382371132911,
+    "years": 3.8333333333333335
+   },
+   "layers": [
+    "market_regime",
+    "attention_spike",
+    "volatility_shock",
+    "short_term_overreaction"
+   ],
+   "turnover_per_year": 13.83104024820948
+  }
+ },
+ "verdicts": {
+  "attention_spike": "no_clear_effect",
+  "crowd_concentration": "not_tested: No point-in-time retail-flow or holdings-concentration data is collected.",
+  "earnings_surprise": "not_tested: No point-in-time earnings estimates and announcement times are collected.",
+  "market_regime": "no_clear_effect",
+  "news_sentiment": "not_tested: No licensed, timestamped news-sentiment feed is collected.",
+  "search_attention": "not_tested: No timestamped search/attention data is collected.",
+  "short_term_overreaction": "no_clear_effect",
+  "volatility_shock": "no_clear_effect"
+ }
+}
