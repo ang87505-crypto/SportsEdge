@@ -1,17 +1,15 @@
 {
  "schemaVersion": "ops-status-v1",
- "generatedAt": "2026-12-04T10:47:07.288Z",
+ "generatedAt": "2026-12-04T11:01:44.692Z",
  "timezoneShown": "America/Denver",
  "monitorRun": {
-  "id": 47319132530,
-  "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/47319132530",
+  "id": 47321379784,
+  "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/47321379784",
   "event": "workflow_run"
  },
  "overall": {
-  "state": "ATTENTION",
-  "attention": [
-   "props-daily"
-  ]
+  "state": "WARN",
+  "attention": []
  },
  "jobs": [
   {
@@ -32,16 +30,16 @@
     "0 11 * * *"
    ],
    "nextPlanned": [
-    "2026-12-04T11:00:00.000Z",
-    "2026-12-05T11:00:00.000Z"
+    "2026-12-05T11:00:00.000Z",
+    "2026-12-06T11:00:00.000Z"
    ],
    "slots7d": {
     "due": 6,
     "missed": 0,
     "lastMissedAt": null
    },
-   "status": "OK",
-   "detail": "Daily slot moneyline-h2h-2026-12-03 completed as research run #11; NBA saved, EPL saved. Quote age and trading eligibility remain separate."
+   "status": "PENDING_FIRST_RUN",
+   "detail": "Awaiting the planned daily collection receipt. A planned firing or dispatch is not a completed refresh."
   },
   {
    "id": "props-daily",
@@ -51,28 +49,28 @@
    "workflow": "props-daily.yml",
    "note": null,
    "historyUrl": "https://github.com/ang87505-crypto/SportsEdge/actions/workflows/props-daily.yml",
-   "status": "FAILING",
-   "detail": "1 failed run since the last success.",
+   "status": "OK",
+   "detail": "Last run succeeded.",
    "workflowState": "active",
    "running": null,
    "lastRun": {
-    "id": 47316963598,
-    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/47316963598",
-    "event": "workflow_dispatch",
+    "id": 47321351636,
+    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/47321351636",
+    "event": "schedule",
     "status": "completed",
-    "conclusion": "failure",
-    "startedAt": "2026-12-04T10:33:00.000Z",
-    "finishedAt": "2026-12-04T10:33:35.000Z",
+    "conclusion": "success",
+    "startedAt": "2026-12-04T11:01:27.000Z",
+    "finishedAt": "2026-12-04T11:01:34.000Z",
     "headSha": "4f16d61581a62a159dabfdb9f55124361affd97f"
    },
    "lastSuccess": {
-    "id": 47225019564,
-    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/47225019564",
-    "event": "workflow_dispatch",
+    "id": 47321351636,
+    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/47321351636",
+    "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "startedAt": "2026-12-03T23:11:46.000Z",
-    "finishedAt": "2026-12-03T23:11:54.000Z",
+    "startedAt": "2026-12-04T11:01:27.000Z",
+    "finishedAt": "2026-12-04T11:01:34.000Z",
     "headSha": "4f16d61581a62a159dabfdb9f55124361affd97f"
    },
    "lastFailure": {
@@ -86,16 +84,16 @@
     "headSha": "4f16d61581a62a159dabfdb9f55124361affd97f"
    },
    "lastScheduledSuccess": {
-    "id": 47207346972,
-    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/47207346972",
+    "id": 47321351636,
+    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/47321351636",
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "startedAt": "2026-12-03T21:30:29.000Z",
-    "finishedAt": "2026-12-03T21:30:40.000Z",
+    "startedAt": "2026-12-04T11:01:27.000Z",
+    "finishedAt": "2026-12-04T11:01:34.000Z",
     "headSha": "4f16d61581a62a159dabfdb9f55124361affd97f"
    },
-   "consecutiveFailures": 1,
+   "consecutiveFailures": 0,
    "slots7d": {
     "due": 27,
     "missed": 0,
@@ -384,7 +382,7 @@
    "lastScheduledSuccess": null,
    "consecutiveFailures": 0,
    "slots7d": {
-    "due": 4,
+    "due": 5,
     "missed": 0,
     "lastMissedAt": null
    },
@@ -661,15 +659,24 @@
    "status": "OK",
    "detail": "Last run succeeded.",
    "workflowState": "active",
-   "running": null,
-   "lastRun": {
-    "id": 47317117713,
-    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/47317117713",
+   "running": {
+    "id": 47321379655,
+    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/47321379655",
     "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "startedAt": "2026-12-04T10:33:57.000Z",
-    "finishedAt": "2026-12-04T10:34:37.000Z",
+    "status": "in_progress",
+    "conclusion": null,
+    "startedAt": "2026-12-04T11:01:38.000Z",
+    "finishedAt": null,
+    "headSha": "4f16d61581a62a159dabfdb9f55124361affd97f"
+   },
+   "lastRun": {
+    "id": 47321379655,
+    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/47321379655",
+    "event": "workflow_run",
+    "status": "in_progress",
+    "conclusion": null,
+    "startedAt": "2026-12-04T11:01:38.000Z",
+    "finishedAt": null,
     "headSha": "4f16d61581a62a159dabfdb9f55124361affd97f"
    },
    "lastSuccess": {
@@ -787,7 +794,7 @@
    "workflowStatus": "MISSED_SLOT",
    "dailyEvidence": {
     "schemaVersion": "noaa-daily-memory-health-v1",
-    "checkedAt": "2026-12-04T10:47:25.149Z",
+    "checkedAt": "2026-12-04T11:01:58.883Z",
     "state": "OK",
     "issues": [],
     "requiredForecastDate": "2026-12-04",
@@ -1004,33 +1011,33 @@
    "detail": "Last run succeeded.",
    "workflowState": "active",
    "running": {
-    "id": 47319132530,
-    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/47319132530",
+    "id": 47321379784,
+    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/47321379784",
     "event": "workflow_run",
     "status": "in_progress",
     "conclusion": null,
-    "startedAt": "2026-12-04T10:47:01.000Z",
+    "startedAt": "2026-12-04T11:01:38.000Z",
     "finishedAt": null,
     "headSha": "4f16d61581a62a159dabfdb9f55124361affd97f"
    },
    "lastRun": {
-    "id": 47319132530,
-    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/47319132530",
+    "id": 47321379784,
+    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/47321379784",
     "event": "workflow_run",
     "status": "in_progress",
     "conclusion": null,
-    "startedAt": "2026-12-04T10:47:01.000Z",
+    "startedAt": "2026-12-04T11:01:38.000Z",
     "finishedAt": null,
     "headSha": "4f16d61581a62a159dabfdb9f55124361affd97f"
    },
    "lastSuccess": {
-    "id": 47317229416,
-    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/47317229416",
+    "id": 47319132530,
+    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/47319132530",
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "success",
-    "startedAt": "2026-12-04T10:34:41.000Z",
-    "finishedAt": "2026-12-04T10:35:52.000Z",
+    "startedAt": "2026-12-04T10:47:01.000Z",
+    "finishedAt": "2026-12-04T10:47:54.000Z",
     "headSha": "4f16d61581a62a159dabfdb9f55124361affd97f"
    },
    "lastFailure": null,
@@ -1179,98 +1186,98 @@
   },
   "kalshi": {
    "schemaVersion": "kalshi-research-health-v1",
-   "checkedAt": "2026-12-04T10:47:30.306Z",
+   "checkedAt": "2026-12-04T11:02:01.948Z",
    "state": "OK",
    "issues": []
   }
  },
  "site": {
   "url": "https://sports-edge-eta.vercel.app",
-  "checkedAt": "2026-12-04T10:47:48.885Z",
+  "checkedAt": "2026-12-04T11:02:21.319Z",
   "ok": true,
   "checks": [
    {
     "name": "Overview page",
     "ok": true,
-    "ms": 5636,
+    "ms": 5142,
     "detail": "HTTP 200"
    },
    {
     "name": "Ask SportsEdge page",
     "ok": true,
-    "ms": 366,
+    "ms": 424,
     "detail": "HTTP 200"
    },
    {
     "name": "Automation page",
     "ok": true,
-    "ms": 3596,
+    "ms": 3736,
     "detail": "HTTP 200"
    },
    {
     "name": "Strategy research page",
     "ok": true,
-    "ms": 117,
+    "ms": 64,
     "detail": "HTTP 200"
    },
    {
     "name": "PrizePicks page",
     "ok": true,
-    "ms": 3360,
+    "ms": 4179,
     "detail": "HTTP 200"
    },
    {
     "name": "Chat: sports",
     "ok": true,
-    "ms": 4128,
+    "ms": 4667,
     "detail": "answered"
    },
    {
     "name": "Chat: research and follow-up",
     "ok": true,
-    "ms": 211,
+    "ms": 137,
     "detail": "answered"
    },
    {
     "name": "Chat: combined status",
     "ok": true,
-    "ms": 105,
+    "ms": 163,
     "detail": "answered"
    },
    {
     "name": "Chat: health briefing",
     "ok": true,
-    "ms": 134,
+    "ms": 118,
     "detail": "answered"
    },
    {
     "name": "Owner protection: stock account in chat",
     "ok": true,
-    "ms": 77,
+    "ms": 35,
     "detail": "requires sign-in"
    },
    {
     "name": "Owner protection: session probe",
     "ok": true,
-    "ms": 67,
+    "ms": 26,
     "detail": "no owner access"
    },
    {
     "name": "Owner protection: stock autopilot API",
     "ok": true,
-    "ms": 93,
+    "ms": 67,
     "detail": "HTTP 401"
    },
    {
     "name": "Owner protection: cron kickoff",
     "ok": true,
-    "ms": 828,
+    "ms": 770,
     "detail": "HTTP 401"
    },
    {
     "name": "Owner protection: backup scheduler",
     "ok": true,
-    "ms": 91,
+    "ms": 46,
     "detail": "HTTP 401"
    }
   ],
@@ -1356,11 +1363,6 @@
   }
  ],
  "blockers": [
-  {
-   "id": "job:props-daily",
-   "text": "Sports props: collect lines and settle results: 1 failed run since the last success.",
-   "action": "Open https://github.com/ang87505-crypto/SportsEdge/actions/workflows/props-daily.yml and read the latest failed run."
-  },
   {
    "id": "stock-first-session",
    "text": "PR #102 (stock PAPER orders) is not released: it needs a genuine owner-supervised first paper session. Release gate: not passed (STOCK_SUPERVISED_EXECUTE_REQUIRED).",
