@@ -11,9 +11,9 @@
    "active": false,
    "forward": {
     "firstExecution": "2026-12-01",
-    "sessions": 4,
+    "sessions": 5,
     "status": "INSUFFICIENT FORWARD SAMPLE",
-    "totalReturn": 0.002606497000000152
+    "totalReturn": -0.01529583633333298
    },
    "historical": {
     "asLive": {
@@ -42,9 +42,9 @@
    "active": false,
    "forward": {
     "firstExecution": "2026-11-10",
-    "sessions": 18,
+    "sessions": 19,
     "status": "INSUFFICIENT FORWARD SAMPLE",
-    "totalReturn": 0.012556799033333288
+    "totalReturn": -0.0033632009666667573
    },
    "historical": null,
    "id": "qmom-disclosure-follower-v1"
@@ -53,9 +53,9 @@
    "active": false,
    "forward": {
     "firstExecution": "2026-11-10",
-    "sessions": 18,
+    "sessions": 19,
     "status": "INSUFFICIENT FORWARD SAMPLE",
-    "totalReturn": -0.034641051666666645
+    "totalReturn": -0.031140718333333317
    },
    "historical": {
     "asLive": {
@@ -86,7 +86,7 @@
  "capital": 30000.0,
  "daily": {
   "datasetFingerprint": "1f22939a0068b34e09a8c4249b2d764e4f375ab526c26a456a50b7841a01102e",
-  "forwardAt": "2026-12-05T10:53:10Z",
+  "forwardAt": "2026-12-08T04:43:46Z",
   "historicalAt": "2026-12-04T05:22:28Z",
   "overall": "NONE QUALIFIES",
   "prereg": "docs/STOCK_DAILY_STRATEGIES_PREREG_2026_11_10.md",
@@ -96,15 +96,15 @@
     "forward": {
      "firstExecution": "2026-11-10",
      "lastTargets": {
-      "ABT": 0.2,
-      "CRM": 0.2,
-      "META": 0.2,
-      "TMUS": 0.2,
-      "USB": 0.2
+      "AMD": 0.2,
+      "AVGO": 0.2,
+      "INTC": 0.2,
+      "NVDA": 0.2,
+      "ORCL": 0.2
      },
-     "sessions": 18,
+     "sessions": 19,
      "status": "INSUFFICIENT FORWARD SAMPLE",
-     "totalReturn": -0.13472133296666577
+     "totalReturn": -0.11926795163333204
     },
     "historical": {
      "asLive": {
@@ -149,15 +149,15 @@
     "forward": {
      "firstExecution": "2026-11-10",
      "lastTargets": {
-      "AVGO": 0.2,
       "CSCO": 0.2,
       "IBM": 0.2,
-      "TSLA": 0.2,
+      "NEM": 0.2,
+      "NUE": 0.2,
       "WMB": 0.2
      },
-     "sessions": 18,
+     "sessions": 19,
      "status": "INSUFFICIENT FORWARD SAMPLE",
-     "totalReturn": -0.13462561049999955
+     "totalReturn": -0.1620600033333328
     },
     "historical": {
      "asLive": {
@@ -202,7 +202,7 @@
     "forward": {
      "firstExecution": "2026-11-10",
      "lastTargets": {},
-     "sessions": 18,
+     "sessions": 19,
      "status": "INSUFFICIENT FORWARD SAMPLE",
      "totalReturn": 0.0
     },
@@ -241,8 +241,8 @@
   ]
  },
  "datasetFingerprint": "1262ba60f3cdfe7e832c496f22e224135a09328544b86086bf8380ec640229e1",
- "forwardAt": "2026-12-05T10:52:54Z",
- "generatedAt": "2026-12-05T10:53:27Z",
+ "forwardAt": "2026-12-08T04:43:43Z",
+ "generatedAt": "2026-12-08T04:43:49Z",
  "historicalAt": "2026-12-04T05:21:40Z",
  "lab": {
   "benchmarks": {
@@ -270,17 +270,17 @@
    "variants": {
     "base": {
      "latest_session": "2026-12-07",
-     "pending": 2,
+     "pending": 1,
      "status": "collecting",
-     "total_return": -0.01864052795736415,
-     "weeks": 1
+     "total_return": -0.007262301266156901,
+     "weeks": 2
     },
     "base+attention_spike": {
      "latest_session": "2026-12-07",
-     "pending": 2,
+     "pending": 1,
      "status": "collecting",
-     "total_return": -0.01864052795736415,
-     "weeks": 1
+     "total_return": -0.007262301266156901,
+     "weeks": 2
     },
     "base+market_regime": {
      "latest_session": "2026-12-07",
@@ -291,17 +291,17 @@
     },
     "base+short_term_overreaction": {
      "latest_session": "2026-12-07",
-     "pending": 2,
+     "pending": 1,
      "status": "collecting",
-     "total_return": -0.01864052795736415,
-     "weeks": 1
+     "total_return": -0.007262301266156901,
+     "weeks": 2
     },
     "base+volatility_shock": {
      "latest_session": "2026-12-07",
-     "pending": 2,
+     "pending": 1,
      "status": "collecting",
-     "total_return": -0.01864052795736415,
-     "weeks": 1
+     "total_return": -0.007262301266156901,
+     "weeks": 2
     },
     "combined": {
      "latest_session": "2026-12-07",
@@ -319,10 +319,10 @@
     },
     "combined-market_regime": {
      "latest_session": "2026-12-07",
-     "pending": 2,
+     "pending": 1,
      "status": "collecting",
-     "total_return": -0.01864052795736415,
-     "weeks": 1
+     "total_return": -0.007262301266156901,
+     "weeks": 2
     },
     "combined-short_term_overreaction": {
      "latest_session": "2026-12-07",
@@ -460,10 +460,10 @@
   "forward": {
    "holdrank10": {
     "latest_session": "2026-12-07",
-    "pending": 2,
+    "pending": 1,
     "status": "collecting",
-    "total_return": null,
-    "weeks": 0
+    "total_return": 0.011494351524955704,
+    "weeks": 1
    }
   },
   "frozenRows": 2
@@ -492,9 +492,9 @@
     "failed": [],
     "items": 1
    },
-   "lastSuccessAt": "2026-12-04T05:21:40Z",
-   "retrievedAt": "2026-12-05T10:52:53Z",
-   "status": "PARSE_FAILED"
+   "lastSuccessAt": "2026-12-08T04:43:42Z",
+   "retrievedAt": "2026-12-08T04:43:42Z",
+   "status": "OK"
   },
   {
    "id": "sec-company-tickers",
@@ -512,8 +512,8 @@
     "failed": [],
     "items": 3
    },
-   "lastSuccessAt": "2026-12-05T10:52:53Z",
-   "retrievedAt": "2026-12-05T10:52:53Z",
+   "lastSuccessAt": "2026-12-08T04:43:42Z",
+   "retrievedAt": "2026-12-08T04:43:42Z",
    "status": "OK"
   },
   {
