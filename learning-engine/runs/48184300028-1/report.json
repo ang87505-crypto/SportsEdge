@@ -1,0 +1,1706 @@
+{
+ "generatedBy": "scripts/research-engine.ts",
+ "runId": "4c6f013e8067db48",
+ "at": "2026-12-08T23:12:31.569Z",
+ "limits": {
+  "maxNewHypothesesPerDomain": 2,
+  "maxRows": 20000,
+  "maxRuntimeMs": 300000,
+  "maxLedgerRequests": 80,
+  "maxForwardEvaluations": 5
+ },
+ "guarantees": [
+  "GET-only reads; no database writes; no provider, broker or AI calls",
+  "No model, pick, entry, stake, budget, schedule or order can change",
+  "Rejected ideas are never re-proposed; at most 2 new hypotheses per domain per run",
+  "READY_FOR_REVIEW waits for the owner; nothing is promoted"
+ ],
+ "domains": {
+  "stockResearch": {
+   "applied": [
+    {
+     "id": "lab-stock-psychology-v1",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "changed": false,
+     "weeks": 2
+    },
+    {
+     "id": "lab-stock-holdrank10-wholeshare",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "changed": false,
+     "weeks": 1
+    },
+    {
+     "id": "qmom-disclosure-follower-v1",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "changed": false
+    }
+   ]
+  },
+  "propsResearch": {
+   "state": "CONNECTED",
+   "asOf": "2026-12-08T20:51:58.286Z",
+   "runId": "48158559451-1",
+   "v2Applied": [
+    {
+     "id": "lab-sports-challengers-v2-side-asym",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "changed": false,
+     "observations": 1065
+    },
+    {
+     "id": "lab-sports-challengers-v2-uncertainty",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "changed": false,
+     "observations": 1065
+    },
+    {
+     "id": "lab-sports-challengers-v2-line-gap",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "changed": false,
+     "observations": 1065
+    },
+    {
+     "id": "lab-sports-challengers-v2-all-new",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "changed": false,
+     "observations": 1065
+    }
+   ],
+   "sourceCommit": "4f16d61581a62a159dabfdb9f55124361affd97f",
+   "file": "20261208T205158286Z-48158559451-1.json",
+   "applied": {
+    "id": "props-gap-shrink-v1",
+    "from": "INSUFFICIENT_DATA",
+    "to": "INSUFFICIENT_DATA",
+    "changed": false,
+    "observations": 1193
+   }
+  },
+  "sports": {
+   "inputFingerprint": "e5db48791bc37b0518d78464573005d6d5b5829c77e66fd3a3a434d10290391c",
+   "rows": 1361,
+   "clean": 1361,
+   "ledgerRequests": 70,
+   "qualityIssues": {},
+   "picks": {
+    "picks": 273,
+    "hits": 158,
+    "hitRate": 0.5788,
+    "lower95": 0.5195,
+    "upper95": 0.6358
+   },
+   "scorecard": {
+    "schema": "sports-probability-scorecard-v1",
+    "scope": "NON_TIE_BASELINE_LINES",
+    "duplicatesExcluded": 0,
+    "all": {
+     "lines": 1361,
+     "games": 51,
+     "dates": 28,
+     "brier": 0.250741,
+     "logLoss": 0.695066,
+     "fairBrier": 0.25,
+     "brierDifference": 0.000741,
+     "brierDifference95": {
+      "lower95": -0.004249,
+      "upper95": 0.005857
+     },
+     "picks": 273,
+     "hits": 158,
+     "hitRate": 0.578755,
+     "hitRate95": {
+      "lower95": 0.519487,
+      "upper95": 0.635836
+     },
+     "meanConfidence": 0.649118,
+     "confidenceGap": 0.070364,
+     "confidenceGap95": {
+      "lower95": 0.001323,
+      "upper95": 0.143501
+     },
+     "smallSample": false
+    },
+    "groups": [
+     {
+      "id": "stat",
+      "label": "Player statistic",
+      "rows": [
+       {
+        "id": "points",
+        "label": "points",
+        "summary": {
+         "lines": 718,
+         "games": 51,
+         "dates": 28,
+         "brier": 0.252651,
+         "logLoss": 0.699364,
+         "fairBrier": 0.25,
+         "brierDifference": 0.002651,
+         "brierDifference95": {
+          "lower95": -0.004276,
+          "upper95": 0.010097
+         },
+         "picks": 193,
+         "hits": 108,
+         "hitRate": 0.559585,
+         "hitRate95": {
+          "lower95": 0.48906,
+          "upper95": 0.627785
+         },
+         "meanConfidence": 0.652047,
+         "confidenceGap": 0.092462,
+         "confidenceGap95": {
+          "lower95": 0.008164,
+          "upper95": 0.174545
+         },
+         "smallSample": false
+        }
+       },
+       {
+        "id": "rebounds",
+        "label": "rebounds",
+        "summary": {
+         "lines": 407,
+         "games": 51,
+         "dates": 28,
+         "brier": 0.251094,
+         "logLoss": 0.695431,
+         "fairBrier": 0.25,
+         "brierDifference": 0.001094,
+         "brierDifference95": {
+          "lower95": -0.00763,
+          "upper95": 0.01027
+         },
+         "picks": 57,
+         "hits": 35,
+         "hitRate": 0.614035,
+         "hitRate95": {
+          "lower95": 0.484295,
+          "upper95": 0.729375
+         },
+         "meanConfidence": 0.642505,
+         "confidenceGap": 0.028469,
+         "confidenceGap95": {
+          "lower95": -0.094445,
+          "upper95": 0.161444
+         },
+         "smallSample": false
+        }
+       },
+       {
+        "id": "assists",
+        "label": "assists",
+        "summary": {
+         "lines": 236,
+         "games": 51,
+         "dates": 28,
+         "brier": 0.244322,
+         "logLoss": 0.68136,
+         "fairBrier": 0.25,
+         "brierDifference": -0.005678,
+         "brierDifference95": {
+          "lower95": -0.015367,
+          "upper95": 0.003729
+         },
+         "picks": 23,
+         "hits": 15,
+         "hitRate": 0.652174,
+         "hitRate95": {
+          "lower95": 0.4489,
+          "upper95": 0.811889
+         },
+         "meanConfidence": 0.640931,
+         "confidenceGap": -0.011243,
+         "confidenceGap95": {
+          "lower95": -0.172489,
+          "upper95": 0.18354
+         },
+         "smallSample": false
+        }
+       }
+      ]
+     },
+     {
+      "id": "side",
+      "label": "Recorded pick direction",
+      "rows": [
+       {
+        "id": "more",
+        "label": "more",
+        "summary": {
+         "lines": 101,
+         "games": 40,
+         "dates": 27,
+         "brier": 0.256073,
+         "logLoss": 0.707532,
+         "fairBrier": 0.25,
+         "brierDifference": 0.006073,
+         "brierDifference95": {
+          "lower95": -0.023661,
+          "upper95": 0.036959
+         },
+         "picks": 101,
+         "hits": 56,
+         "hitRate": 0.554455,
+         "hitRate95": {
+          "lower95": 0.457298,
+          "upper95": 0.647622
+         },
+         "meanConfidence": 0.641746,
+         "confidenceGap": 0.08729,
+         "confidenceGap95": {
+          "lower95": -0.007272,
+          "upper95": 0.189078
+         },
+         "smallSample": false
+        }
+       },
+       {
+        "id": "less",
+        "label": "less",
+        "summary": {
+         "lines": 172,
+         "games": 47,
+         "dates": 28,
+         "brier": 0.248745,
+         "logLoss": 0.692408,
+         "fairBrier": 0.25,
+         "brierDifference": -0.001255,
+         "brierDifference95": {
+          "lower95": -0.027509,
+          "upper95": 0.026539
+         },
+         "picks": 172,
+         "hits": 102,
+         "hitRate": 0.593023,
+         "hitRate95": {
+          "lower95": 0.518349,
+          "upper95": 0.663633
+         },
+         "meanConfidence": 0.653447,
+         "confidenceGap": 0.060424,
+         "confidenceGap95": {
+          "lower95": -0.021004,
+          "upper95": 0.149206
+         },
+         "smallSample": false
+        }
+       }
+      ]
+     },
+     {
+      "id": "confidence",
+      "label": "Recorded pick confidence",
+      "rows": [
+       {
+        "id": "0.5-0.6",
+        "label": "50%–60%",
+        "summary": {
+         "lines": 0,
+         "games": 0,
+         "dates": 0,
+         "brier": null,
+         "logLoss": null,
+         "fairBrier": null,
+         "brierDifference": null,
+         "brierDifference95": null,
+         "picks": 0,
+         "hits": 0,
+         "hitRate": null,
+         "hitRate95": null,
+         "meanConfidence": null,
+         "confidenceGap": null,
+         "confidenceGap95": null,
+         "smallSample": true
+        }
+       },
+       {
+        "id": "0.6-0.65",
+        "label": "60%–65%",
+        "summary": {
+         "lines": 172,
+         "games": 47,
+         "dates": 28,
+         "brier": 0.245397,
+         "logLoss": 0.684119,
+         "fairBrier": 0.25,
+         "brierDifference": -0.004603,
+         "brierDifference95": {
+          "lower95": -0.024499,
+          "upper95": 0.016246
+         },
+         "picks": 172,
+         "hits": 100,
+         "hitRate": 0.581395,
+         "hitRate95": {
+          "lower95": 0.506678,
+          "upper95": 0.652557
+         },
+         "meanConfidence": 0.621092,
+         "confidenceGap": 0.039697,
+         "confidenceGap95": {
+          "lower95": -0.039335,
+          "upper95": 0.123886
+         },
+         "smallSample": false
+        }
+       },
+       {
+        "id": "0.65-0.7",
+        "label": "65%–70%",
+        "summary": {
+         "lines": 61,
+         "games": 41,
+         "dates": 28,
+         "brier": 0.257846,
+         "logLoss": 0.711651,
+         "fairBrier": 0.25,
+         "brierDifference": 0.007846,
+         "brierDifference95": {
+          "lower95": -0.045133,
+          "upper95": 0.060502
+         },
+         "picks": 61,
+         "hits": 35,
+         "hitRate": 0.57377,
+         "hitRate95": {
+          "lower95": 0.44895,
+          "upper95": 0.68985
+         },
+         "meanConfidence": 0.671737,
+         "confidenceGap": 0.097967,
+         "confidenceGap95": {
+          "lower95": -0.04973,
+          "upper95": 0.245349
+         },
+         "smallSample": false
+        }
+       },
+       {
+        "id": "0.7-0.8",
+        "label": "70%–80%",
+        "summary": {
+         "lines": 40,
+         "games": 23,
+         "dates": 18,
+         "brier": 0.267767,
+         "logLoss": 0.736893,
+         "fairBrier": 0.25,
+         "brierDifference": 0.017767,
+         "brierDifference95": {
+          "lower95": -0.053833,
+          "upper95": 0.097754
+         },
+         "picks": 40,
+         "hits": 23,
+         "hitRate": 0.575,
+         "hitRate95": {
+          "lower95": 0.421948,
+          "upper95": 0.714908
+         },
+         "meanConfidence": 0.735136,
+         "confidenceGap": 0.160136,
+         "confidenceGap95": {
+          "lower95": 0.006542,
+          "upper95": 0.328407
+         },
+         "smallSample": false
+        }
+       },
+       {
+        "id": "0.8-1",
+        "label": "80%–100%",
+        "summary": {
+         "lines": 0,
+         "games": 0,
+         "dates": 0,
+         "brier": null,
+         "logLoss": null,
+         "fairBrier": null,
+         "brierDifference": null,
+         "brierDifference95": null,
+         "picks": 0,
+         "hits": 0,
+         "hitRate": null,
+         "hitRate95": null,
+         "meanConfidence": null,
+         "confidenceGap": null,
+         "confidenceGap95": null,
+         "smallSample": true
+        }
+       }
+      ]
+     },
+     {
+      "id": "history",
+      "label": "Games of player history",
+      "rows": [
+       {
+        "id": "0-5",
+        "label": "Up to 5 games",
+        "summary": {
+         "lines": 28,
+         "games": 11,
+         "dates": 9,
+         "brier": 0.248803,
+         "logLoss": 0.689971,
+         "fairBrier": 0.25,
+         "brierDifference": -0.001197,
+         "brierDifference95": {
+          "lower95": -0.054552,
+          "upper95": 0.039686
+         },
+         "picks": 8,
+         "hits": 5,
+         "hitRate": 0.625,
+         "hitRate95": {
+          "lower95": 0.305738,
+          "upper95": 0.863158
+         },
+         "meanConfidence": 0.659256,
+         "confidenceGap": 0.034256,
+         "confidenceGap95": {
+          "lower95": -0.221544,
+          "upper95": 0.278623
+         },
+         "smallSample": true
+        }
+       },
+       {
+        "id": "6-10",
+        "label": "6–10 games",
+        "summary": {
+         "lines": 358,
+         "games": 37,
+         "dates": 23,
+         "brier": 0.251705,
+         "logLoss": 0.696815,
+         "fairBrier": 0.25,
+         "brierDifference": 0.001705,
+         "brierDifference95": {
+          "lower95": -0.012087,
+          "upper95": 0.016874
+         },
+         "picks": 96,
+         "hits": 56,
+         "hitRate": 0.583333,
+         "hitRate95": {
+          "lower95": 0.483368,
+          "upper95": 0.676886
+         },
+         "meanConfidence": 0.649336,
+         "confidenceGap": 0.066003,
+         "confidenceGap95": {
+          "lower95": -0.053331,
+          "upper95": 0.206964
+         },
+         "smallSample": false
+        }
+       },
+       {
+        "id": "11-plus",
+        "label": "More than 10 games",
+        "summary": {
+         "lines": 975,
+         "games": 42,
+         "dates": 24,
+         "brier": 0.250443,
+         "logLoss": 0.69457,
+         "fairBrier": 0.25,
+         "brierDifference": 0.000443,
+         "brierDifference95": {
+          "lower95": -0.004775,
+          "upper95": 0.005382
+         },
+         "picks": 169,
+         "hits": 97,
+         "hitRate": 0.573964,
+         "hitRate95": {
+          "lower95": 0.49858,
+          "upper95": 0.646061
+         },
+         "meanConfidence": 0.648514,
+         "confidenceGap": 0.07455,
+         "confidenceGap95": {
+          "lower95": -0.005047,
+          "upper95": 0.150931
+         },
+         "smallSample": false
+        }
+       },
+       {
+        "id": "unknown",
+        "label": "Unknown",
+        "summary": {
+         "lines": 0,
+         "games": 0,
+         "dates": 0,
+         "brier": null,
+         "logLoss": null,
+         "fairBrier": null,
+         "brierDifference": null,
+         "brierDifference95": null,
+         "picks": 0,
+         "hits": 0,
+         "hitRate": null,
+         "hitRate95": null,
+         "meanConfidence": null,
+         "confidenceGap": null,
+         "confidenceGap95": null,
+         "smallSample": true
+        }
+       }
+      ]
+     },
+     {
+      "id": "minutes",
+      "label": "Minutes variability (SD / expected minutes)",
+      "rows": [
+       {
+        "id": "under-015",
+        "label": "Below 0.15",
+        "summary": {
+         "lines": 682,
+         "games": 51,
+         "dates": 28,
+         "brier": 0.250636,
+         "logLoss": 0.694721,
+         "fairBrier": 0.25,
+         "brierDifference": 0.000636,
+         "brierDifference95": {
+          "lower95": -0.005368,
+          "upper95": 0.007532
+         },
+         "picks": 113,
+         "hits": 61,
+         "hitRate": 0.539823,
+         "hitRate95": {
+          "lower95": 0.44813,
+          "upper95": 0.628898
+         },
+         "meanConfidence": 0.639383,
+         "confidenceGap": 0.09956,
+         "confidenceGap95": {
+          "lower95": -0.007935,
+          "upper95": 0.207303
+         },
+         "smallSample": false
+        }
+       },
+       {
+        "id": "015-030",
+        "label": "0.15–0.30",
+        "summary": {
+         "lines": 602,
+         "games": 51,
+         "dates": 28,
+         "brier": 0.252183,
+         "logLoss": 0.698397,
+         "fairBrier": 0.25,
+         "brierDifference": 0.002183,
+         "brierDifference95": {
+          "lower95": -0.004262,
+          "upper95": 0.009231
+         },
+         "picks": 136,
+         "hits": 81,
+         "hitRate": 0.595588,
+         "hitRate95": {
+          "lower95": 0.511576,
+          "upper95": 0.674348
+         },
+         "meanConfidence": 0.655059,
+         "confidenceGap": 0.05947,
+         "confidenceGap95": {
+          "lower95": -0.021425,
+          "upper95": 0.130985
+         },
+         "smallSample": false
+        }
+       },
+       {
+        "id": "030-plus",
+        "label": "0.30 or higher",
+        "summary": {
+         "lines": 77,
+         "games": 30,
+         "dates": 25,
+         "brier": 0.240405,
+         "logLoss": 0.672071,
+         "fairBrier": 0.25,
+         "brierDifference": -0.009595,
+         "brierDifference95": {
+          "lower95": -0.033722,
+          "upper95": 0.016787
+         },
+         "picks": 24,
+         "hits": 16,
+         "hitRate": 0.666667,
+         "hitRate95": {
+          "lower95": 0.46706,
+          "upper95": 0.82028
+         },
+         "meanConfidence": 0.661294,
+         "confidenceGap": -0.005372,
+         "confidenceGap95": {
+          "lower95": -0.17849,
+          "upper95": 0.187956
+         },
+         "smallSample": false
+        }
+       },
+       {
+        "id": "unknown",
+        "label": "Unknown",
+        "summary": {
+         "lines": 0,
+         "games": 0,
+         "dates": 0,
+         "brier": null,
+         "logLoss": null,
+         "fairBrier": null,
+         "brierDifference": null,
+         "brierDifference95": null,
+         "picks": 0,
+         "hits": 0,
+         "hitRate": null,
+         "hitRate95": null,
+         "meanConfidence": null,
+         "confidenceGap": null,
+         "confidenceGap95": null,
+         "smallSample": true
+        }
+       }
+      ]
+     },
+     {
+      "id": "gap",
+      "label": "Model mean distance from platform line",
+      "rows": [
+       {
+        "id": "under-020",
+        "label": "Below 20%",
+        "summary": {
+         "lines": 1157,
+         "games": 51,
+         "dates": 28,
+         "brier": 0.250353,
+         "logLoss": 0.694027,
+         "fairBrier": 0.25,
+         "brierDifference": 0.000353,
+         "brierDifference95": {
+          "lower95": -0.004206,
+          "upper95": 0.005331
+         },
+         "picks": 155,
+         "hits": 91,
+         "hitRate": 0.587097,
+         "hitRate95": {
+          "lower95": 0.508392,
+          "upper95": 0.661588
+         },
+         "meanConfidence": 0.635368,
+         "confidenceGap": 0.048271,
+         "confidenceGap95": {
+          "lower95": -0.030792,
+          "upper95": 0.140432
+         },
+         "smallSample": false
+        }
+       },
+       {
+        "id": "020-040",
+        "label": "20%–40%",
+        "summary": {
+         "lines": 175,
+         "games": 49,
+         "dates": 28,
+         "brier": 0.250793,
+         "logLoss": 0.695334,
+         "fairBrier": 0.25,
+         "brierDifference": 0.000793,
+         "brierDifference95": {
+          "lower95": -0.02188,
+          "upper95": 0.021737
+         },
+         "picks": 92,
+         "hits": 51,
+         "hitRate": 0.554348,
+         "hitRate95": {
+          "lower95": 0.452635,
+          "upper95": 0.651704
+         },
+         "meanConfidence": 0.6645,
+         "confidenceGap": 0.110153,
+         "confidenceGap95": {
+          "lower95": -0.002159,
+          "upper95": 0.217187
+         },
+         "smallSample": false
+        }
+       },
+       {
+        "id": "040-plus",
+        "label": "40% or higher",
+        "summary": {
+         "lines": 29,
+         "games": 18,
+         "dates": 17,
+         "brier": 0.265903,
+         "logLoss": 0.734875,
+         "fairBrier": 0.25,
+         "brierDifference": 0.015903,
+         "brierDifference95": {
+          "lower95": -0.059174,
+          "upper95": 0.089579
+         },
+         "picks": 26,
+         "hits": 16,
+         "hitRate": 0.615385,
+         "hitRate95": {
+          "lower95": 0.425345,
+          "upper95": 0.775716
+         },
+         "meanConfidence": 0.67666,
+         "confidenceGap": 0.061276,
+         "confidenceGap95": {
+          "lower95": -0.095657,
+          "upper95": 0.234153
+         },
+         "smallSample": true
+        }
+       },
+       {
+        "id": "unknown",
+        "label": "Unknown",
+        "summary": {
+         "lines": 0,
+         "games": 0,
+         "dates": 0,
+         "brier": null,
+         "logLoss": null,
+         "fairBrier": null,
+         "brierDifference": null,
+         "brierDifference95": null,
+         "picks": 0,
+         "hits": 0,
+         "hitRate": null,
+         "hitRate95": null,
+         "meanConfidence": null,
+         "confidenceGap": null,
+         "confidenceGap95": null,
+         "smallSample": true
+        }
+       }
+      ]
+     }
+    ],
+    "note": "Descriptive research on unique graded non-tie lines and conditional More/Less probabilities. The fixed 50/50 reference has binary Brier 0.25; it is not a sportsbook price or trading strategy. Brier-difference and confidence-gap intervals resample whole games; hit-rate Wilson intervals are descriptive and do not account for game correlation. Groups below 40 lines or 10 games are marked small. These overlapping subgroup views do not select a challenger, change promotion gates, establish profitability, or justify a model change."
+   },
+   "drift": {
+    "policy": {
+     "version": "sports-drift-v1",
+     "recentDays": 7,
+     "referenceDays": 28,
+     "minLinesPerWindow": 100,
+     "minGamesPerWindow": 10,
+     "minBrierChange": 0.02,
+     "minConfidenceGapChange": 0.05,
+     "replicates": 1000,
+     "seed": 20261119,
+     "familyAlpha": 0.05
+    },
+    "status": "NO_CLEAR_DRIFT",
+    "recent": {
+     "lines": 313,
+     "games": 11,
+     "picks": 49,
+     "pickGames": 11,
+     "brier": 0.251501,
+     "confidenceGap": 0.174884
+    },
+    "reference": {
+     "lines": 1048,
+     "games": 40,
+     "picks": 224,
+     "pickGames": 40,
+     "brier": 0.250515,
+     "confidenceGap": 0.0475
+    },
+    "changes": [
+     {
+      "metric": "brier",
+      "difference": 0.000986,
+      "lower95": -0.008744,
+      "upper95": 0.011323,
+      "pAdjusted": 0.397602,
+      "review": false
+     },
+     {
+      "metric": "confidence_gap",
+      "difference": 0.127385,
+      "lower95": -0.047201,
+      "upper95": 0.311517,
+      "pAdjusted": 0.157842,
+      "review": false
+     }
+    ],
+    "reason": "No clear deterioration detected under this rule. This does not establish stable accuracy or profitability."
+   },
+   "patterns": [
+    {
+     "id": "picks-overall",
+     "domain": "sports",
+     "description": "All recorded picks: stated confidence minus hit rate",
+     "n": 273,
+     "clusters": 51,
+     "effect": 0.0704,
+     "lower95": 0.0035,
+     "upper95": 0.1468,
+     "significant": true,
+     "idea": "overall-recalibration"
+    },
+    {
+     "id": "picks-more",
+     "domain": "sports",
+     "description": "More picks: stated confidence minus hit rate",
+     "n": 101,
+     "clusters": 40,
+     "effect": 0.0873,
+     "lower95": -0.0081,
+     "upper95": 0.1884,
+     "significant": false,
+     "idea": "side-asymmetric-calibration"
+    },
+    {
+     "id": "picks-less",
+     "domain": "sports",
+     "description": "Less picks: stated confidence minus hit rate",
+     "n": 172,
+     "clusters": 47,
+     "effect": 0.0604,
+     "lower95": -0.0209,
+     "upper95": 0.1505,
+     "significant": false,
+     "idea": null
+    },
+    {
+     "id": "picks-no-book-quote",
+     "domain": "sports",
+     "description": "Picks without a same-line sportsbook quote",
+     "n": 64,
+     "clusters": 25,
+     "effect": 0.1458,
+     "lower95": 0.015,
+     "upper95": 0.2816,
+     "significant": true,
+     "idea": "market-anchor-when-books-missing"
+    }
+   ],
+   "proposed": [],
+   "skipped": [
+    {
+     "key": "sports:market-anchor-when-books-missing",
+     "why": "already_under_test"
+    },
+    {
+     "key": "sports:overall-recalibration",
+     "why": "already_under_test"
+    }
+   ],
+   "alarms": {
+    "policy": {
+     "version": "sports-alarms-v1",
+     "calibrationDays": 60,
+     "minPicks": 100,
+     "minPickGames": 20,
+     "maxConfidenceGapLower95": 0.03,
+     "accuracyDays": 30,
+     "minAccuracyPicks": 50,
+     "breakEven": 0.577,
+     "overdueHours": 36,
+     "maxOverdueShare": 0.02,
+     "minOverdueLines": 5,
+     "staleDays": 3,
+     "activityDays": 14,
+     "replicates": 2000,
+     "seed": 20261124
+    },
+    "status": "OK",
+    "alarms": [],
+    "calibration": {
+     "picks": 273,
+     "games": 51,
+     "confidenceGap": 0.070364,
+     "lower95": -0.002295,
+     "upper95": 0.145127
+    },
+    "accuracy": {
+     "picks": 257,
+     "hitRate": 0.599222,
+     "upper95": 0.657251
+    },
+    "coverage": {
+     "scored": 1905,
+     "locked": 1810,
+     "graded": 1810,
+     "overdue": 0,
+     "contradictoryGrades": 0,
+     "newestPredictedAt": "2026-12-08T22:06:20.613022+00:00",
+     "newestGradedAt": "2026-12-08T10:34:06.121642+00:00"
+    },
+    "reason": "No alarm under sports-alarms-v1. This does not establish accuracy or profitability."
+   }
+  },
+  "sportsAblation": {
+   "state": "CONNECTED",
+   "frozenPredictions": 10359,
+   "applied": [
+    {
+     "id": "lab-sports-ablation-v1-recalibration",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "changed": false,
+     "observations": 818,
+     "dates": 17,
+     "games": 30,
+     "decisions": 49,
+     "details": {
+      "specSha256": "552023777e55b436ed180965e8391c05bf39f9b5595ad2eb372b72cf26c77c58",
+      "artifactSha256": "cb270daf6a11b5a9c9b1d75e5caf2330f9f708ee68388012b0fb8fc7e7912c86",
+      "registrationBoundary": "2026-11-20T20:34:50.528Z",
+      "beforeRegistration": 0,
+      "outsideSnapshot": 0,
+      "frozenLines": 1151,
+      "layer": "recalibration",
+      "verdict": "collecting",
+      "familySize": 15,
+      "familyAlpha": 0.05,
+      "added": {
+       "candidate": "base+recalibration",
+       "reference": "base",
+       "kind": "layer_added",
+       "layer": "recalibration",
+       "brier": {
+        "mean": -0.0020650574326940173,
+        "lower95": -0.005254940501364277,
+        "upper95": 0.0006511663157907945,
+        "clusters": 30,
+        "n": 818,
+        "pImprove": 0.07092907092907093
+       },
+       "logLoss": {
+        "mean": -0.004960502495761173,
+        "lower95": -0.011960116842425962,
+        "upper95": 0.0010664795381294008,
+        "clusters": 30,
+        "n": 818,
+        "pImprove": 0.056943056943056944
+       },
+       "pAdjusted": 1
+      },
+      "removed": null,
+      "automaticPromotion": false
+     }
+    },
+    {
+     "id": "lab-sports-ablation-v1-role-minutes",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "changed": false,
+     "observations": 818,
+     "dates": 17,
+     "games": 30,
+     "decisions": 14,
+     "details": {
+      "specSha256": "552023777e55b436ed180965e8391c05bf39f9b5595ad2eb372b72cf26c77c58",
+      "artifactSha256": "cb270daf6a11b5a9c9b1d75e5caf2330f9f708ee68388012b0fb8fc7e7912c86",
+      "registrationBoundary": "2026-11-20T20:34:50.528Z",
+      "beforeRegistration": 0,
+      "outsideSnapshot": 0,
+      "frozenLines": 1151,
+      "layer": "role_minutes",
+      "verdict": "collecting",
+      "familySize": 15,
+      "familyAlpha": 0.05,
+      "added": {
+       "candidate": "base+recalibration+role_minutes",
+       "reference": "base+recalibration",
+       "kind": "layer_added",
+       "layer": "role_minutes",
+       "brier": {
+        "mean": 0.0005318960041198546,
+        "lower95": -0.0007814806747800366,
+        "upper95": 0.0017521074519606717,
+        "clusters": 30,
+        "n": 818,
+        "pImprove": 0.8101898101898102
+       },
+       "logLoss": {
+        "mean": 0.0012421955471156954,
+        "lower95": -0.001493896138906542,
+        "upper95": 0.003806116985431176,
+        "clusters": 30,
+        "n": 818,
+        "pImprove": 0.8311688311688312
+       },
+       "pAdjusted": 1
+      },
+      "removed": {
+       "candidate": "combined",
+       "reference": "combined-role_minutes",
+       "kind": "layer_removed",
+       "layer": "role_minutes",
+       "brier": {
+        "mean": 0.0004629629161419804,
+        "lower95": -0.00048094715740006907,
+        "upper95": 0.001395272936359758,
+        "clusters": 30,
+        "n": 818,
+        "pImprove": 0.8451548451548452
+       },
+       "logLoss": {
+        "mean": 0.0011317358379944176,
+        "lower95": -0.0008918532568047173,
+        "upper95": 0.003207611347943063,
+        "clusters": 30,
+        "n": 818,
+        "pImprove": 0.8741258741258742
+       },
+       "pAdjusted": 1
+      },
+      "automaticPromotion": false
+     }
+    },
+    {
+     "id": "lab-sports-ablation-v1-matchup-rest",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "changed": false,
+     "observations": 818,
+     "dates": 17,
+     "games": 30,
+     "decisions": 14,
+     "details": {
+      "specSha256": "552023777e55b436ed180965e8391c05bf39f9b5595ad2eb372b72cf26c77c58",
+      "artifactSha256": "cb270daf6a11b5a9c9b1d75e5caf2330f9f708ee68388012b0fb8fc7e7912c86",
+      "registrationBoundary": "2026-11-20T20:34:50.528Z",
+      "beforeRegistration": 0,
+      "outsideSnapshot": 0,
+      "frozenLines": 1151,
+      "layer": "matchup_rest",
+      "verdict": "collecting",
+      "familySize": 15,
+      "familyAlpha": 0.05,
+      "added": {
+       "candidate": "base+recalibration+matchup_rest",
+       "reference": "base+recalibration",
+       "kind": "layer_added",
+       "layer": "matchup_rest",
+       "brier": {
+        "mean": 0.0006210799388281719,
+        "lower95": -0.001064234623680979,
+        "upper95": 0.002375109759958424,
+        "clusters": 30,
+        "n": 818,
+        "pImprove": 0.7662337662337663
+       },
+       "logLoss": {
+        "mean": 0.0012811913794728907,
+        "lower95": -0.002183324647911541,
+        "upper95": 0.00497724174273798,
+        "clusters": 30,
+        "n": 818,
+        "pImprove": 0.7572427572427572
+       },
+       "pAdjusted": 1
+      },
+      "removed": {
+       "candidate": "combined",
+       "reference": "combined-matchup_rest",
+       "kind": "layer_removed",
+       "layer": "matchup_rest",
+       "brier": {
+        "mean": 0.00039570044188098327,
+        "lower95": -0.0007308672503589052,
+        "upper95": 0.0015155639693235075,
+        "clusters": 30,
+        "n": 818,
+        "pImprove": 0.7512487512487512
+       },
+       "logLoss": {
+        "mean": 0.0008612428566709571,
+        "lower95": -0.0014747989007942914,
+        "upper95": 0.003232451487857164,
+        "clusters": 30,
+        "n": 818,
+        "pImprove": 0.7622377622377622
+       },
+       "pAdjusted": 1
+      },
+      "automaticPromotion": false
+     }
+    },
+    {
+     "id": "lab-sports-ablation-v1-market",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "changed": false,
+     "observations": 818,
+     "dates": 17,
+     "games": 30,
+     "decisions": 11,
+     "details": {
+      "specSha256": "552023777e55b436ed180965e8391c05bf39f9b5595ad2eb372b72cf26c77c58",
+      "artifactSha256": "cb270daf6a11b5a9c9b1d75e5caf2330f9f708ee68388012b0fb8fc7e7912c86",
+      "registrationBoundary": "2026-11-20T20:34:50.528Z",
+      "beforeRegistration": 0,
+      "outsideSnapshot": 0,
+      "frozenLines": 1151,
+      "layer": "market",
+      "verdict": "collecting",
+      "familySize": 15,
+      "familyAlpha": 0.05,
+      "added": {
+       "candidate": "base+recalibration+market",
+       "reference": "base+recalibration",
+       "kind": "layer_added",
+       "layer": "market",
+       "brier": {
+        "mean": -0.0003982383736618322,
+        "lower95": -0.002171731613031674,
+        "upper95": 0.0012620799609712589,
+        "clusters": 30,
+        "n": 818,
+        "pImprove": 0.34065934065934067
+       },
+       "logLoss": {
+        "mean": -0.0007903489511725135,
+        "lower95": -0.004473165943273161,
+        "upper95": 0.0025897181541173738,
+        "clusters": 30,
+        "n": 818,
+        "pImprove": 0.3436563436563437
+       },
+       "pAdjusted": 1
+      },
+      "removed": {
+       "candidate": "combined",
+       "reference": "combined-market",
+       "kind": "layer_removed",
+       "layer": "market",
+       "brier": {
+        "mean": -0.000831440658505034,
+        "lower95": -0.0025091427087564296,
+        "upper95": 0.0008182221847428775,
+        "clusters": 30,
+        "n": 818,
+        "pImprove": 0.16383616383616384
+       },
+       "logLoss": {
+        "mean": -0.0016010233448893155,
+        "lower95": -0.005079955115925536,
+        "upper95": 0.0018227530144737964,
+        "clusters": 30,
+        "n": 818,
+        "pImprove": 0.18181818181818182
+       },
+       "pAdjusted": 1
+      },
+      "automaticPromotion": false
+     }
+    }
+   ]
+  },
+  "weather": {
+   "scorecard": "2026-12-08T1224Z.json",
+   "summary": [
+    {
+     "anchor": "DAY_AHEAD",
+     "frozen": 13,
+     "awaitingHistory": 0,
+     "graded": 11,
+     "ungraded": 2,
+     "missedSince": [],
+     "firstDate": "2026-11-27",
+     "lastDate": "2026-12-09",
+     "meanCrps": {
+      "COMBINED": 0.830411,
+      "NBM_RAW": 1.234812,
+      "NBM_CORRECTED": 1.240627,
+      "GFS_MOS_RAW": 1.413027,
+      "GFS_MOS_CORRECTED": 1.181474,
+      "NBM_NATIVE": 1.323912,
+      "CLIMATOLOGY": 4.006217
+     },
+     "coverage80": 0.909091,
+     "vsBest": {
+      "against": "GFS_MOS_CORRECTED",
+      "n": 11,
+      "mean": -0.351063,
+      "lower95": -0.360415,
+      "upper95": -0.140777
+     },
+     "disposition": "NO_CLEAR_EFFECT",
+     "reason": "11/50 graded forward days."
+    },
+    {
+     "anchor": "SAME_DAY",
+     "frozen": 13,
+     "awaitingHistory": 0,
+     "graded": 12,
+     "ungraded": 1,
+     "missedSince": [],
+     "firstDate": "2026-11-26",
+     "lastDate": "2026-12-08",
+     "meanCrps": {
+      "COMBINED": 1.146015,
+      "NBM_RAW": 1.617471,
+      "NBM_CORRECTED": 1.647103,
+      "GFS_MOS_RAW": 1.796255,
+      "GFS_MOS_CORRECTED": 1.895896,
+      "NBM_NATIVE": 1.596686,
+      "CLIMATOLOGY": 4.132153
+     },
+     "coverage80": 0.833333,
+     "vsBest": {
+      "against": "NBM_NATIVE",
+      "n": 12,
+      "mean": -0.450671,
+      "lower95": -0.858512,
+      "upper95": -0.228622
+     },
+     "disposition": "NO_CLEAR_EFFECT",
+     "reason": "12/50 graded forward days."
+    }
+   ],
+   "readiness": {
+    "modelId": "knyc-multisource-emos-v1-research",
+    "paperForecasting": {
+     "status": "READY",
+     "missing": []
+    },
+    "ownerReview": {
+     "status": "NOT_READY",
+     "missing": [
+      "DAY_AHEAD: 11/50 graded forward days",
+      "DAY_AHEAD: forward rule NO_CLEAR_EFFECT",
+      "SAME_DAY: 12/50 graded forward days",
+      "SAME_DAY: forward rule NO_CLEAR_EFFECT"
+     ]
+    },
+    "exchange": "DISABLED",
+    "ordersEnabled": false,
+    "note": "PAPER forecasting means frozen forecasts graded against NWS CLI reports. It uses no market data and places no order. Exchange access is a separate owner decision."
+   }
+  }
+ },
+ "forward": [
+  {
+   "id": "props-learn-v1-shadow",
+   "from": "INSUFFICIENT_DATA",
+   "to": "INSUFFICIENT_DATA",
+   "changed": false,
+   "reason": "Forward sample below the registered minimums: clusters 46/50",
+   "details": {
+    "candidate": "props-learn-v1",
+    "baseline": "props-nb-minutes-rate-v1",
+    "pairs": 1270,
+    "dates": 26,
+    "games": 46,
+    "candidateBrier": 0.26128330592558335,
+    "baselineBrier": 0.26218246047448707,
+    "interval": {
+     "lower95": -0.003380606555924226,
+     "upper95": 0.0018296944070841353,
+     "games": 46
+    },
+    "failed": [
+     "min_games",
+     "brier_interval"
+    ],
+    "refusedAfterLock": 0,
+    "invalidPredictions": 0,
+    "excludedBeforeRegistration": 0,
+    "invalidGrades": 0,
+    "metadataConflicts": 0,
+    "unpaired": 139,
+    "ungraded": 110,
+    "latestCandidateAt": "2026-12-08T22:06:21.771064+00:00",
+    "stale": false
+   }
+  },
+  {
+   "id": "props-learn-v2-shadow",
+   "from": "INSUFFICIENT_DATA",
+   "to": "INSUFFICIENT_DATA",
+   "changed": false,
+   "reason": "Forward sample below the registered minimums: clusters 37/50, decisions 78/100",
+   "details": {
+    "candidate": "props-learn-v2",
+    "baseline": "props-nb-minutes-rate-v1",
+    "pairs": 1017,
+    "dates": 21,
+    "games": 37,
+    "candidateBrier": 0.26417106712110405,
+    "baselineBrier": 0.2657677138622192,
+    "interval": {
+     "lower95": -0.004836235489259577,
+     "upper95": 0.0012122795988698002,
+     "games": 37
+    },
+    "failed": [
+     "min_games",
+     "min_decisions",
+     "brier_interval"
+    ],
+    "refusedAfterLock": 0,
+    "invalidPredictions": 0,
+    "excludedBeforeRegistration": 496,
+    "invalidGrades": 0,
+    "metadataConflicts": 0,
+    "unpaired": 0,
+    "ungraded": 108,
+    "latestCandidateAt": "2026-12-08T22:06:21.771008+00:00",
+    "stale": false
+   }
+  },
+  {
+   "id": "props-nb-monotone-cal-v1-real-lines",
+   "from": "INSUFFICIENT_DATA",
+   "to": "INSUFFICIENT_DATA",
+   "changed": false,
+   "reason": "Forward sample below the registered minimums: observations 461/500, dates 10/14, clusters 17/50, decisions 36/100",
+   "details": {
+    "candidate": "props-nb-monotone-cal-v1",
+    "baseline": "props-nb-minutes-rate-v1",
+    "pairs": 461,
+    "dates": 10,
+    "games": 17,
+    "candidateBrier": 0.2591378604302851,
+    "baselineBrier": 0.2598530225091489,
+    "interval": {
+     "lower95": -0.003243508796163437,
+     "upper95": 0.0013822553088489778,
+     "games": 17
+    },
+    "failed": [
+     "min_lines",
+     "min_dates",
+     "min_games",
+     "min_decisions",
+     "brier_interval"
+    ],
+    "refusedAfterLock": 0,
+    "invalidPredictions": 0,
+    "excludedBeforeRegistration": 819,
+    "invalidGrades": 0,
+    "metadataConflicts": 0,
+    "unpaired": 320,
+    "ungraded": 92,
+    "latestCandidateAt": "2026-12-08T22:06:22.011046+00:00",
+    "stale": false
+   }
+  },
+  {
+   "id": "lab-weather-knyc-multisource-emos-v1",
+   "from": "INSUFFICIENT_DATA",
+   "to": "INSUFFICIENT_DATA",
+   "changed": false,
+   "reason": "Forward sample below the registered minimums: observations 11/50, dates 11/50",
+   "details": {
+    "scorecard": "2026-12-08T1224Z.json"
+   }
+  }
+ ],
+ "applied": [],
+ "seed": {
+  "adopted": [],
+  "refused": []
+ },
+ "productionShadows": {
+  "added": [],
+  "ignored": [
+   {
+    "version": "props-learn-v1",
+    "reason": "already_tracked"
+   },
+   {
+    "version": "props-learn-v2",
+    "reason": "already_tracked"
+   },
+   {
+    "version": "props-learn-v3",
+    "reason": "already_tracked"
+   }
+  ]
+ },
+ "monotoneShadow": {
+  "added": []
+ },
+ "status": "OK",
+ "failure": null,
+ "registryChanged": false,
+ "registrySummary": [
+  {
+   "id": "lab-sports-ablation-v1-recalibration",
+   "domain": "sports",
+   "status": "INSUFFICIENT_DATA",
+   "disposition": "Forward sample below the registered minimums (818/500 lines, 17/14 dates, 30/50 games)."
+  },
+  {
+   "id": "lab-sports-ablation-v1-role-minutes",
+   "domain": "sports",
+   "status": "INSUFFICIENT_DATA",
+   "disposition": "Forward sample below the registered minimums (818/500 lines, 17/14 dates, 30/50 games)."
+  },
+  {
+   "id": "lab-sports-ablation-v1-matchup-rest",
+   "domain": "sports",
+   "status": "INSUFFICIENT_DATA",
+   "disposition": "Forward sample below the registered minimums (818/500 lines, 17/14 dates, 30/50 games)."
+  },
+  {
+   "id": "lab-sports-ablation-v1-market",
+   "domain": "sports",
+   "status": "INSUFFICIENT_DATA",
+   "disposition": "Forward sample below the registered minimums (818/500 lines, 17/14 dates, 30/50 games)."
+  },
+  {
+   "id": "props-learn-v1-shadow",
+   "domain": "sports",
+   "status": "INSUFFICIENT_DATA",
+   "disposition": "NO_CLEAR_EFFECT"
+  },
+  {
+   "id": "props-gap-shrink-v1",
+   "domain": "sports",
+   "status": "INSUFFICIENT_DATA",
+   "disposition": "NO_CLEAR_EFFECT"
+  },
+  {
+   "id": "lab-sports-challengers-v2-side-asym",
+   "domain": "sports",
+   "status": "INSUFFICIENT_DATA",
+   "disposition": "NO_CLEAR_EFFECT"
+  },
+  {
+   "id": "lab-sports-challengers-v2-uncertainty",
+   "domain": "sports",
+   "status": "INSUFFICIENT_DATA",
+   "disposition": "NO_CLEAR_EFFECT"
+  },
+  {
+   "id": "lab-sports-challengers-v2-line-gap",
+   "domain": "sports",
+   "status": "INSUFFICIENT_DATA",
+   "disposition": "NO_CLEAR_EFFECT"
+  },
+  {
+   "id": "lab-sports-challengers-v2-all-new",
+   "domain": "sports",
+   "status": "INSUFFICIENT_DATA",
+   "disposition": "NO_CLEAR_EFFECT"
+  },
+  {
+   "id": "lab-sports-injury-rotation",
+   "domain": "sports",
+   "status": "INSUFFICIENT_DATA",
+   "disposition": "Blocked: no licensed, timestamped pre-lock injury/rotation feed is collected (see research intake source register)."
+  },
+  {
+   "id": "daily-oc-losers5-v1",
+   "domain": "stocks",
+   "status": "REJECTED",
+   "disposition": "Rejected 2026-11-09: none qualifies after costs."
+  },
+  {
+   "id": "momentum-quality-paper-v1",
+   "domain": "stocks",
+   "status": "REJECTED",
+   "disposition": "FAILS gate: drawdown > 35%, Sharpe below SPY."
+  },
+  {
+   "id": "berkshire-13f-top5-paper-v1",
+   "domain": "stocks",
+   "status": "REJECTED",
+   "disposition": "FAILS gate with the 45-day filing lag modelled."
+  },
+  {
+   "id": "daily-reversal5-v1",
+   "domain": "stocks",
+   "status": "REJECTED",
+   "disposition": "FAILS 8 of 9 gates after costs (turnover ~224x/yr)."
+  },
+  {
+   "id": "daily-momentum5d-v1",
+   "domain": "stocks",
+   "status": "REJECTED",
+   "disposition": "FAILS 8 of 9 gates after costs."
+  },
+  {
+   "id": "daily-spy-trend50-v1",
+   "domain": "stocks",
+   "status": "REJECTED",
+   "disposition": "FAILS: below exposure-matched SPY."
+  },
+  {
+   "id": "spy-tom-v1",
+   "domain": "stocks",
+   "status": "REJECTED",
+   "disposition": "FAILS: below exposure-matched SPY."
+  },
+  {
+   "id": "qmom-disclosure-follower-v1",
+   "domain": "stocks",
+   "status": "INSUFFICIENT_DATA",
+   "disposition": "NO_CLEAR_EFFECT"
+  },
+  {
+   "id": "lab-stock-psychology-v1",
+   "domain": "stocks",
+   "status": "INSUFFICIENT_DATA",
+   "disposition": "NO_CLEAR_EFFECT"
+  },
+  {
+   "id": "lab-stock-v3-riskadj",
+   "domain": "stocks",
+   "status": "REJECTED",
+   "disposition": "REJECTED"
+  },
+  {
+   "id": "lab-stock-v3-mom-lowvol",
+   "domain": "stocks",
+   "status": "RUNNING",
+   "disposition": "NO_CLEAR_EFFECT"
+  },
+  {
+   "id": "lab-stock-v3-core-satellite",
+   "domain": "stocks",
+   "status": "RUNNING",
+   "disposition": "NO_CLEAR_EFFECT"
+  },
+  {
+   "id": "props-learn-v2-shadow",
+   "domain": "sports",
+   "status": "INSUFFICIENT_DATA",
+   "disposition": "NO_CLEAR_EFFECT"
+  },
+  {
+   "id": "lab-stock-holdrank10-wholeshare",
+   "domain": "stocks",
+   "status": "INSUFFICIENT_DATA",
+   "disposition": "NO_CLEAR_EFFECT"
+  },
+  {
+   "id": "props-learn-v3-shadow",
+   "domain": "sports",
+   "status": "FAILED",
+   "disposition": "ERROR"
+  },
+  {
+   "id": "lab-weather-knyc-multisource-emos-v1",
+   "domain": "weather",
+   "status": "INSUFFICIENT_DATA",
+   "disposition": "NO_CLEAR_EFFECT"
+  },
+  {
+   "id": "lab-props-opponent-rate",
+   "domain": "sports",
+   "status": "PROMISING",
+   "disposition": "PROMISING"
+  },
+  {
+   "id": "lab-props-low-minutes",
+   "domain": "sports",
+   "status": "PROMISING",
+   "disposition": "PROMISING"
+  },
+  {
+   "id": "props-nb-monotone-cal-v1-real-lines",
+   "domain": "sports",
+   "status": "INSUFFICIENT_DATA",
+   "disposition": "NO_CLEAR_EFFECT"
+  }
+ ],
+ "evidence": {
+  "policy": {
+   "version": "engine-evidence-v1",
+   "quietDays": 30
+  },
+  "inputs": {
+   "sports": "CONNECTED",
+   "stocks": "CONNECTED",
+   "weather": "CONNECTED"
+  },
+  "experiments": {
+   "total": 30,
+   "active": 21,
+   "automatic": 16,
+   "ownerSuppliedOnly": [
+    {
+     "id": "lab-sports-injury-rotation",
+     "domain": "sports",
+     "status": "INSUFFICIENT_DATA",
+     "lastChangeAt": "2026-11-13T21:00:00.000Z",
+     "daysSinceChange": 25.1
+    },
+    {
+     "id": "lab-stock-v3-mom-lowvol",
+     "domain": "stocks",
+     "status": "RUNNING",
+     "lastChangeAt": "2026-11-13T21:30:00.000Z",
+     "daysSinceChange": 25.1
+    },
+    {
+     "id": "lab-stock-v3-core-satellite",
+     "domain": "stocks",
+     "status": "RUNNING",
+     "lastChangeAt": "2026-11-13T21:30:00.000Z",
+     "daysSinceChange": 25.1
+    },
+    {
+     "id": "lab-props-opponent-rate",
+     "domain": "sports",
+     "status": "PROMISING",
+     "lastChangeAt": "2026-11-24T21:01:27.000Z",
+     "daysSinceChange": 14.1
+    },
+    {
+     "id": "lab-props-low-minutes",
+     "domain": "sports",
+     "status": "PROMISING",
+     "lastChangeAt": "2026-11-24T21:29:21.000Z",
+     "daysSinceChange": 14.1
+    }
+   ]
+  },
+  "outcomes": {
+   "failed": [
+    "props-learn-v3-shadow"
+   ],
+   "rejected": [
+    "daily-oc-losers5-v1",
+    "momentum-quality-paper-v1",
+    "berkshire-13f-top5-paper-v1",
+    "daily-reversal5-v1",
+    "daily-momentum5d-v1",
+    "daily-spy-trend50-v1",
+    "spy-tom-v1",
+    "lab-stock-v3-riskadj"
+   ],
+   "readyForReview": []
+  },
+  "gaps": [],
+  "note": "Reporting only. No experiment, model, gate, stake or schedule changes because of this section."
+ },
+ "runtimeMs": 13475
+}
