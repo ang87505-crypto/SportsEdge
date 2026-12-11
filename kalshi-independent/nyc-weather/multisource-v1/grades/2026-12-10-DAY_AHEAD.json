@@ -1,0 +1,69 @@
+{
+ "id": "87a05d411e493280fad26cd861715d7b99f6e4691854d82eb57ef2631f2c7aa4",
+ "schema": "kalshi-weather-multisource-paper-grade-v1",
+ "forecastId": "7bb879d3562e70a56163f9cdcf628031c8b0035c7c9c16a307c8157d93b43822",
+ "localDate": "2026-12-10",
+ "anchor": "DAY_AHEAD",
+ "observedHighF": 50,
+ "outcomeProvenance": "IEM_AFOS_CLI_ARCHIVE",
+ "outcomeAvailableAt": "2026-12-11T06:24:00.000Z",
+ "combined": {
+  "crps": 0.9644753059630001,
+  "absErr": 2,
+  "logLoss": 1.952195862827456,
+  "eventBrier": 0.6116366525560002,
+  "covered": true,
+  "pit": 0.213184
+ },
+ "baselines": {
+  "NBM_RAW": {
+   "crps": 0.728836686489,
+   "absErr": 1,
+   "logLoss": 1.9197542173948159,
+   "eventBrier": 0.611544858946,
+   "covered": true,
+   "pit": 0.3473185
+  },
+  "NBM_CORRECTED": {
+   "crps": 0.761303591095,
+   "absErr": 1,
+   "logLoss": 1.9357291517383928,
+   "eventBrier": 0.61611378506,
+   "covered": true,
+   "pit": 0.3328115
+  },
+  "GFS_MOS_RAW": {
+   "crps": 0.763625234725,
+   "absErr": 1,
+   "logLoss": 1.9824092092683054,
+   "eventBrier": 0.638465496222,
+   "covered": true,
+   "pit": 0.3573925
+  },
+  "GFS_MOS_CORRECTED": {
+   "crps": 1.282294765833,
+   "absErr": 2,
+   "logLoss": 2.2052587651645483,
+   "eventBrier": 0.7164815196240001,
+   "covered": true,
+   "pit": 0.190698
+  },
+  "NBM_NATIVE": {
+   "crps": 0.6480772980289998,
+   "absErr": 1,
+   "logLoss": 1.744919777422307,
+   "eventBrier": 0.526991903344,
+   "covered": true,
+   "pit": 0.3139695
+  },
+  "CLIMATOLOGY": {
+   "crps": 4.218908394275001,
+   "absErr": 7,
+   "logLoss": 3.364913669584909,
+   "eventBrier": 1.230574610818,
+   "covered": true,
+   "pit": 0.1573015
+  }
+ },
+ "note": "Forecast accuracy against the NWS CLI report. Not a Kalshi settlement (first non-preliminary report, TWC first), price, fill or profit."
+}
