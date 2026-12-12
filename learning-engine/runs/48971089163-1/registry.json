@@ -1,0 +1,4720 @@
+{
+ "schema": "sportsedge-learning-registry-v1",
+ "experiments": [
+  {
+   "id": "lab-sports-ablation-v1-recalibration",
+   "domain": "sports",
+   "hypothesisKey": "sports:overall-recalibration",
+   "hypothesis": "Per-stat bias+slope recalibration of the layer-1 log-odds improves probability quality.",
+   "dataDependencies": [
+    "pinned ESPN box scores",
+    "props ledger (pre-lock predictions, graded results)"
+   ],
+   "frozen": {
+    "features": [],
+    "parameters": {}
+   },
+   "dataCutoff": "2026-04-30T00:00:00Z",
+   "codeFingerprint": "552023777e55b436ed180965e8391c05bf39f9b5595ad2eb372b72cf26c77c58",
+   "datasetFingerprints": [
+    {
+     "name": "player_box_2025.csv",
+     "sha256": "8e34c5b1b7629dda89483356b5ec40f76a0b534aa273a5ddd8d9ef23f3e0e4f7"
+    },
+    {
+     "name": "player_box_2026.csv",
+     "sha256": "7a4868da67ae7f6ebfba23389e04220be2e3f69d2e56a3942c02aa56f1becc89"
+    }
+   ],
+   "metrics": {
+    "primary": "brier",
+    "secondary": [
+     "logLoss",
+     "ece",
+     "decision hit rate"
+    ]
+   },
+   "sampleRequirements": {
+    "minObservations": 500,
+    "minDates": 14,
+    "minClusters": 50,
+    "minDecisions": 100
+   },
+   "baseline": "props-nb-minutes-rate-v1",
+   "costAssumptions": null,
+   "decisionRule": "Holm across the family; forward frozen predictions must meet 500 lines / 14 dates / 50 games; never automatic promotion.",
+   "status": "INSUFFICIENT_DATA",
+   "result": {
+    "evidence": "forward",
+    "disposition": "NO_CLEAR_EFFECT",
+    "observations": 982,
+    "dates": 20,
+    "clusters": 35,
+    "decisions": 50,
+    "reason": "Forward sample below the registered minimums (982/500 lines, 20/14 dates, 35/50 games).",
+    "details": {
+     "specSha256": "552023777e55b436ed180965e8391c05bf39f9b5595ad2eb372b72cf26c77c58",
+     "artifactSha256": "cb270daf6a11b5a9c9b1d75e5caf2330f9f708ee68388012b0fb8fc7e7912c86",
+     "registrationBoundary": "2026-11-20T20:34:50.528Z",
+     "beforeRegistration": 0,
+     "outsideSnapshot": 0,
+     "frozenLines": 1274,
+     "layer": "recalibration",
+     "verdict": "collecting",
+     "familySize": 15,
+     "familyAlpha": 0.05,
+     "added": {
+      "candidate": "base+recalibration",
+      "reference": "base",
+      "kind": "layer_added",
+      "layer": "recalibration",
+      "brier": {
+       "mean": -0.003657169855838827,
+       "lower95": -0.006597568588964061,
+       "upper95": -0.0007891713589666402,
+       "clusters": 35,
+       "n": 982,
+       "pImprove": 0.007992007992007992
+      },
+      "logLoss": {
+       "mean": -0.008360693895449517,
+       "lower95": -0.014765356321579725,
+       "upper95": -0.002125634101124187,
+       "clusters": 35,
+       "n": 982,
+       "pImprove": 0.004995004995004995
+      },
+      "pAdjusted": 0.11988
+     },
+     "removed": null,
+     "automaticPromotion": false
+    }
+   },
+   "disposition": "Forward sample below the registered minimums (982/500 lines, 20/14 dates, 35/50 games).",
+   "source": "existing",
+   "registeredAt": "2026-11-13T21:00:00Z",
+   "history": [
+    {
+     "at": "2026-11-13T21:00:00Z",
+     "from": null,
+     "to": "INSUFFICIENT_DATA",
+     "reason": "seeded from the recorded result: Retrospective: helps in 2025-26 (Holm-significant), no clear effect on 2026-27 to date; forward lab tables not applied, so no forward evidence.",
+     "inputFingerprint": null
+    },
+    {
+     "at": "2026-12-03T18:46:19.937Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: dates 12/14, clusters 22/50, decisions 38/100",
+     "inputFingerprint": "224f77d66889b2ffb4f5252ccfb5b97a8d96f57c4796e619d36ad28ba72bb1e1"
+    },
+    {
+     "at": "2026-12-03T18:52:41.173Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: dates 12/14, clusters 22/50, decisions 38/100",
+     "inputFingerprint": "a72d5efca172c7cba9fdcc297039bdf3b6ac7f0f5abba6609801d367d9faa5fb"
+    },
+    {
+     "at": "2026-12-03T23:40:01.052Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: dates 12/14, clusters 22/50, decisions 38/100",
+     "inputFingerprint": "d4595e3f20ee58ce6de37d7c572cb80f65acd3eb087e23e152dd2cbe43344e4a"
+    },
+    {
+     "at": "2026-12-04T16:29:46.978Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: dates 13/14, clusters 24/50, decisions 42/100",
+     "inputFingerprint": "ecb535cdca1867fbea4da4a79119ec48e6a6664f4bfaa7ba176a01f9fec2f310"
+    },
+    {
+     "at": "2026-12-04T18:52:42.415Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: dates 13/14, clusters 24/50, decisions 42/100",
+     "inputFingerprint": "5ae2503239c7d871b004132230c209c9f6e37cb414e1b4c3117f8a6a6ffdb679"
+    },
+    {
+     "at": "2026-12-05T10:34:22.874Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 25/50, decisions 45/100",
+     "inputFingerprint": "8df8ce7257ee40363dc24a1090f7fc454301f850173c7efae91a43a69d9fcb6d"
+    },
+    {
+     "at": "2026-12-05T17:11:34.067Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 25/50, decisions 45/100",
+     "inputFingerprint": "e6d99a1e61ad986e4f5b7b2dee2e7bbbeb5ef63eb1ca391720ae9254efb9bc66"
+    },
+    {
+     "at": "2026-12-05T22:07:31.495Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 25/50, decisions 45/100",
+     "inputFingerprint": "59d764e2fb6863640f46e41007bc295ea21c098dc7e2e6552b6374c057983cd8"
+    },
+    {
+     "at": "2026-12-06T10:34:30.713Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 27/50, decisions 46/100",
+     "inputFingerprint": "528b1e8261240922704df36e25355c7ef552aee32d3b3ead6106349042ede24c"
+    },
+    {
+     "at": "2026-12-06T18:52:49.428Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 27/50, decisions 46/100",
+     "inputFingerprint": "7e2e1ed89fa7afcf9c5abbad177e742e3ead2593086c1a86aefd5e821f87a9c7"
+    },
+    {
+     "at": "2026-12-07T10:34:22.067Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 28/50, decisions 47/100",
+     "inputFingerprint": "733be73ff4e9d7badcfd8961d7b889e7396b5d9422086c4f57d03aa348eb4932"
+    },
+    {
+     "at": "2026-12-07T16:38:29.307Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 28/50, decisions 47/100",
+     "inputFingerprint": "b5df6da40ff87d1fe605acf6f26598ad413a202d1736560b9fc4f99f6aac4183"
+    },
+    {
+     "at": "2026-12-07T21:19:11.131Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 28/50, decisions 47/100",
+     "inputFingerprint": "8f910081922b2f5346583186d60a1a77a6eb8cc6af4b1e4db78b6cf709010eab"
+    },
+    {
+     "at": "2026-12-08T10:34:48.282Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 30/50, decisions 49/100",
+     "inputFingerprint": "077d3fd335552a9db2fc076b91b9383fe7cd5667b87018ad7231001203aa2080"
+    },
+    {
+     "at": "2026-12-08T17:11:38.514Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 30/50, decisions 49/100",
+     "inputFingerprint": "192c18a6f03c0f3ef1db093854990e05ae2862a0fa74caf159a35a251d5435af"
+    },
+    {
+     "at": "2026-12-08T22:07:55.225Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 30/50, decisions 49/100",
+     "inputFingerprint": "76e215ab6f662cfe2c5524049b37787daa6a8c2024c78c1fc6f0cfad412f84de"
+    },
+    {
+     "at": "2026-12-09T10:34:39.937Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 32/50, decisions 49/100",
+     "inputFingerprint": "2881f544a4d5b2c2b0b6fe534261a796006a7a8242465d13d6a127af752d8416"
+    },
+    {
+     "at": "2026-12-10T18:52:43.809Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 32/50, decisions 49/100",
+     "inputFingerprint": "6a77744862ad6c0d48bed15e2164e9578a6dee93e206563c75154e77bd6e3e17"
+    },
+    {
+     "at": "2026-12-10T22:07:22.153Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 32/50, decisions 49/100",
+     "inputFingerprint": "f83d1019696d16570c8c77beaa64ff120379b8ea435bcad2b70ca329493ca3eb"
+    },
+    {
+     "at": "2026-12-11T10:34:18.561Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 34/50, decisions 50/100",
+     "inputFingerprint": "1b968b6292a02e7b11a7dbe76570a352828653b60d8a66970498cb4b0379860b"
+    },
+    {
+     "at": "2026-12-11T23:39:57.960Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 34/50, decisions 50/100",
+     "inputFingerprint": "1e092390cf025efb69ba8d6df000adceca71ad525edef870b201d658bf55e10d"
+    },
+    {
+     "at": "2026-12-12T10:34:11.642Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 35/50, decisions 50/100",
+     "inputFingerprint": "ecc551438082d16448658a151ded4cbb73576c5d14b662f13f56ecc4cc6e1b38"
+    }
+   ]
+  },
+  {
+   "id": "lab-sports-ablation-v1-role-minutes",
+   "domain": "sports",
+   "hypothesisKey": "sports:role-minutes-adjustment",
+   "hypothesis": "Role/minutes-shift adjusted projections improve probability quality.",
+   "dataDependencies": [
+    "pinned ESPN box scores",
+    "props ledger (pre-lock predictions, graded results)"
+   ],
+   "frozen": {
+    "features": [],
+    "parameters": {}
+   },
+   "dataCutoff": "2026-04-30T00:00:00Z",
+   "codeFingerprint": "552023777e55b436ed180965e8391c05bf39f9b5595ad2eb372b72cf26c77c58",
+   "datasetFingerprints": [
+    {
+     "name": "player_box_2025.csv",
+     "sha256": "8e34c5b1b7629dda89483356b5ec40f76a0b534aa273a5ddd8d9ef23f3e0e4f7"
+    },
+    {
+     "name": "player_box_2026.csv",
+     "sha256": "7a4868da67ae7f6ebfba23389e04220be2e3f69d2e56a3942c02aa56f1becc89"
+    }
+   ],
+   "metrics": {
+    "primary": "brier",
+    "secondary": [
+     "logLoss",
+     "ece",
+     "decision hit rate"
+    ]
+   },
+   "sampleRequirements": {
+    "minObservations": 500,
+    "minDates": 14,
+    "minClusters": 50,
+    "minDecisions": 100
+   },
+   "baseline": "props-nb-minutes-rate-v1",
+   "costAssumptions": null,
+   "decisionRule": "Holm across the family; forward frozen predictions must meet 500 lines / 14 dates / 50 games; never automatic promotion.",
+   "status": "INSUFFICIENT_DATA",
+   "result": {
+    "evidence": "forward",
+    "disposition": "NO_CLEAR_EFFECT",
+    "observations": 982,
+    "dates": 20,
+    "clusters": 35,
+    "decisions": 14,
+    "reason": "Forward sample below the registered minimums (982/500 lines, 20/14 dates, 35/50 games).",
+    "details": {
+     "specSha256": "552023777e55b436ed180965e8391c05bf39f9b5595ad2eb372b72cf26c77c58",
+     "artifactSha256": "cb270daf6a11b5a9c9b1d75e5caf2330f9f708ee68388012b0fb8fc7e7912c86",
+     "registrationBoundary": "2026-11-20T20:34:50.528Z",
+     "beforeRegistration": 0,
+     "outsideSnapshot": 0,
+     "frozenLines": 1274,
+     "layer": "role_minutes",
+     "verdict": "collecting",
+     "familySize": 15,
+     "familyAlpha": 0.05,
+     "added": {
+      "candidate": "base+recalibration+role_minutes",
+      "reference": "base+recalibration",
+      "kind": "layer_added",
+      "layer": "role_minutes",
+      "brier": {
+       "mean": 0.0006952823809758276,
+       "lower95": -0.0006854308852523401,
+       "upper95": 0.0022060679642228694,
+       "clusters": 35,
+       "n": 982,
+       "pImprove": 0.8071928071928072
+      },
+      "logLoss": {
+       "mean": 0.0016193739974983354,
+       "lower95": -0.001297536818034435,
+       "upper95": 0.004854970248836288,
+       "clusters": 35,
+       "n": 982,
+       "pImprove": 0.8401598401598401
+      },
+      "pAdjusted": 1
+     },
+     "removed": {
+      "candidate": "combined",
+      "reference": "combined-role_minutes",
+      "kind": "layer_removed",
+      "layer": "role_minutes",
+      "brier": {
+       "mean": 0.0005689163790178464,
+       "lower95": -0.0004459184193789391,
+       "upper95": 0.0015921300302658952,
+       "clusters": 35,
+       "n": 982,
+       "pImprove": 0.8611388611388612
+      },
+      "logLoss": {
+       "mean": 0.0014078928986025665,
+       "lower95": -0.0007587078791158006,
+       "upper95": 0.0036255775782800667,
+       "clusters": 35,
+       "n": 982,
+       "pImprove": 0.8911088911088911
+      },
+      "pAdjusted": 1
+     },
+     "automaticPromotion": false
+    }
+   },
+   "disposition": "Forward sample below the registered minimums (982/500 lines, 20/14 dates, 35/50 games).",
+   "source": "existing",
+   "registeredAt": "2026-11-13T21:00:00Z",
+   "history": [
+    {
+     "at": "2026-11-13T21:00:00Z",
+     "from": null,
+     "to": "INSUFFICIENT_DATA",
+     "reason": "seeded from the recorded result: Retrospective small gain in 2025-26, none visible in 2026-27; forward lab not applied.",
+     "inputFingerprint": null
+    },
+    {
+     "at": "2026-12-03T18:46:19.937Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: dates 12/14, clusters 22/50, decisions 10/100",
+     "inputFingerprint": "b51e4fe58ebcb5f2b85c4b058b7e78e1a59bcd8c970bbb83141cb19ca2b23d29"
+    },
+    {
+     "at": "2026-12-03T18:52:41.173Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: dates 12/14, clusters 22/50, decisions 10/100",
+     "inputFingerprint": "104a9e600a7077fad49594f792fae9af25a3ce7b48a8b77f2836cffac1a81f84"
+    },
+    {
+     "at": "2026-12-03T23:40:01.052Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: dates 12/14, clusters 22/50, decisions 10/100",
+     "inputFingerprint": "2a370de396277b0444741cd26fd659b6b1d9d607c41d5ad097ae5db48447670a"
+    },
+    {
+     "at": "2026-12-04T16:29:46.978Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: dates 13/14, clusters 24/50, decisions 12/100",
+     "inputFingerprint": "3f0a2b4dbda41f9dc33066ee89cd6e47af3da97f5fa9d558c88a6bc8ac3f07d3"
+    },
+    {
+     "at": "2026-12-04T18:52:42.415Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: dates 13/14, clusters 24/50, decisions 12/100",
+     "inputFingerprint": "6234a302ca6bc3194e8943c4231bcac785e03c29ea3458a1ddaf6fdc4d2557a9"
+    },
+    {
+     "at": "2026-12-05T10:34:22.874Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 25/50, decisions 12/100",
+     "inputFingerprint": "ae6cf0e92c957415cd8e45dbc0af4a7af6d5266e8e24d88ac7b491a359750103"
+    },
+    {
+     "at": "2026-12-05T17:11:34.067Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 25/50, decisions 12/100",
+     "inputFingerprint": "da680ba2ff699c7c0317527adee3fc4c7b66c4bb0f4ff73dd65bfcefe3e5c947"
+    },
+    {
+     "at": "2026-12-05T22:07:31.495Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 25/50, decisions 12/100",
+     "inputFingerprint": "8b0f4c883c5e70537e34c9f74038bf95f8e9c53f78fb8833cd12d000591171c3"
+    },
+    {
+     "at": "2026-12-06T10:34:30.713Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 27/50, decisions 12/100",
+     "inputFingerprint": "ad88eb5fe8f732ffed90344f12598191c9f6694e3ba941043234c58d18334b40"
+    },
+    {
+     "at": "2026-12-06T18:52:49.428Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 27/50, decisions 12/100",
+     "inputFingerprint": "fa577b680bfbf3f9e5dddad5e0a2ecb8ba11df8b04a776e7059e55e3728e1b81"
+    },
+    {
+     "at": "2026-12-07T10:34:22.067Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 28/50, decisions 12/100",
+     "inputFingerprint": "170b572a6ae0dabab7fcf9bfdf13d2b4d0f695f2a393ae67a22fcf548017440d"
+    },
+    {
+     "at": "2026-12-07T16:38:29.307Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 28/50, decisions 12/100",
+     "inputFingerprint": "e9c702a2e105c33bcc7aa76d197f3e16d4abce1f1f8b3efad6740a499eb120c3"
+    },
+    {
+     "at": "2026-12-07T21:19:11.131Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 28/50, decisions 12/100",
+     "inputFingerprint": "4eb3de9db976014b81d038713a6a7b4769296a1910c8928d6637f3c3d2e96c5e"
+    },
+    {
+     "at": "2026-12-08T10:34:48.282Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 30/50, decisions 14/100",
+     "inputFingerprint": "c3a02b716ca55a2589dd9557202f6c8b8803e7b3576789a5cda3782deed6ce71"
+    },
+    {
+     "at": "2026-12-08T17:11:38.514Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 30/50, decisions 14/100",
+     "inputFingerprint": "e1a5a3a766667d5b777438c8c5b7053a725b780dca40a31ab697d81de2d4ce90"
+    },
+    {
+     "at": "2026-12-08T22:07:55.225Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 30/50, decisions 14/100",
+     "inputFingerprint": "e0b4ea0d340ba164f65f3a239e0b4f1eb43cea82d3372178c31278e3da830b3c"
+    },
+    {
+     "at": "2026-12-09T10:34:39.937Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 32/50, decisions 14/100",
+     "inputFingerprint": "15317f2b617c5d3ca4d5e4e41caa4337f49e529a96e0e30a1d66e8f06fbb5ed2"
+    },
+    {
+     "at": "2026-12-10T18:52:43.809Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 32/50, decisions 14/100",
+     "inputFingerprint": "48fb6b680dcbf7c84a324ba14e212ea0a1fa9b6731ac4f7d4e5c44e8e48212e1"
+    },
+    {
+     "at": "2026-12-10T22:07:22.153Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 32/50, decisions 14/100",
+     "inputFingerprint": "913268a36b0b2811cab57df5ba5bb397965eed01000e219e5f03613ef409be18"
+    },
+    {
+     "at": "2026-12-11T10:34:18.561Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 34/50, decisions 14/100",
+     "inputFingerprint": "3f748b5376a5f4804f7b4df68952fad0014d0088811c9d1b3bf8e14c5827495c"
+    },
+    {
+     "at": "2026-12-11T23:39:57.960Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 34/50, decisions 14/100",
+     "inputFingerprint": "aa9d9c0a486bc29ec403ffeae5fbf53bb0c530550cab334326160d3b61752f76"
+    },
+    {
+     "at": "2026-12-12T10:34:11.642Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 35/50, decisions 14/100",
+     "inputFingerprint": "5445ad5868c5e308818528c742796a4baa75d13634208f65c2eecb435fabfea4"
+    }
+   ]
+  },
+  {
+   "id": "lab-sports-ablation-v1-matchup-rest",
+   "domain": "sports",
+   "hypothesisKey": "sports:matchup-rest-adjustment",
+   "hypothesis": "Opponent, home and rest terms improve probability quality.",
+   "dataDependencies": [
+    "pinned ESPN box scores",
+    "props ledger (pre-lock predictions, graded results)"
+   ],
+   "frozen": {
+    "features": [],
+    "parameters": {}
+   },
+   "dataCutoff": "2026-04-30T00:00:00Z",
+   "codeFingerprint": "552023777e55b436ed180965e8391c05bf39f9b5595ad2eb372b72cf26c77c58",
+   "datasetFingerprints": [
+    {
+     "name": "player_box_2025.csv",
+     "sha256": "8e34c5b1b7629dda89483356b5ec40f76a0b534aa273a5ddd8d9ef23f3e0e4f7"
+    },
+    {
+     "name": "player_box_2026.csv",
+     "sha256": "7a4868da67ae7f6ebfba23389e04220be2e3f69d2e56a3942c02aa56f1becc89"
+    }
+   ],
+   "metrics": {
+    "primary": "brier",
+    "secondary": [
+     "logLoss",
+     "ece",
+     "decision hit rate"
+    ]
+   },
+   "sampleRequirements": {
+    "minObservations": 500,
+    "minDates": 14,
+    "minClusters": 50,
+    "minDecisions": 100
+   },
+   "baseline": "props-nb-minutes-rate-v1",
+   "costAssumptions": null,
+   "decisionRule": "Holm across the family; forward frozen predictions must meet 500 lines / 14 dates / 50 games; never automatic promotion.",
+   "status": "INSUFFICIENT_DATA",
+   "result": {
+    "evidence": "forward",
+    "disposition": "NO_CLEAR_EFFECT",
+    "observations": 982,
+    "dates": 20,
+    "clusters": 35,
+    "decisions": 14,
+    "reason": "Forward sample below the registered minimums (982/500 lines, 20/14 dates, 35/50 games).",
+    "details": {
+     "specSha256": "552023777e55b436ed180965e8391c05bf39f9b5595ad2eb372b72cf26c77c58",
+     "artifactSha256": "cb270daf6a11b5a9c9b1d75e5caf2330f9f708ee68388012b0fb8fc7e7912c86",
+     "registrationBoundary": "2026-11-20T20:34:50.528Z",
+     "beforeRegistration": 0,
+     "outsideSnapshot": 0,
+     "frozenLines": 1274,
+     "layer": "matchup_rest",
+     "verdict": "collecting",
+     "familySize": 15,
+     "familyAlpha": 0.05,
+     "added": {
+      "candidate": "base+recalibration+matchup_rest",
+      "reference": "base+recalibration",
+      "kind": "layer_added",
+      "layer": "matchup_rest",
+      "brier": {
+       "mean": 0.00015624552091715856,
+       "lower95": -0.0013804522866354627,
+       "upper95": 0.001801697763102563,
+       "clusters": 35,
+       "n": 982,
+       "pImprove": 0.5644355644355644
+      },
+      "logLoss": {
+       "mean": 0.00027764577434126394,
+       "lower95": -0.0028960035047777438,
+       "upper95": 0.003790900622967755,
+       "clusters": 35,
+       "n": 982,
+       "pImprove": 0.5514485514485514
+      },
+      "pAdjusted": 1
+     },
+     "removed": {
+      "candidate": "combined",
+      "reference": "combined-matchup_rest",
+      "kind": "layer_removed",
+      "layer": "matchup_rest",
+      "brier": {
+       "mean": -0.00002914553147905837,
+       "lower95": -0.0011148064038461719,
+       "upper95": 0.001088731921006413,
+       "clusters": 35,
+       "n": 982,
+       "pImprove": 0.4695304695304695
+      },
+      "logLoss": {
+       "mean": -0.00005589979627684273,
+       "lower95": -0.002413364642370089,
+       "upper95": 0.0023544516450474734,
+       "clusters": 35,
+       "n": 982,
+       "pImprove": 0.46853146853146854
+      },
+      "pAdjusted": 1
+     },
+     "automaticPromotion": false
+    }
+   },
+   "disposition": "Forward sample below the registered minimums (982/500 lines, 20/14 dates, 35/50 games).",
+   "source": "existing",
+   "registeredAt": "2026-11-13T21:00:00Z",
+   "history": [
+    {
+     "at": "2026-11-13T21:00:00Z",
+     "from": null,
+     "to": "INSUFFICIENT_DATA",
+     "reason": "seeded from the recorded result: Retrospective small gain in 2025-26, none in 2026-27; rest feature is mislabelled for ~22.5% of lines (calendar-rest fix pending owner review).",
+     "inputFingerprint": null
+    },
+    {
+     "at": "2026-12-03T18:46:19.937Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: dates 12/14, clusters 22/50, decisions 10/100",
+     "inputFingerprint": "2b4aad227e42685d66513afb675b06f248a5b705f141efb1ce16228a6bec9997"
+    },
+    {
+     "at": "2026-12-03T18:52:41.173Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: dates 12/14, clusters 22/50, decisions 10/100",
+     "inputFingerprint": "d8187b62d44f3450a846cffddb1e4f88aaa09e33da32d9169ca0b794114f34ca"
+    },
+    {
+     "at": "2026-12-03T23:40:01.052Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: dates 12/14, clusters 22/50, decisions 10/100",
+     "inputFingerprint": "04bfac67664f2608965c9fc562865bc42a004a0b2ddab57115a81b19791c80df"
+    },
+    {
+     "at": "2026-12-04T16:29:46.978Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: dates 13/14, clusters 24/50, decisions 12/100",
+     "inputFingerprint": "75dd7f9e286d344c2da1ed162ec24cc1ad42d465b48b6b78605f1af8c4c154ad"
+    },
+    {
+     "at": "2026-12-04T18:52:42.415Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: dates 13/14, clusters 24/50, decisions 12/100",
+     "inputFingerprint": "654035bcf2c6db3cd79942c1c23e20dd3a453656e66c20d71d6902aa25c147ac"
+    },
+    {
+     "at": "2026-12-05T10:34:22.874Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 25/50, decisions 12/100",
+     "inputFingerprint": "08d7e4dc5992f0503328918afcad637bbdc06050d0a99a283ea914e3d6bebe79"
+    },
+    {
+     "at": "2026-12-05T17:11:34.067Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 25/50, decisions 12/100",
+     "inputFingerprint": "37307c5be1d50e9bdbcb8a2de08ee7d8700e15b4ae9dfcf16c254fde04db9b01"
+    },
+    {
+     "at": "2026-12-05T22:07:31.495Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 25/50, decisions 12/100",
+     "inputFingerprint": "de88d1908ab6814a42d75afb6f03cc318a91e6dfd548cef7445e7e88261eaa0e"
+    },
+    {
+     "at": "2026-12-06T10:34:30.713Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 27/50, decisions 12/100",
+     "inputFingerprint": "a8676ff4e8fefa738c0b7095ee139e861db0b3270006df0dd720d3af3d50f5a5"
+    },
+    {
+     "at": "2026-12-06T18:52:49.428Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 27/50, decisions 12/100",
+     "inputFingerprint": "423e8e680f7596ae639689984fe8fb959beccfd1287cb802b4213b0dd1ac95da"
+    },
+    {
+     "at": "2026-12-07T10:34:22.067Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 28/50, decisions 12/100",
+     "inputFingerprint": "93adc2053b027291710b1e93b48893c4febfc98a92f8bee8b79016c148c9b763"
+    },
+    {
+     "at": "2026-12-07T16:38:29.307Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 28/50, decisions 12/100",
+     "inputFingerprint": "d7d20fa6a199a5a3cd650b141b1630014e3606b18db95a1ddce21d4a3f316079"
+    },
+    {
+     "at": "2026-12-07T21:19:11.131Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 28/50, decisions 12/100",
+     "inputFingerprint": "93b5905fdcdf45c6996d3e348e41bb6bbefa1c56fcda1cbabb0596b979bb87f9"
+    },
+    {
+     "at": "2026-12-08T10:34:48.282Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 30/50, decisions 14/100",
+     "inputFingerprint": "964dc5f14fb5a54882d5fe917498d6dd59cfbc0ab4348c8500cf4dd6bd32a9e2"
+    },
+    {
+     "at": "2026-12-08T17:11:38.514Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 30/50, decisions 14/100",
+     "inputFingerprint": "e9f0e6f90b146c8132302d87632cfb640b5355862eaa80dfd4b71585be13363b"
+    },
+    {
+     "at": "2026-12-08T22:07:55.225Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 30/50, decisions 14/100",
+     "inputFingerprint": "274e2997d1510d563805aaa5d662e70c8ee229483966aaffed6cb767825b3464"
+    },
+    {
+     "at": "2026-12-09T10:34:39.937Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 32/50, decisions 14/100",
+     "inputFingerprint": "f1921de775d47d4d40f483e5004a5855100bc4a627e22ae77c9c46a2ebd7fdd3"
+    },
+    {
+     "at": "2026-12-10T18:52:43.809Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 32/50, decisions 14/100",
+     "inputFingerprint": "ac0b8bd415a790041e54146d1d6020fec940c521b06e466809f1de72091ead1d"
+    },
+    {
+     "at": "2026-12-10T22:07:22.153Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 32/50, decisions 14/100",
+     "inputFingerprint": "4a58fe278a63704fb710e5c61c1b0475048ec1a2f58238885353fac4c140b110"
+    },
+    {
+     "at": "2026-12-11T10:34:18.561Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 34/50, decisions 14/100",
+     "inputFingerprint": "2aa6ea17ab4717d3007dcd3ba32c54f69baf4ad856ce85f17c4e8eedfce05726"
+    },
+    {
+     "at": "2026-12-11T23:39:57.960Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 34/50, decisions 14/100",
+     "inputFingerprint": "fa1b2d626b17b8cba09d4844d9c34e9f64204af22ab3ba6f127d776a02a08fb8"
+    },
+    {
+     "at": "2026-12-12T10:34:11.642Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 35/50, decisions 14/100",
+     "inputFingerprint": "4a78fbd3fc0e2a0a0259070a7a814b9130ef324c11da9b8be19ed2897d17013a"
+    }
+   ]
+  },
+  {
+   "id": "lab-sports-ablation-v1-market",
+   "domain": "sports",
+   "hypothesisKey": "sports:market-anchor",
+   "hypothesis": "Blending sportsbook no-vig probabilities at the same line improves probability quality.",
+   "alsoCovers": [
+    "sports:market-anchor-when-books-missing"
+   ],
+   "dataDependencies": [
+    "props_market_views (forward)"
+   ],
+   "frozen": {
+    "features": [],
+    "parameters": {}
+   },
+   "dataCutoff": "2026-11-13T00:00:00Z",
+   "codeFingerprint": "552023777e55b436ed180965e8391c05bf39f9b5595ad2eb372b72cf26c77c58",
+   "datasetFingerprints": [],
+   "metrics": {
+    "primary": "brier",
+    "secondary": [
+     "logLoss",
+     "ece",
+     "decision hit rate"
+    ]
+   },
+   "sampleRequirements": {
+    "minObservations": 500,
+    "minDates": 14,
+    "minClusters": 50,
+    "minDecisions": 100
+   },
+   "baseline": "props-nb-minutes-rate-v1",
+   "costAssumptions": null,
+   "decisionRule": "Holm across the family; forward frozen predictions must meet 500 lines / 14 dates / 50 games; never automatic promotion.",
+   "status": "INSUFFICIENT_DATA",
+   "result": {
+    "evidence": "forward",
+    "disposition": "NO_CLEAR_EFFECT",
+    "observations": 982,
+    "dates": 20,
+    "clusters": 35,
+    "decisions": 12,
+    "reason": "Forward sample below the registered minimums (982/500 lines, 20/14 dates, 35/50 games).",
+    "details": {
+     "specSha256": "552023777e55b436ed180965e8391c05bf39f9b5595ad2eb372b72cf26c77c58",
+     "artifactSha256": "cb270daf6a11b5a9c9b1d75e5caf2330f9f708ee68388012b0fb8fc7e7912c86",
+     "registrationBoundary": "2026-11-20T20:34:50.528Z",
+     "beforeRegistration": 0,
+     "outsideSnapshot": 0,
+     "frozenLines": 1274,
+     "layer": "market",
+     "verdict": "collecting",
+     "familySize": 15,
+     "familyAlpha": 0.05,
+     "added": {
+      "candidate": "base+recalibration+market",
+      "reference": "base+recalibration",
+      "kind": "layer_added",
+      "layer": "market",
+      "brier": {
+       "mean": -0.0006568094074942413,
+       "lower95": -0.0024125631220095253,
+       "upper95": 0.0007950390844993445,
+       "clusters": 35,
+       "n": 982,
+       "pImprove": 0.2007992007992008
+      },
+      "logLoss": {
+       "mean": -0.0013406833118727044,
+       "lower95": -0.004932001424935907,
+       "upper95": 0.0016362014865749926,
+       "clusters": 35,
+       "n": 982,
+       "pImprove": 0.2037962037962038
+      },
+      "pAdjusted": 1
+     },
+     "removed": {
+      "candidate": "combined",
+      "reference": "combined-market",
+      "kind": "layer_removed",
+      "layer": "market",
+      "brier": {
+       "mean": -0.001097758065776948,
+       "lower95": -0.002722856127250833,
+       "upper95": 0.00027374356055370763,
+       "clusters": 35,
+       "n": 982,
+       "pImprove": 0.06793206793206794
+      },
+      "logLoss": {
+       "mean": -0.0021729484791274505,
+       "lower95": -0.005519589450647427,
+       "upper95": 0.0006837522233767586,
+       "clusters": 35,
+       "n": 982,
+       "pImprove": 0.07892107892107893
+      },
+      "pAdjusted": 0.485514
+     },
+     "automaticPromotion": false
+    }
+   },
+   "disposition": "Forward sample below the registered minimums (982/500 lines, 20/14 dates, 35/50 games).",
+   "source": "existing",
+   "registeredAt": "2026-11-13T21:00:00Z",
+   "history": [
+    {
+     "at": "2026-11-13T21:00:00Z",
+     "from": null,
+     "to": "INSUFFICIENT_DATA",
+     "reason": "seeded from the recorded result: No sportsbook history exists; testable forward only once the lab tables are applied.",
+     "inputFingerprint": null
+    },
+    {
+     "at": "2026-12-03T18:46:19.937Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: dates 12/14, clusters 22/50, decisions 9/100",
+     "inputFingerprint": "b7d53773ef97ea9a7af36ff898544549211e3c372be47d413e6deac708d3dacf"
+    },
+    {
+     "at": "2026-12-03T18:52:41.173Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: dates 12/14, clusters 22/50, decisions 9/100",
+     "inputFingerprint": "4035b40f87e7ece762c480cf154ff1f5c0ca04dd53c5a2adb89b1714214cf988"
+    },
+    {
+     "at": "2026-12-03T23:40:01.052Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: dates 12/14, clusters 22/50, decisions 9/100",
+     "inputFingerprint": "04f18f3037f530a258a335123db91716483491e248cf0fe71b75c07465dfced2"
+    },
+    {
+     "at": "2026-12-04T16:29:46.978Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: dates 13/14, clusters 24/50, decisions 9/100",
+     "inputFingerprint": "e38235f6de3c9653264605a6383181d1399c2c0c39904ca26a4643170320f7a3"
+    },
+    {
+     "at": "2026-12-04T18:52:42.415Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: dates 13/14, clusters 24/50, decisions 9/100",
+     "inputFingerprint": "389c78e11052ea85f9f62ebe96dda9084237346b7608d59e424aed254fac2b31"
+    },
+    {
+     "at": "2026-12-05T10:34:22.874Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 25/50, decisions 9/100",
+     "inputFingerprint": "db82e3fbcd8b655826a65eff8d18ac1366378b34567d571d5008c2801493d310"
+    },
+    {
+     "at": "2026-12-05T17:11:34.067Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 25/50, decisions 9/100",
+     "inputFingerprint": "99ca7b46b1e5ef4a7b43d50411f010a34376e07ce9371a114fe9e28a45f34dce"
+    },
+    {
+     "at": "2026-12-05T22:07:31.495Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 25/50, decisions 9/100",
+     "inputFingerprint": "4bdef2c4a6d0cf01de2d9befc7d9bed15d5f1eb5489c5e528235d1fb6f4dbe3d"
+    },
+    {
+     "at": "2026-12-06T10:34:30.713Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 27/50, decisions 9/100",
+     "inputFingerprint": "a060d5ca900f06621547209f524c1b8f6151011550dd6191e8182311d25110e0"
+    },
+    {
+     "at": "2026-12-06T18:52:49.428Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 27/50, decisions 9/100",
+     "inputFingerprint": "3e406dd80c958122b0f113d4805cc9c1c412f8fdbdada1ba797015da3f89cc60"
+    },
+    {
+     "at": "2026-12-07T10:34:22.067Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 28/50, decisions 9/100",
+     "inputFingerprint": "141cd6a9e9887ab0fe4e295b80b5fc66260fe5d725fc8e3c297baf78373a1f96"
+    },
+    {
+     "at": "2026-12-07T16:38:29.307Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 28/50, decisions 9/100",
+     "inputFingerprint": "7d0b4c19e07dfb7ae53a348ef18d618bffd96c7db6c3256148522bbbcf211f32"
+    },
+    {
+     "at": "2026-12-07T21:19:11.131Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 28/50, decisions 9/100",
+     "inputFingerprint": "953ce242f7220ffd93ae652143f9e5f7e043c6b399b08f97d36b3eb2b5f7dd9c"
+    },
+    {
+     "at": "2026-12-08T10:34:48.282Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 30/50, decisions 11/100",
+     "inputFingerprint": "e08708ea2243efe17a4014cc1becb6826bd5d7765a99c2e3e844c8fd301fbd04"
+    },
+    {
+     "at": "2026-12-08T17:11:38.514Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 30/50, decisions 11/100",
+     "inputFingerprint": "b77f406e1e5a762bde2bb19b76c719d12f151b26eccd4f050e269b5b1e500008"
+    },
+    {
+     "at": "2026-12-08T22:07:55.225Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 30/50, decisions 11/100",
+     "inputFingerprint": "d1dd60935fc7fcdec76b352749799f64e0b5a084af30ddd85fcb5503e1e3b892"
+    },
+    {
+     "at": "2026-12-09T10:34:39.937Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 32/50, decisions 11/100",
+     "inputFingerprint": "79887fbc57289b403b998fb4b43864ab969642313adfaebe6697d861d7f8418e"
+    },
+    {
+     "at": "2026-12-10T18:52:43.809Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 32/50, decisions 11/100",
+     "inputFingerprint": "4ac3d77807df76e4758a38aed789a450274afda1de6b8cfe701907bb8c091746"
+    },
+    {
+     "at": "2026-12-10T22:07:22.153Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 32/50, decisions 11/100",
+     "inputFingerprint": "e68576d72ad522c60bfb72f16938e86507f5ecf4e0b168a3051974bb6eebd7f3"
+    },
+    {
+     "at": "2026-12-11T10:34:18.561Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 34/50, decisions 12/100",
+     "inputFingerprint": "51cdd43bbfbdf6b6ab1349026de01661daf22a6e1440dcd0748274e621d5f8a5"
+    },
+    {
+     "at": "2026-12-11T23:39:57.960Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 34/50, decisions 12/100",
+     "inputFingerprint": "b6b3c6bc679057fd0f436df5ce51b6f12588d565fc7bcd1c6a099178a0ba4a56"
+    },
+    {
+     "at": "2026-12-12T10:34:11.642Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 35/50, decisions 12/100",
+     "inputFingerprint": "871cc0348e3b9b1294e0d68044888f44aed29b9506e5a3897be853add5a895c5"
+    }
+   ]
+  },
+  {
+   "id": "props-learn-v1-shadow",
+   "domain": "sports",
+   "hypothesisKey": "sports:learned-layer-shadow",
+   "hypothesis": "The weekly ridge-logistic learning layer (props-learn-v1) beats the stats model on the same real lines.",
+   "dataDependencies": [
+    "props ledger"
+   ],
+   "frozen": {
+    "features": [],
+    "parameters": {}
+   },
+   "dataCutoff": "2026-11-13T00:00:00Z",
+   "codeFingerprint": "src/lib/props/learn.ts (frozen)",
+   "datasetFingerprints": [],
+   "metrics": {
+    "primary": "brier",
+    "secondary": [
+     "logLoss",
+     "ece",
+     "decision hit rate"
+    ]
+   },
+   "sampleRequirements": {
+    "minObservations": 500,
+    "minDates": 14,
+    "minClusters": 50,
+    "minDecisions": 100
+   },
+   "baseline": "props-nb-minutes-rate-v1",
+   "costAssumptions": null,
+   "decisionRule": "REVIEW_GATE in src/lib/props/promotion.ts",
+   "status": "RUNNING",
+   "result": {
+    "evidence": "forward",
+    "observations": 1434,
+    "dates": 29,
+    "clusters": 51,
+    "decisions": 116,
+    "details": {
+     "candidate": "props-learn-v1",
+     "baseline": "props-nb-minutes-rate-v1",
+     "pairs": 1434,
+     "dates": 29,
+     "games": 51,
+     "candidateBrier": 0.26191742063352375,
+     "baselineBrier": 0.26426696724689963,
+     "interval": {
+      "lower95": -0.005044877409068734,
+      "upper95": 0.00013097006021825522,
+      "games": 51
+     },
+     "failed": [
+      "brier_interval"
+     ],
+     "refusedAfterLock": 0,
+     "invalidPredictions": 0,
+     "excludedBeforeRegistration": 0,
+     "invalidGrades": 0,
+     "metadataConflicts": 0,
+     "unpaired": 139,
+     "ungraded": 41,
+     "latestCandidateAt": "2026-12-11T23:38:42.635844+00:00",
+     "stale": false
+    },
+    "disposition": "NO_CLEAR_EFFECT",
+    "reason": "Gate not met (brier_interval).",
+    "candidate": "props-learn-v1",
+    "baseline": "props-nb-minutes-rate-v1",
+    "pairs": 1434,
+    "games": 51,
+    "candidateBrier": 0.26191742063352375,
+    "baselineBrier": 0.26426696724689963,
+    "interval": {
+     "lower95": -0.005044877409068734,
+     "upper95": 0.00013097006021825522,
+     "games": 51
+    },
+    "failed": [
+     "brier_interval"
+    ],
+    "refusedAfterLock": 0,
+    "invalidPredictions": 0,
+    "excludedBeforeRegistration": 0,
+    "invalidGrades": 0,
+    "metadataConflicts": 0,
+    "unpaired": 139,
+    "ungraded": 41,
+    "latestCandidateAt": "2026-12-11T23:38:42.635844+00:00",
+    "stale": false
+   },
+   "disposition": "NO_CLEAR_EFFECT",
+   "source": "existing",
+   "registeredAt": "2026-11-13T21:00:00Z",
+   "history": [
+    {
+     "at": "2026-11-13T21:00:00Z",
+     "from": null,
+     "to": "RUNNING",
+     "reason": "seeded from the recorded result: Production shadow: scores real lines before lock, never picks; 141 graded vs 271 for the active model (not paired). Review gate not met.",
+     "inputFingerprint": null
+    },
+    {
+     "at": "2026-11-13T20:06:09Z",
+     "from": "RUNNING",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 144/500, dates 3/14, clusters 5/50, decisions 27/100",
+     "inputFingerprint": "f22ae6649e31a071934cf48b5a97f09c29114fef58901a380c19998ec55ef425"
+    },
+    {
+     "at": "2026-11-19T19:42:01.681Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 422/500, dates 8/14, clusters 15/50, decisions 49/100",
+     "inputFingerprint": "cb7528fd33811fe6568406af32d2e44e825c7727f7b454e2e278463c164bc22f"
+    },
+    {
+     "at": "2026-11-19T20:00:50.722Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 422/500, dates 8/14, clusters 15/50, decisions 49/100",
+     "inputFingerprint": "284785c826e6104a194b5662ddafda5398d43baa88a391623c22b161b9ec7b8d"
+    },
+    {
+     "at": "2026-11-20T10:34:59.614Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 452/500, dates 9/14, clusters 16/50, decisions 50/100",
+     "inputFingerprint": "3919c8445689d8c90430f732a16ba633741b78747715f0d65956789b8e9dd3c4"
+    },
+    {
+     "at": "2026-11-21T10:34:17.571Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: dates 10/14, clusters 18/50, decisions 53/100",
+     "inputFingerprint": "f12a9b70b781b5b355bad124fce5cd182bc68851e7f5ba0c12691ebbcc030b0f"
+    },
+    {
+     "at": "2026-11-22T10:34:14.345Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: dates 11/14, clusters 20/50, decisions 61/100",
+     "inputFingerprint": "e48bdfa5ee861e36d2b76dd8774a8f13cd6a136ee6f1311f64d2e9f1df214f92"
+    },
+    {
+     "at": "2026-11-23T10:34:33.006Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: dates 12/14, clusters 22/50, decisions 68/100",
+     "inputFingerprint": "1aa1ac0c3de4050e929f981b793b5d4afe241385aff84f18dd913dc46c720f0d"
+    },
+    {
+     "at": "2026-11-24T10:34:20.150Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: dates 13/14, clusters 24/50, decisions 69/100",
+     "inputFingerprint": "a145337919df179c61c2379a2ba3ce178d45e6200bcc5eeea5d01f2b3417c21e"
+    },
+    {
+     "at": "2026-11-25T10:34:12.520Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 25/50, decisions 71/100",
+     "inputFingerprint": "318e11708f90feb004e04027c1e60d2d8388c45b47a2bf7b3ec7ad219ac1693f"
+    },
+    {
+     "at": "2026-11-26T10:34:53.617Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 27/50, decisions 75/100",
+     "inputFingerprint": "2176c33b9cb9e19b7447643812cbbc3f9a11c0be8869918646a4c7adbc2d116f"
+    },
+    {
+     "at": "2026-11-28T10:34:25.641Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 29/50, decisions 76/100",
+     "inputFingerprint": "d3f994f0326e994630414c1f1aac0cd501a9e1eb4bbb6734ca830faec4e14756"
+    },
+    {
+     "at": "2026-11-29T10:34:51.724Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 31/50, decisions 81/100",
+     "inputFingerprint": "45747553e83af6d19236075e4149e5e8a44034c2a96e41ce3f50730a2bbc59e5"
+    },
+    {
+     "at": "2026-11-30T10:34:44.034Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 33/50, decisions 89/100",
+     "inputFingerprint": "4d0c3154538dca678669f3ba3c715d4c25dc36cb3ec024bc0499bfd6f135ccf8"
+    },
+    {
+     "at": "2026-12-01T10:34:16.270Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 35/50, decisions 93/100",
+     "inputFingerprint": "e3698be94442f8e03252d9fd2c74ffb8d0998661a66f249af81b65e316f74e2d"
+    },
+    {
+     "at": "2026-12-02T10:34:26.719Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 36/50, decisions 95/100",
+     "inputFingerprint": "f76752d79cfb4ab20753a61cb97e930bf706752e8291f17ecbc7a72ec69b5cb1"
+    },
+    {
+     "at": "2026-12-03T10:34:28.547Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 38/50, decisions 99/100",
+     "inputFingerprint": "37e649000e2b419acb3ba5aa52076bf1ef53fc76ff272cb33cd5d3408c8b0a1f"
+    },
+    {
+     "at": "2026-12-03T16:29:59.952Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 38/50, decisions 99/100",
+     "inputFingerprint": "c0cb8894fb90ccab606dfb069a5e17b4741ef2cfa93dada877bcd73e77743572"
+    },
+    {
+     "at": "2026-12-04T16:29:46.978Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 40/50",
+     "inputFingerprint": "aa4a1733575055557ea05bfe91a4e17ef72edd546ac34269aa61cac737742b66"
+    },
+    {
+     "at": "2026-12-05T10:34:22.874Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 41/50",
+     "inputFingerprint": "e794e3adfd347347ae8410faf722fff7a06a8499c1b95cfa85f8904693324fa3"
+    },
+    {
+     "at": "2026-12-06T10:34:30.713Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 43/50",
+     "inputFingerprint": "f31a24204c2d14b21c684db18934c186b9046cffb9415e02f033deecdf6cceed"
+    },
+    {
+     "at": "2026-12-07T10:34:22.067Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 44/50",
+     "inputFingerprint": "6b56acee3253d83a4de6819c7b8dc0ae9c4832a25a9a9e94bbd2a816e80507eb"
+    },
+    {
+     "at": "2026-12-08T10:34:48.282Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 46/50",
+     "inputFingerprint": "b6e574d598d39394d6dfc4645227093eba22b2e5abb091d1488550d50ec033d4"
+    },
+    {
+     "at": "2026-12-09T10:34:39.937Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 48/50",
+     "inputFingerprint": "c57bcd70673eeabc1478e94c921478c599fb481ad37dd7ae19cbac377995d566"
+    },
+    {
+     "at": "2026-12-11T10:34:18.561Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "RUNNING",
+     "reason": "No clear effect yet; continues only through prospective evaluation. Gate not met (brier_interval).",
+     "inputFingerprint": "e00a326e46743f6ceba6a8cc9c2ff72c47501b9bda23fec02486e9375289a6b5"
+    },
+    {
+     "at": "2026-12-12T10:34:11.642Z",
+     "from": "RUNNING",
+     "to": "RUNNING",
+     "reason": "No clear effect yet; continues only through prospective evaluation. Gate not met (brier_interval).",
+     "inputFingerprint": "4360cdde5ac9f7b79ea9cf4869f5af90cf65b8f611c671dd2ccaedf834328e30"
+    }
+   ],
+   "forward": {
+    "kind": "ledger-models",
+    "candidate": "props-learn-v1",
+    "baseline": "props-nb-minutes-rate-v1",
+    "maxStaleDays": 7
+   }
+  },
+  {
+   "id": "props-gap-shrink-v1",
+   "domain": "sports",
+   "hypothesisKey": "sports:line-gap-shrinkage",
+   "hypothesis": "Shrinking toward 50% as the model departs from the line improves calibration (prospective only).",
+   "dataDependencies": [
+    "props ledger"
+   ],
+   "frozen": {
+    "features": [],
+    "parameters": {}
+   },
+   "dataCutoff": "2026-11-12T00:00:00Z",
+   "codeFingerprint": "src/data/props/challenger_gap_shrink_v1.json",
+   "datasetFingerprints": [],
+   "metrics": {
+    "primary": "brier",
+    "secondary": [
+     "logLoss",
+     "ece",
+     "decision hit rate"
+    ]
+   },
+   "sampleRequirements": {
+    "minObservations": 500,
+    "minDates": 14,
+    "minClusters": 50,
+    "minDecisions": 100
+   },
+   "baseline": "props-nb-minutes-rate-v1",
+   "costAssumptions": null,
+   "decisionRule": "Holm across the family; forward frozen predictions must meet 500 lines / 14 dates / 50 games; never automatic promotion.",
+   "status": "INSUFFICIENT_DATA",
+   "result": {
+    "evidence": "forward",
+    "disposition": "NO_CLEAR_EFFECT",
+    "observations": 1357,
+    "dates": 27,
+    "clusters": 48,
+    "reason": "Gap-shrink scorer: 1357 admitted graded lines, 27 dates, 48 games. Decision counts and the registered family correction are not supplied; no review-ready claim is inferred. Frozen rules and owner review remain authoritative.",
+    "details": {
+     "protocolSha256": "9d28ceb335b79372c397931c04bc283822f3fa5d36528041f5b24b3145531e60",
+     "forwardStartsAt": "2026-11-12T12:00:00Z",
+     "baseline": {
+      "n": 1357,
+      "brier": 0.2660268620037628,
+      "logLoss": 0.777270430002873
+     },
+     "candidate": {
+      "n": 1357,
+      "brier": 0.2635900409769971,
+      "logLoss": 0.7715941217729482
+     },
+     "progress": {
+      "dates": 27,
+      "games": 48,
+      "pending": 0,
+      "voided": 41,
+      "preRegistration": 216,
+      "invalid": 0,
+      "missingMean": 0
+     },
+     "interval": null,
+     "producerStatus": "collecting",
+     "decisionCountSupplied": false,
+     "familyCorrectionSupplied": false
+    }
+   },
+   "disposition": "NO_CLEAR_EFFECT",
+   "source": "existing",
+   "registeredAt": "2026-11-13T21:00:00Z",
+   "history": [
+    {
+     "at": "2026-11-13T21:00:00Z",
+     "from": null,
+     "to": "RUNNING",
+     "reason": "seeded from the recorded result: Prospective challenger in props research receipts; sample far below the gate.",
+     "inputFingerprint": null
+    },
+    {
+     "at": "2026-11-27T04:38:30.102Z",
+     "from": "RUNNING",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: dates 13/14, clusters 24/50, decisions 0/100",
+     "inputFingerprint": "9cc3858f6a408dd7b0de12c8137c9007af159794bd066b13459437ccd6b564d5"
+    },
+    {
+     "at": "2026-11-27T20:52:46.511Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: dates 13/14, clusters 24/50, decisions 0/100",
+     "inputFingerprint": "81dfa4c5d50bde0c35a1ce92c451e1a78448617a0ee43de1c194dc38eda0a135"
+    },
+    {
+     "at": "2026-11-27T23:44:36.385Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: dates 13/14, clusters 24/50, decisions 0/100",
+     "inputFingerprint": "109e810e5332743870dcfbf28b595a39019f1ab72c4c21ddb9b38d1e23be885b"
+    },
+    {
+     "at": "2026-11-28T16:44:32.660Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 26/50, decisions 0/100",
+     "inputFingerprint": "e4c85a0f077d1c93bce672206d71c700c65cbd882cecb03ae6b90f411df03cb3"
+    },
+    {
+     "at": "2026-11-28T20:52:30.157Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 26/50, decisions 0/100",
+     "inputFingerprint": "c0e8740f7c067baaf04b2108973f6723fd0bbf1a75de9f15bd40f79b98ad65ce"
+    },
+    {
+     "at": "2026-11-29T00:44:30.626Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 26/50, decisions 0/100",
+     "inputFingerprint": "cbc475cae2d551a95c4ba9182bdebc3f866e23049aa420b6299c0bf79df27f25"
+    },
+    {
+     "at": "2026-11-29T16:44:38.552Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 28/50, decisions 0/100",
+     "inputFingerprint": "986c59c4f9fd412274134a3ecb8fa0275cfcb4540e60c757ccab488f053ca37d"
+    },
+    {
+     "at": "2026-11-29T20:52:33.788Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 28/50, decisions 0/100",
+     "inputFingerprint": "d4defe089df72bff8806de7ee6ee37c761229696ce1fcd02b7b337ceb27dc177"
+    },
+    {
+     "at": "2026-11-30T01:29:51.187Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 28/50, decisions 0/100",
+     "inputFingerprint": "e99e8c16cf54659cd57b8e2c0ec4da429d04138b85c576d3dbad39f8a598b530"
+    },
+    {
+     "at": "2026-11-30T16:44:39.569Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 30/50, decisions 0/100",
+     "inputFingerprint": "cb079ea485f44d7b912a38d6a4a69633e7d2ba7b1c229d6fd9d23604ee4318b1"
+    },
+    {
+     "at": "2026-11-30T23:53:00.939Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 30/50, decisions 0/100",
+     "inputFingerprint": "4e0ff24a8962ee61db22dfc251c1eb5f76b5469185e820b4902c80f7056bae67"
+    },
+    {
+     "at": "2026-12-01T06:06:30.112Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 30/50, decisions 0/100",
+     "inputFingerprint": "65695ca0ade37d3646ec7557b375b559f42ba3cbc5c8abf8875bec06138cae9d"
+    },
+    {
+     "at": "2026-12-01T11:00:34.814Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 32/50, decisions 0/100",
+     "inputFingerprint": "af2318fcee761c2552107d9953bcb80a976330f5d99a60785196220dcd23f178"
+    },
+    {
+     "at": "2026-12-01T23:53:14.464Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 32/50, decisions 0/100",
+     "inputFingerprint": "00de76263c7b6120e1e12e8fdda389978ac70c9579695e9b07e89c78bedf195a"
+    },
+    {
+     "at": "2026-12-02T13:16:57.768Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 33/50, decisions 0/100",
+     "inputFingerprint": "15a2455f7a45c8ef5ef4b40a1aa54322f1dc511e2404a6038efa75e183d719c3"
+    },
+    {
+     "at": "2026-12-02T20:12:11.558Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 33/50, decisions 0/100",
+     "inputFingerprint": "c408c434203009c3f26cbcd3e2c2c4c0ac0c427e4fab4ccf1dff8f2c0fb5a748"
+    },
+    {
+     "at": "2026-12-02T23:52:59.307Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 33/50, decisions 0/100",
+     "inputFingerprint": "c519a17ffb08586711ceea50442a9afd594616529f32b5b18fd96f05e0de4a09"
+    },
+    {
+     "at": "2026-12-03T16:45:03.625Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 35/50, decisions 0/100",
+     "inputFingerprint": "c23b7b53d79758a1b131d20a27f99bb7473393e72af5370975f68591653622db"
+    },
+    {
+     "at": "2026-12-03T20:14:56.290Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 35/50, decisions 0/100",
+     "inputFingerprint": "c650ce2fafa348a31cf95126eb3aa7f915a1b8030f13cca14c04fa221fcfe58a"
+    },
+    {
+     "at": "2026-12-03T23:53:17.189Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 35/50, decisions 0/100",
+     "inputFingerprint": "22342fabd6c4526873bf7cf8dce4d919d10317ad2f7c5710286aff68edf501e2"
+    },
+    {
+     "at": "2026-12-04T16:44:52.002Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 37/50, decisions 0/100",
+     "inputFingerprint": "adfa092fac1961fbf84e94726d56474f900129286bdd3e6c503ab2b6ce9e90f8"
+    },
+    {
+     "at": "2026-12-04T20:52:44.339Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 37/50, decisions 0/100",
+     "inputFingerprint": "40f16e134b1c500e771dc293f88afa21bf64802fbed4c76e8d7e8d76bb906807"
+    },
+    {
+     "at": "2026-12-05T16:44:44.516Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 38/50, decisions 0/100",
+     "inputFingerprint": "aa02975a16ed2c66a426ecc8fe17dd7e545f15effa4690e87f80795a4fbbc1ad"
+    },
+    {
+     "at": "2026-12-05T20:52:31.082Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 38/50, decisions 0/100",
+     "inputFingerprint": "cfed54cee990a4e4a3eb63602dd5cbac06c1dc8cc3d63c4a4d025fc28116823a"
+    },
+    {
+     "at": "2026-12-05T22:28:53.677Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 38/50, decisions 0/100",
+     "inputFingerprint": "327bec3ad57cc25c0d6af8f665e567c230b31a1f060f3827c90a91fc7d7219c9"
+    },
+    {
+     "at": "2026-12-06T16:44:42.066Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 40/50, decisions 0/100",
+     "inputFingerprint": "60e74172a669240e112932d991c88f4b090ade9f48835e78637a8b9eec401fd0"
+    },
+    {
+     "at": "2026-12-06T20:52:36.485Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 40/50, decisions 0/100",
+     "inputFingerprint": "c7c7787d54e413df85f49a5a5db3261eaa8806de551a8918c744f4511cf0b54d"
+    },
+    {
+     "at": "2026-12-07T16:45:00.250Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 41/50, decisions 0/100",
+     "inputFingerprint": "8101211c1a81daff8425c2cc70daf3c7ed8843faa503689a399786dd70e8c0ff"
+    },
+    {
+     "at": "2026-12-07T23:53:03.490Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 41/50, decisions 0/100",
+     "inputFingerprint": "b443fed0e07cc141248de5c4d68b2f9b88f94c92e08dc33acad1d51fa2e2e149"
+    },
+    {
+     "at": "2026-12-08T16:44:49.647Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 43/50, decisions 0/100",
+     "inputFingerprint": "d269aa6a8cee1f8c69a3967d576f23b7edcccb26b1f4b9b199453b57183be26e"
+    },
+    {
+     "at": "2026-12-08T20:52:44.715Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 43/50, decisions 0/100",
+     "inputFingerprint": "0aa80c434f3f2de28718fbe22ac7952c3c64c649b0f2155394f79442e0f3dfaf"
+    },
+    {
+     "at": "2026-12-08T23:53:26.908Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 43/50, decisions 0/100",
+     "inputFingerprint": "9b9a18f07314dc5f03134442a9a6178ddb63ba049fa26df8e9abadb4861d1ebc"
+    },
+    {
+     "at": "2026-12-09T16:44:57.598Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 45/50, decisions 0/100",
+     "inputFingerprint": "95d3112aeae51200c490f183b7506c3bb8e68e24df0aa1e2b1733322f378719e"
+    },
+    {
+     "at": "2026-12-10T20:52:37.851Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 45/50, decisions 0/100",
+     "inputFingerprint": "2639831e42ace3e8773b612b879415f19ff88319dec8273dd47bb3439ad3d477"
+    },
+    {
+     "at": "2026-12-10T23:53:13.778Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 45/50, decisions 0/100",
+     "inputFingerprint": "fa69608aba2600484511b4ee9b25d0b7ab431c7cd467b8449e4969a4c3a81bdc"
+    },
+    {
+     "at": "2026-12-11T11:38:51.155Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 47/50, decisions 0/100",
+     "inputFingerprint": "373afe9af93d00c7d6618968ea1f21f20659a1e776fbcdd4d5a8f6a4c1a955f3"
+    },
+    {
+     "at": "2026-12-11T23:53:06.547Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 47/50, decisions 0/100",
+     "inputFingerprint": "0aa6d4f62579804c360c7cad28da1a3d84e7131fee601cf49aa617b51294f481"
+    },
+    {
+     "at": "2026-12-12T11:54:33.061Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 48/50, decisions 0/100",
+     "inputFingerprint": "8572d195c21270cf805c20da057f3113060f29c9afb44572cb22504418b09375"
+    }
+   ]
+  },
+  {
+   "id": "lab-sports-challengers-v2-side-asym",
+   "domain": "sports",
+   "hypothesisKey": "sports:side-asymmetric-calibration",
+   "hypothesis": "Separate More/Less calibration slopes beat single-slope recalibration.",
+   "dataDependencies": [
+    "pinned ESPN box scores",
+    "props ledger (pre-lock predictions, graded results)"
+   ],
+   "frozen": {
+    "features": [],
+    "parameters": {}
+   },
+   "dataCutoff": "2026-11-14T00:00:00Z",
+   "codeFingerprint": "eee835a55f01aa22f3b7c25eea0b5c42138724a459ac31b6fe61397c1d8195d9",
+   "datasetFingerprints": [
+    {
+     "name": "player_box_2025.csv",
+     "sha256": "8e34c5b1b7629dda89483356b5ec40f76a0b534aa273a5ddd8d9ef23f3e0e4f7"
+    },
+    {
+     "name": "player_box_2026.csv",
+     "sha256": "7a4868da67ae7f6ebfba23389e04220be2e3f69d2e56a3942c02aa56f1becc89"
+    }
+   ],
+   "metrics": {
+    "primary": "brier",
+    "secondary": [
+     "logLoss",
+     "ece",
+     "decision hit rate"
+    ]
+   },
+   "sampleRequirements": {
+    "minObservations": 500,
+    "minDates": 14,
+    "minClusters": 50,
+    "minDecisions": 100
+   },
+   "baseline": "recal",
+   "costAssumptions": null,
+   "decisionRule": "Holm across the family; forward frozen predictions must meet 500 lines / 14 dates / 50 games; never automatic promotion.",
+   "status": "INSUFFICIENT_DATA",
+   "result": {
+    "evidence": "forward",
+    "disposition": "NO_CLEAR_EFFECT",
+    "observations": 1229,
+    "dates": 25,
+    "clusters": 44,
+    "reason": "v2 forward producer on real captured lines: 1229 admitted graded lines, 25 dates, 44 games (frozen artifact 5a61e9c9ccfe). No decision count or registered decision-rule review is supplied; nothing is promoted.",
+    "details": {
+     "specSha256": "eee835a55f01aa22f3b7c25eea0b5c42138724a459ac31b6fe61397c1d8195d9",
+     "artifactSha256": "5a61e9c9ccfec3b3b02595c53e2796fb86b00eb3d8a3316aabc99cb4bc4fedf6",
+     "forwardStartsAt": "2026-11-14T00:00:00Z",
+     "baseline": {
+      "n": 1229,
+      "brier": 0.2637970884903874,
+      "logLoss": 0.7737211080778852,
+      "variant": "recal"
+     },
+     "candidate": {
+      "n": 1229,
+      "brier": 0.26439395167746726,
+      "logLoss": 0.7750480091698261
+     },
+     "interval": null,
+     "progress": {
+      "lines": 1229,
+      "dates": 25,
+      "games": 44,
+      "pending": 0,
+      "voided": 41,
+      "preRegistration": 344,
+      "invalid": 0,
+      "missingInputs": 0
+     },
+     "producerStatus": "collecting",
+     "decisionCountSupplied": false
+    }
+   },
+   "disposition": "NO_CLEAR_EFFECT",
+   "source": "existing",
+   "registeredAt": "2026-11-13T21:00:00Z",
+   "history": [
+    {
+     "at": "2026-11-13T21:00:00Z",
+     "from": null,
+     "to": "RUNNING",
+     "reason": "seeded from the recorded result: NO_CLEAR_EFFECT: fold 1 -0.00043 (Holm p 0.003), fold 2 +0.00007 (CI -0.00042..+0.00056). Prospective scoring from 2026-11-14.",
+     "inputFingerprint": null
+    },
+    {
+     "at": "2026-12-03T18:46:19.937Z",
+     "from": "RUNNING",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 31/50, decisions 0/100",
+     "inputFingerprint": "fa4f4ee6ee205fb4b38eb225b568e2e9051aa2d525344bdb9855108d36b0653a"
+    },
+    {
+     "at": "2026-12-03T20:14:56.290Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 31/50, decisions 0/100",
+     "inputFingerprint": "93cdcd0a2747eb39436141d605a95ce3cf371a30a7dae468ab149f1a33c00cf9"
+    },
+    {
+     "at": "2026-12-03T23:53:17.189Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 31/50, decisions 0/100",
+     "inputFingerprint": "2c44464ac508f9b26527ede8005be53850257fcda66960f42ff7499d892407a3"
+    },
+    {
+     "at": "2026-12-04T16:44:52.002Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 33/50, decisions 0/100",
+     "inputFingerprint": "7e2d585bc7b2ced3d4e2493708b3f9946a3c81842c6708b0ca9dcc0fe93fb96c"
+    },
+    {
+     "at": "2026-12-04T20:52:44.339Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 33/50, decisions 0/100",
+     "inputFingerprint": "a9953c5d8de93daeb8a6150cf37b074c8612acbff7d5a5422a8d2431cb35cbfa"
+    },
+    {
+     "at": "2026-12-05T16:44:44.516Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 34/50, decisions 0/100",
+     "inputFingerprint": "df00e254d41c37f08dee1e41219925e9d68d9f385acd5f5df7e3efafbc7f067d"
+    },
+    {
+     "at": "2026-12-05T20:52:31.082Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 34/50, decisions 0/100",
+     "inputFingerprint": "46d5a788a2e80b0a76b99e5e4c351240d1155a085d79098ed3c5467a5de443f4"
+    },
+    {
+     "at": "2026-12-05T22:28:53.677Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 34/50, decisions 0/100",
+     "inputFingerprint": "f8d60c6e1e28c58e09be321b287fa73ea5a61d720d2457c05c203e9c859ea260"
+    },
+    {
+     "at": "2026-12-06T16:44:42.066Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 36/50, decisions 0/100",
+     "inputFingerprint": "739b02d344e7f5cd8f5ab051ff442bcd21dff87d3d8515603a989520e742e078"
+    },
+    {
+     "at": "2026-12-06T20:52:36.485Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 36/50, decisions 0/100",
+     "inputFingerprint": "13e0716509742197f1f7c4b9d617ae7e547bb162d874139719f34e0da6a56c30"
+    },
+    {
+     "at": "2026-12-07T16:45:00.250Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 37/50, decisions 0/100",
+     "inputFingerprint": "6da617abee04c0b431b445bcaec35c148c70a43d2eb593fe83fd210c23c79028"
+    },
+    {
+     "at": "2026-12-07T23:53:03.490Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 37/50, decisions 0/100",
+     "inputFingerprint": "c7746ee88259a64871d3889e7e65c7f85a982ffa85493544e0db73269093cc1e"
+    },
+    {
+     "at": "2026-12-08T16:44:49.647Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 39/50, decisions 0/100",
+     "inputFingerprint": "ccbe30450609b3c788ec0fa0acefddb39e6816724464c8b507351c1b959b1491"
+    },
+    {
+     "at": "2026-12-08T20:52:44.715Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 39/50, decisions 0/100",
+     "inputFingerprint": "4e2d5975f807cd290a37f0619ede58f5a178e907d883c032401c64157c3da25e"
+    },
+    {
+     "at": "2026-12-08T23:53:26.908Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 39/50, decisions 0/100",
+     "inputFingerprint": "382a4ab2db3e74f684cc25fecac919501ff111040588ecc359d30153f364b146"
+    },
+    {
+     "at": "2026-12-09T16:44:57.598Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 41/50, decisions 0/100",
+     "inputFingerprint": "b33225016e74a51d21b83c7749248534ee78884f53da12afd5ac085285012115"
+    },
+    {
+     "at": "2026-12-10T20:52:37.851Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 41/50, decisions 0/100",
+     "inputFingerprint": "8590b4761384f96ae0c8e51fa4a509e00ce1b041ad364a4a780928767475c4fc"
+    },
+    {
+     "at": "2026-12-10T23:53:13.778Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 41/50, decisions 0/100",
+     "inputFingerprint": "faaf4a0e6a2a496319bc429dfc0ed03d6a8ac7ee980dc4b856ca9bea6993a920"
+    },
+    {
+     "at": "2026-12-11T11:38:51.155Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 43/50, decisions 0/100",
+     "inputFingerprint": "6778f4e48488b1c0154ddea5ee485e8468a2b116a9c25073d33db83184c6c6b9"
+    },
+    {
+     "at": "2026-12-11T23:53:06.547Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 43/50, decisions 0/100",
+     "inputFingerprint": "7f5cb5417d3d71720eb640ed06608be57d6ac47edd7a87c75f05a6584c550965"
+    },
+    {
+     "at": "2026-12-12T11:54:33.061Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 44/50, decisions 0/100",
+     "inputFingerprint": "f24fd2c7e2227853e5caf4bf24247d13c9b5cd1dfff0da66b03a82a7d08eef89"
+    }
+   ]
+  },
+  {
+   "id": "lab-sports-challengers-v2-uncertainty",
+   "domain": "sports",
+   "hypothesisKey": "sports:minutes-uncertainty-shrinkage",
+   "hypothesis": "Shrinking log-odds for volatile minutes and short history beats recalibration.",
+   "alsoCovers": [
+    "sports:short-history-shrinkage"
+   ],
+   "dataDependencies": [
+    "pinned ESPN box scores",
+    "props ledger (pre-lock predictions, graded results)"
+   ],
+   "frozen": {
+    "features": [],
+    "parameters": {}
+   },
+   "dataCutoff": "2026-11-14T00:00:00Z",
+   "codeFingerprint": "eee835a55f01aa22f3b7c25eea0b5c42138724a459ac31b6fe61397c1d8195d9",
+   "datasetFingerprints": [
+    {
+     "name": "player_box_2025.csv",
+     "sha256": "8e34c5b1b7629dda89483356b5ec40f76a0b534aa273a5ddd8d9ef23f3e0e4f7"
+    },
+    {
+     "name": "player_box_2026.csv",
+     "sha256": "7a4868da67ae7f6ebfba23389e04220be2e3f69d2e56a3942c02aa56f1becc89"
+    }
+   ],
+   "metrics": {
+    "primary": "brier",
+    "secondary": [
+     "logLoss",
+     "ece",
+     "decision hit rate"
+    ]
+   },
+   "sampleRequirements": {
+    "minObservations": 500,
+    "minDates": 14,
+    "minClusters": 50,
+    "minDecisions": 100
+   },
+   "baseline": "recal",
+   "costAssumptions": null,
+   "decisionRule": "Holm across the family; forward frozen predictions must meet 500 lines / 14 dates / 50 games; never automatic promotion.",
+   "status": "INSUFFICIENT_DATA",
+   "result": {
+    "evidence": "forward",
+    "disposition": "NO_CLEAR_EFFECT",
+    "observations": 1229,
+    "dates": 25,
+    "clusters": 44,
+    "reason": "v2 forward producer on real captured lines: 1229 admitted graded lines, 25 dates, 44 games (frozen artifact 5a61e9c9ccfe). No decision count or registered decision-rule review is supplied; nothing is promoted.",
+    "details": {
+     "specSha256": "eee835a55f01aa22f3b7c25eea0b5c42138724a459ac31b6fe61397c1d8195d9",
+     "artifactSha256": "5a61e9c9ccfec3b3b02595c53e2796fb86b00eb3d8a3316aabc99cb4bc4fedf6",
+     "forwardStartsAt": "2026-11-14T00:00:00Z",
+     "baseline": {
+      "n": 1229,
+      "brier": 0.2637970884903874,
+      "logLoss": 0.7737211080778852,
+      "variant": "recal"
+     },
+     "candidate": {
+      "n": 1229,
+      "brier": 0.26420312106609706,
+      "logLoss": 0.7746415235850139
+     },
+     "interval": null,
+     "progress": {
+      "lines": 1229,
+      "dates": 25,
+      "games": 44,
+      "pending": 0,
+      "voided": 41,
+      "preRegistration": 344,
+      "invalid": 0,
+      "missingInputs": 0
+     },
+     "producerStatus": "collecting",
+     "decisionCountSupplied": false
+    }
+   },
+   "disposition": "NO_CLEAR_EFFECT",
+   "source": "existing",
+   "registeredAt": "2026-11-13T21:00:00Z",
+   "history": [
+    {
+     "at": "2026-11-13T21:00:00Z",
+     "from": null,
+     "to": "RUNNING",
+     "reason": "seeded from the recorded result: NO_CLEAR_EFFECT: fold 1 -0.00027 (p 0.002), fold 2 +0.00015. Prospective scoring from 2026-11-14.",
+     "inputFingerprint": null
+    },
+    {
+     "at": "2026-12-03T18:46:19.937Z",
+     "from": "RUNNING",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 31/50, decisions 0/100",
+     "inputFingerprint": "ebabe89cb2496512f395911b8f75bc3dfc014ce52d3da51597fb302f2981b05d"
+    },
+    {
+     "at": "2026-12-03T20:14:56.290Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 31/50, decisions 0/100",
+     "inputFingerprint": "df72df7781180ee28a0ba4dd65d09145a0da8df24544ecc7d32837d1d1c2238c"
+    },
+    {
+     "at": "2026-12-03T23:53:17.189Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 31/50, decisions 0/100",
+     "inputFingerprint": "1b13b512fef680762bd8d9644f04cae9aa1cf39552ccfe21053674366b61fe1f"
+    },
+    {
+     "at": "2026-12-04T16:44:52.002Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 33/50, decisions 0/100",
+     "inputFingerprint": "115acde68fabfee41f352e56d983d5f30dbe48fcedae3db94a21051bb2370d96"
+    },
+    {
+     "at": "2026-12-04T20:52:44.339Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 33/50, decisions 0/100",
+     "inputFingerprint": "5ad2b4dd684fcd95d1550ef939ac240c00545154baefe83b3db502d5c4b1daf3"
+    },
+    {
+     "at": "2026-12-05T16:44:44.516Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 34/50, decisions 0/100",
+     "inputFingerprint": "b5b83dca0080967aa58f55f2fed5d4633698a4bae7cea2fabe8c862d9f5b24ee"
+    },
+    {
+     "at": "2026-12-05T20:52:31.082Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 34/50, decisions 0/100",
+     "inputFingerprint": "332b32cd3bf148adc3c67e6b63ba234ec5864bc3eeca9f73596a1521ff73bf1d"
+    },
+    {
+     "at": "2026-12-05T22:28:53.677Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 34/50, decisions 0/100",
+     "inputFingerprint": "cb3869ace2190e4e5ddc349e7ed909b3ddc327de9423163d8893dbef902d0400"
+    },
+    {
+     "at": "2026-12-06T16:44:42.066Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 36/50, decisions 0/100",
+     "inputFingerprint": "7f40746f5039394c1df210141838fff6f7ba4b35c9c365119f128cf5128f4a8f"
+    },
+    {
+     "at": "2026-12-06T20:52:36.485Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 36/50, decisions 0/100",
+     "inputFingerprint": "e92ebf70e42abb2c40d8696a0f86b4c71be23c71a51537c130544ebd01799b89"
+    },
+    {
+     "at": "2026-12-07T16:45:00.250Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 37/50, decisions 0/100",
+     "inputFingerprint": "4cb1fa89753107fe3de24abe328f8e37e4acdd1c9509a116920f5131cc6d9357"
+    },
+    {
+     "at": "2026-12-07T23:53:03.490Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 37/50, decisions 0/100",
+     "inputFingerprint": "de7c637ab29aa77ba640bc17ebe76ca9daa4bbe7e8d55af900bb6e07f220ba31"
+    },
+    {
+     "at": "2026-12-08T16:44:49.647Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 39/50, decisions 0/100",
+     "inputFingerprint": "a1c1be359fe6a28a3909c9b3da48544a41377bef995457bb57b2063d95f61a15"
+    },
+    {
+     "at": "2026-12-08T20:52:44.715Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 39/50, decisions 0/100",
+     "inputFingerprint": "58e5e121bedbf132c096e6858e0ada8b72e2c5b8cf1c4a64aef844cdc071b296"
+    },
+    {
+     "at": "2026-12-08T23:53:26.908Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 39/50, decisions 0/100",
+     "inputFingerprint": "c52233a4057222489464a1630b63906e0314fb03d526ef400a856841b09e4f9d"
+    },
+    {
+     "at": "2026-12-09T16:44:57.598Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 41/50, decisions 0/100",
+     "inputFingerprint": "52a30f6e9e31942b392beb09663b3a977ca4f86f09fe65fb4c2799c4488efaf6"
+    },
+    {
+     "at": "2026-12-10T20:52:37.851Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 41/50, decisions 0/100",
+     "inputFingerprint": "634cc8a371788f68888521949718044a630be7fbf660e86ebefbd8eb3ef33c8c"
+    },
+    {
+     "at": "2026-12-10T23:53:13.778Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 41/50, decisions 0/100",
+     "inputFingerprint": "1212c4853b690d2463d02e0c2d24d46f998246b08d144e309919fde5edcad56e"
+    },
+    {
+     "at": "2026-12-11T11:38:51.155Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 43/50, decisions 0/100",
+     "inputFingerprint": "9da03ac7e314f3396f6b15adcc7de3b76071ce759a4802eddf161b9feabec1b0"
+    },
+    {
+     "at": "2026-12-11T23:53:06.547Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 43/50, decisions 0/100",
+     "inputFingerprint": "808a96119a90194cf91db4da07510469be15a178376c7e9cc3f226fe4a5308b9"
+    },
+    {
+     "at": "2026-12-12T11:54:33.061Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 44/50, decisions 0/100",
+     "inputFingerprint": "c1cfe0860f9eb46ae8e641217dc24e8eb1d72b0501bde34c41f8a6ce9c4fb1ca"
+    }
+   ]
+  },
+  {
+   "id": "lab-sports-challengers-v2-line-gap",
+   "domain": "sports",
+   "hypothesisKey": "sports:line-gap-shrinkage-learned",
+   "hypothesis": "A learned shrink by model-vs-line gap beats recalibration.",
+   "dataDependencies": [
+    "pinned ESPN box scores",
+    "props ledger (pre-lock predictions, graded results)"
+   ],
+   "frozen": {
+    "features": [],
+    "parameters": {}
+   },
+   "dataCutoff": "2026-11-14T00:00:00Z",
+   "codeFingerprint": "eee835a55f01aa22f3b7c25eea0b5c42138724a459ac31b6fe61397c1d8195d9",
+   "datasetFingerprints": [
+    {
+     "name": "player_box_2025.csv",
+     "sha256": "8e34c5b1b7629dda89483356b5ec40f76a0b534aa273a5ddd8d9ef23f3e0e4f7"
+    },
+    {
+     "name": "player_box_2026.csv",
+     "sha256": "7a4868da67ae7f6ebfba23389e04220be2e3f69d2e56a3942c02aa56f1becc89"
+    }
+   ],
+   "metrics": {
+    "primary": "brier",
+    "secondary": [
+     "logLoss",
+     "ece",
+     "decision hit rate"
+    ]
+   },
+   "sampleRequirements": {
+    "minObservations": 500,
+    "minDates": 14,
+    "minClusters": 50,
+    "minDecisions": 100
+   },
+   "baseline": "recal",
+   "costAssumptions": null,
+   "decisionRule": "Holm across the family; forward frozen predictions must meet 500 lines / 14 dates / 50 games; never automatic promotion.",
+   "status": "INSUFFICIENT_DATA",
+   "result": {
+    "evidence": "forward",
+    "disposition": "NO_CLEAR_EFFECT",
+    "observations": 1229,
+    "dates": 25,
+    "clusters": 44,
+    "reason": "v2 forward producer on real captured lines: 1229 admitted graded lines, 25 dates, 44 games (frozen artifact 5a61e9c9ccfe). No decision count or registered decision-rule review is supplied; nothing is promoted.",
+    "details": {
+     "specSha256": "eee835a55f01aa22f3b7c25eea0b5c42138724a459ac31b6fe61397c1d8195d9",
+     "artifactSha256": "5a61e9c9ccfec3b3b02595c53e2796fb86b00eb3d8a3316aabc99cb4bc4fedf6",
+     "forwardStartsAt": "2026-11-14T00:00:00Z",
+     "baseline": {
+      "n": 1229,
+      "brier": 0.2637970884903874,
+      "logLoss": 0.7737211080778852,
+      "variant": "recal"
+     },
+     "candidate": {
+      "n": 1229,
+      "brier": 0.26471975204640397,
+      "logLoss": 0.7758056111510571
+     },
+     "interval": null,
+     "progress": {
+      "lines": 1229,
+      "dates": 25,
+      "games": 44,
+      "pending": 0,
+      "voided": 41,
+      "preRegistration": 344,
+      "invalid": 0,
+      "missingInputs": 0
+     },
+     "producerStatus": "collecting",
+     "decisionCountSupplied": false
+    }
+   },
+   "disposition": "NO_CLEAR_EFFECT",
+   "source": "existing",
+   "registeredAt": "2026-11-13T21:00:00Z",
+   "history": [
+    {
+     "at": "2026-11-13T21:00:00Z",
+     "from": null,
+     "to": "RUNNING",
+     "reason": "seeded from the recorded result: NO_CLEAR_EFFECT: fold 1 -0.00044 (p 0.003), fold 2 -0.00027 (CI -0.00075..+0.00021, p 0.52). Prospective scoring from 2026-11-14.",
+     "inputFingerprint": null
+    },
+    {
+     "at": "2026-12-03T18:46:19.937Z",
+     "from": "RUNNING",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 31/50, decisions 0/100",
+     "inputFingerprint": "de6d9d79cceb03150b4943d53672b6d6aa69d70e8f39a12d53e9e2080ae6b301"
+    },
+    {
+     "at": "2026-12-03T20:14:56.290Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 31/50, decisions 0/100",
+     "inputFingerprint": "8251adf354c5228a151f1c9fd6a6f74a5130c457e5942047ee603d21006a11c8"
+    },
+    {
+     "at": "2026-12-03T23:53:17.189Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 31/50, decisions 0/100",
+     "inputFingerprint": "b5fef1906141d90a20c017998dd7f2843787c34a67359a445e36cc27ad87765c"
+    },
+    {
+     "at": "2026-12-04T16:44:52.002Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 33/50, decisions 0/100",
+     "inputFingerprint": "f8ecc9afa2e2ebdb95172db2ca88b72ebff1a66fd484a0ed975eeef9370cd978"
+    },
+    {
+     "at": "2026-12-04T20:52:44.339Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 33/50, decisions 0/100",
+     "inputFingerprint": "91e526ace6daa1825207559e31fdb05fcff7ee759677dc1ca63a82be5f24ae41"
+    },
+    {
+     "at": "2026-12-05T16:44:44.516Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 34/50, decisions 0/100",
+     "inputFingerprint": "f48c2821b15a8acdf243df9f81ce07e14a9fad14b15f2be987a5dd98cc14c35c"
+    },
+    {
+     "at": "2026-12-05T20:52:31.082Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 34/50, decisions 0/100",
+     "inputFingerprint": "5ff41ef1e297e0eadd3f56bb03ffaa7a89a6443142c92dfd2ce73b9ebcc8ff53"
+    },
+    {
+     "at": "2026-12-05T22:28:53.677Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 34/50, decisions 0/100",
+     "inputFingerprint": "4239c9886f0393b5b25c62ba2aa64948b5e4f3c9ca08accddeeb8cbd46c981ce"
+    },
+    {
+     "at": "2026-12-06T16:44:42.066Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 36/50, decisions 0/100",
+     "inputFingerprint": "d4cb682797a5d42f49a172d24e737529999f39a3ceb583a9b391619da54f5d7c"
+    },
+    {
+     "at": "2026-12-06T20:52:36.485Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 36/50, decisions 0/100",
+     "inputFingerprint": "a47458712a8e973d6de6e39efc7080edc2b6ba29115a44760764a4a956aef257"
+    },
+    {
+     "at": "2026-12-07T16:45:00.250Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 37/50, decisions 0/100",
+     "inputFingerprint": "d14818a76a356d6393cb2c801be984133dc17ea8d4f1070017efeb760130a3a6"
+    },
+    {
+     "at": "2026-12-07T23:53:03.490Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 37/50, decisions 0/100",
+     "inputFingerprint": "1456b57cc63f89c9187660a1a2ef719132c6384191ef802993cd67e85c24ec91"
+    },
+    {
+     "at": "2026-12-08T16:44:49.647Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 39/50, decisions 0/100",
+     "inputFingerprint": "c1802b909ff5b608d106a77fbc812e55c888e53ed04b571696382a080ebdff91"
+    },
+    {
+     "at": "2026-12-08T20:52:44.715Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 39/50, decisions 0/100",
+     "inputFingerprint": "f19cd74b83b2f4b7ebe19562ac6428a6a51c0baac0bf5bc27ece970ab3a83e9f"
+    },
+    {
+     "at": "2026-12-08T23:53:26.908Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 39/50, decisions 0/100",
+     "inputFingerprint": "448cebbba3d2a16057aee49b9766089ceaf6174419a8b7211ecaae201fbf4c79"
+    },
+    {
+     "at": "2026-12-09T16:44:57.598Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 41/50, decisions 0/100",
+     "inputFingerprint": "615757087d53e1cecef18e0bc2706b1572f36f538bab5f209c45b6ac390800aa"
+    },
+    {
+     "at": "2026-12-10T20:52:37.851Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 41/50, decisions 0/100",
+     "inputFingerprint": "603bb7c6ccb760d5c4e3b848feafc959cadea1d51a3ce7bd7014eea140c4974a"
+    },
+    {
+     "at": "2026-12-10T23:53:13.778Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 41/50, decisions 0/100",
+     "inputFingerprint": "3bf3d2aa6c05f21aa52546adbf781dbf4476ed027ebdcee54a460e9103f463c7"
+    },
+    {
+     "at": "2026-12-11T11:38:51.155Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 43/50, decisions 0/100",
+     "inputFingerprint": "320b2a0634715a7f1d36b658e3910fbf252e55d6ef5c5ec5e931ded0ac10fcfc"
+    },
+    {
+     "at": "2026-12-11T23:53:06.547Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 43/50, decisions 0/100",
+     "inputFingerprint": "2225504d86b51c4b1b5a4f8146b6f4156940bad906db92e344d7222cb4b3ecd9"
+    },
+    {
+     "at": "2026-12-12T11:54:33.061Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 44/50, decisions 0/100",
+     "inputFingerprint": "0e1bd34b351799968effc51ee377d8cb6eae14568ce30fc11509e36fd952328b"
+    }
+   ]
+  },
+  {
+   "id": "lab-sports-challengers-v2-all-new",
+   "domain": "sports",
+   "hypothesisKey": "sports:combined-new-adjustments",
+   "hypothesis": "All three v2 adjustments together beat recalibration.",
+   "dataDependencies": [
+    "pinned ESPN box scores",
+    "props ledger (pre-lock predictions, graded results)"
+   ],
+   "frozen": {
+    "features": [],
+    "parameters": {}
+   },
+   "dataCutoff": "2026-11-14T00:00:00Z",
+   "codeFingerprint": "eee835a55f01aa22f3b7c25eea0b5c42138724a459ac31b6fe61397c1d8195d9",
+   "datasetFingerprints": [
+    {
+     "name": "player_box_2025.csv",
+     "sha256": "8e34c5b1b7629dda89483356b5ec40f76a0b534aa273a5ddd8d9ef23f3e0e4f7"
+    },
+    {
+     "name": "player_box_2026.csv",
+     "sha256": "7a4868da67ae7f6ebfba23389e04220be2e3f69d2e56a3942c02aa56f1becc89"
+    }
+   ],
+   "metrics": {
+    "primary": "brier",
+    "secondary": [
+     "logLoss",
+     "ece",
+     "decision hit rate"
+    ]
+   },
+   "sampleRequirements": {
+    "minObservations": 500,
+    "minDates": 14,
+    "minClusters": 50,
+    "minDecisions": 100
+   },
+   "baseline": "recal",
+   "costAssumptions": null,
+   "decisionRule": "Holm across the family; forward frozen predictions must meet 500 lines / 14 dates / 50 games; never automatic promotion.",
+   "status": "INSUFFICIENT_DATA",
+   "result": {
+    "evidence": "forward",
+    "disposition": "NO_CLEAR_EFFECT",
+    "observations": 1229,
+    "dates": 25,
+    "clusters": 44,
+    "reason": "v2 forward producer on real captured lines: 1229 admitted graded lines, 25 dates, 44 games (frozen artifact 5a61e9c9ccfe). No decision count or registered decision-rule review is supplied; nothing is promoted.",
+    "details": {
+     "specSha256": "eee835a55f01aa22f3b7c25eea0b5c42138724a459ac31b6fe61397c1d8195d9",
+     "artifactSha256": "5a61e9c9ccfec3b3b02595c53e2796fb86b00eb3d8a3316aabc99cb4bc4fedf6",
+     "forwardStartsAt": "2026-11-14T00:00:00Z",
+     "baseline": {
+      "n": 1229,
+      "brier": 0.2637970884903874,
+      "logLoss": 0.7737211080778852,
+      "variant": "recal"
+     },
+     "candidate": {
+      "n": 1229,
+      "brier": 0.26466484335066964,
+      "logLoss": 0.7756516518163353
+     },
+     "interval": null,
+     "progress": {
+      "lines": 1229,
+      "dates": 25,
+      "games": 44,
+      "pending": 0,
+      "voided": 41,
+      "preRegistration": 344,
+      "invalid": 0,
+      "missingInputs": 0
+     },
+     "producerStatus": "collecting",
+     "decisionCountSupplied": false
+    }
+   },
+   "disposition": "NO_CLEAR_EFFECT",
+   "source": "existing",
+   "registeredAt": "2026-11-13T21:00:00Z",
+   "history": [
+    {
+     "at": "2026-11-13T21:00:00Z",
+     "from": null,
+     "to": "RUNNING",
+     "reason": "seeded from the recorded result: NO_CLEAR_EFFECT: fold 1 -0.00051 (p 0.003), fold 2 -0.00009. Prospective scoring from 2026-11-14.",
+     "inputFingerprint": null
+    },
+    {
+     "at": "2026-12-03T18:46:19.937Z",
+     "from": "RUNNING",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 31/50, decisions 0/100",
+     "inputFingerprint": "af398e2c7f825159e864cdefd1ace7c3e1f04b5b0b49ef0caf1ced48d0a211df"
+    },
+    {
+     "at": "2026-12-03T20:14:56.290Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 31/50, decisions 0/100",
+     "inputFingerprint": "6d049fe548926b2c897d2eee5f0031398726077058f135fc359f262572d355a6"
+    },
+    {
+     "at": "2026-12-03T23:53:17.189Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 31/50, decisions 0/100",
+     "inputFingerprint": "5a198b02400c7a4fef18b850e6d961dfdd434ce7301e86e87c6844079ca402cb"
+    },
+    {
+     "at": "2026-12-04T16:44:52.002Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 33/50, decisions 0/100",
+     "inputFingerprint": "9433b0a7d6da3e8088fb07fca5285b03d4acb4a01c47a5a47605698ffd3ed3ef"
+    },
+    {
+     "at": "2026-12-04T20:52:44.339Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 33/50, decisions 0/100",
+     "inputFingerprint": "a17e495cc57793db5428d30072895bf45e6226927ff6baefe0411bd5c76abc73"
+    },
+    {
+     "at": "2026-12-05T16:44:44.516Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 34/50, decisions 0/100",
+     "inputFingerprint": "8e26115be074dd2477bbadd3017b2df64d6b4dffa6b2b6c0200f1f1701b7b11e"
+    },
+    {
+     "at": "2026-12-05T20:52:31.082Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 34/50, decisions 0/100",
+     "inputFingerprint": "7960f9efcbdf1ebd40483d805452063383f177c009cbd8f40a2b492d77289637"
+    },
+    {
+     "at": "2026-12-05T22:28:53.677Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 34/50, decisions 0/100",
+     "inputFingerprint": "2dc32c0a13848e828ff73b5172d63b0bca11b758fdea3041ed069441a2e6eec9"
+    },
+    {
+     "at": "2026-12-06T16:44:42.066Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 36/50, decisions 0/100",
+     "inputFingerprint": "083923510d28d2ef0a8917626f652f8ed30d9f765d4c8a3005435fb4a65f97a5"
+    },
+    {
+     "at": "2026-12-06T20:52:36.485Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 36/50, decisions 0/100",
+     "inputFingerprint": "2330f990b0c20ad60f7c8ca115d5f5a8dd9d647983f9a7fdcac9598ff5760885"
+    },
+    {
+     "at": "2026-12-07T16:45:00.250Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 37/50, decisions 0/100",
+     "inputFingerprint": "0d3330d2f67dbe484636cbb1c3447ac48d7296e6776ac5ec9c12d250026e43fb"
+    },
+    {
+     "at": "2026-12-07T23:53:03.490Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 37/50, decisions 0/100",
+     "inputFingerprint": "f50538093979f436089a0dd79eac4fba677a1bb6ed83854be8ea679f3abf34f5"
+    },
+    {
+     "at": "2026-12-08T16:44:49.647Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 39/50, decisions 0/100",
+     "inputFingerprint": "b2ce6c9cca475bc25fecfcfe182188aea039cb6d8c3aa0bb2e24ca6a7e4e102d"
+    },
+    {
+     "at": "2026-12-08T20:52:44.715Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 39/50, decisions 0/100",
+     "inputFingerprint": "b1db4ab49c2a0d10e1ad534530ee24fdbbc78542a1b3e2c9857dd3af2acfe60e"
+    },
+    {
+     "at": "2026-12-08T23:53:26.908Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 39/50, decisions 0/100",
+     "inputFingerprint": "30ef82ef14eee4fad6c75c1491fb2ce890752310900846117a1e0b401a91b7e1"
+    },
+    {
+     "at": "2026-12-09T16:44:57.598Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 41/50, decisions 0/100",
+     "inputFingerprint": "902c4fccd54955607d1c55fc4456b928e72264b46d8d3f49c0ae24cda56c93c3"
+    },
+    {
+     "at": "2026-12-10T20:52:37.851Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 41/50, decisions 0/100",
+     "inputFingerprint": "448deef5be8987e15372573b7c68fae172f0e53b9d204137d55d32312c487239"
+    },
+    {
+     "at": "2026-12-10T23:53:13.778Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 41/50, decisions 0/100",
+     "inputFingerprint": "f3a3f6b0027dee08f2a3e94cb0a6247e03a92e8f2088cd728ebe4e6349cf65a3"
+    },
+    {
+     "at": "2026-12-11T11:38:51.155Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 43/50, decisions 0/100",
+     "inputFingerprint": "ad2166cdd8a428f780b4f763030fa84d797f134186f42afb2a24517f4241ee5c"
+    },
+    {
+     "at": "2026-12-11T23:53:06.547Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 43/50, decisions 0/100",
+     "inputFingerprint": "e6b9d37d3e50e227bc0174fda68f4aacaba2e503035a20abc236cf31b471b166"
+    },
+    {
+     "at": "2026-12-12T11:54:33.061Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 44/50, decisions 0/100",
+     "inputFingerprint": "78f44b8d7ee34014f1e635720564600fff6d4009ad0295ff4514fe51f2b04764"
+    }
+   ]
+  },
+  {
+   "id": "lab-sports-injury-rotation",
+   "domain": "sports",
+   "hypothesisKey": "sports:injury-rotation-availability",
+   "hypothesis": "Official pre-lock availability/rotation information improves minutes projections.",
+   "dataDependencies": [
+    "official injury report (not connected)"
+   ],
+   "frozen": {
+    "features": [],
+    "parameters": {}
+   },
+   "dataCutoff": "2026-11-13T00:00:00Z",
+   "codeFingerprint": "none",
+   "datasetFingerprints": [],
+   "metrics": {
+    "primary": "brier",
+    "secondary": [
+     "logLoss",
+     "ece",
+     "decision hit rate"
+    ]
+   },
+   "sampleRequirements": {
+    "minObservations": 500,
+    "minDates": 14,
+    "minClusters": 50,
+    "minDecisions": 100
+   },
+   "baseline": "props-nb-minutes-rate-v1",
+   "costAssumptions": null,
+   "decisionRule": "Holm across the family; forward frozen predictions must meet 500 lines / 14 dates / 50 games; never automatic promotion.",
+   "status": "INSUFFICIENT_DATA",
+   "result": null,
+   "disposition": "Blocked: no licensed, timestamped pre-lock injury/rotation feed is collected (see research intake source register).",
+   "source": "existing",
+   "registeredAt": "2026-11-13T21:00:00Z",
+   "history": [
+    {
+     "at": "2026-11-13T21:00:00Z",
+     "from": null,
+     "to": "INSUFFICIENT_DATA",
+     "reason": "seeded from the recorded result: Blocked: no licensed, timestamped pre-lock injury/rotation feed is collected (see research intake source register).",
+     "inputFingerprint": null
+    }
+   ]
+  },
+  {
+   "id": "daily-oc-losers5-v1",
+   "domain": "stocks",
+   "hypothesisKey": "stocks:daily-open-close-losers",
+   "hypothesis": "See config/research/registry.json and its results document.",
+   "dataDependencies": [
+    "Alpaca daily bars"
+   ],
+   "frozen": {
+    "features": [],
+    "parameters": {}
+   },
+   "dataCutoff": "2026-11-10T00:00:00Z",
+   "codeFingerprint": "config/research/registry.json",
+   "datasetFingerprints": [],
+   "metrics": {
+    "primary": "weekly excess return vs base",
+    "secondary": [
+     "holdout CAGR",
+     "Sharpe",
+     "max drawdown",
+     "exposure-matched SPY"
+    ]
+   },
+   "sampleRequirements": {
+    "minObservations": 26,
+    "minWeeks": 26
+   },
+   "baseline": "SPY / exposure-matched SPY",
+   "costAssumptions": "10 bps per side",
+   "decisionRule": "Pre-registered gate in its plan document",
+   "status": "REJECTED",
+   "result": null,
+   "disposition": "Rejected 2026-11-09: none qualifies after costs.",
+   "source": "existing",
+   "registeredAt": "2026-11-13T21:00:00Z",
+   "history": [
+    {
+     "at": "2026-11-13T21:00:00Z",
+     "from": null,
+     "to": "REJECTED",
+     "reason": "seeded from the recorded result: Rejected 2026-11-09: none qualifies after costs.",
+     "inputFingerprint": null
+    }
+   ]
+  },
+  {
+   "id": "momentum-quality-paper-v1",
+   "domain": "stocks",
+   "hypothesisKey": "stocks:momentum-quality-public-method",
+   "hypothesis": "See config/research/registry.json and its results document.",
+   "dataDependencies": [
+    "Alpaca daily bars"
+   ],
+   "frozen": {
+    "features": [],
+    "parameters": {}
+   },
+   "dataCutoff": "2026-11-10T00:00:00Z",
+   "codeFingerprint": "config/research/registry.json",
+   "datasetFingerprints": [],
+   "metrics": {
+    "primary": "weekly excess return vs base",
+    "secondary": [
+     "holdout CAGR",
+     "Sharpe",
+     "max drawdown",
+     "exposure-matched SPY"
+    ]
+   },
+   "sampleRequirements": {
+    "minObservations": 26,
+    "minWeeks": 26
+   },
+   "baseline": "SPY / exposure-matched SPY",
+   "costAssumptions": "10 bps per side",
+   "decisionRule": "Pre-registered gate in its plan document",
+   "status": "REJECTED",
+   "result": null,
+   "disposition": "FAILS gate: drawdown > 35%, Sharpe below SPY.",
+   "source": "existing",
+   "registeredAt": "2026-11-13T21:00:00Z",
+   "history": [
+    {
+     "at": "2026-11-13T21:00:00Z",
+     "from": null,
+     "to": "REJECTED",
+     "reason": "seeded from the recorded result: FAILS gate: drawdown > 35%, Sharpe below SPY.",
+     "inputFingerprint": null
+    }
+   ]
+  },
+  {
+   "id": "berkshire-13f-top5-paper-v1",
+   "domain": "stocks",
+   "hypothesisKey": "stocks:delayed-13f-follower",
+   "hypothesis": "See config/research/registry.json and its results document.",
+   "dataDependencies": [
+    "Alpaca daily bars"
+   ],
+   "frozen": {
+    "features": [],
+    "parameters": {}
+   },
+   "dataCutoff": "2026-11-10T00:00:00Z",
+   "codeFingerprint": "config/research/registry.json",
+   "datasetFingerprints": [],
+   "metrics": {
+    "primary": "weekly excess return vs base",
+    "secondary": [
+     "holdout CAGR",
+     "Sharpe",
+     "max drawdown",
+     "exposure-matched SPY"
+    ]
+   },
+   "sampleRequirements": {
+    "minObservations": 26,
+    "minWeeks": 26
+   },
+   "baseline": "SPY / exposure-matched SPY",
+   "costAssumptions": "10 bps per side",
+   "decisionRule": "Pre-registered gate in its plan document",
+   "status": "REJECTED",
+   "result": null,
+   "disposition": "FAILS gate with the 45-day filing lag modelled.",
+   "source": "existing",
+   "registeredAt": "2026-11-13T21:00:00Z",
+   "history": [
+    {
+     "at": "2026-11-13T21:00:00Z",
+     "from": null,
+     "to": "REJECTED",
+     "reason": "seeded from the recorded result: FAILS gate with the 45-day filing lag modelled.",
+     "inputFingerprint": null
+    }
+   ]
+  },
+  {
+   "id": "daily-reversal5-v1",
+   "domain": "stocks",
+   "hypothesisKey": "stocks:daily-short-term-reversal",
+   "hypothesis": "See config/research/registry.json and its results document.",
+   "dataDependencies": [
+    "Alpaca daily bars"
+   ],
+   "frozen": {
+    "features": [],
+    "parameters": {}
+   },
+   "dataCutoff": "2026-11-10T00:00:00Z",
+   "codeFingerprint": "config/research/registry.json",
+   "datasetFingerprints": [],
+   "metrics": {
+    "primary": "weekly excess return vs base",
+    "secondary": [
+     "holdout CAGR",
+     "Sharpe",
+     "max drawdown",
+     "exposure-matched SPY"
+    ]
+   },
+   "sampleRequirements": {
+    "minObservations": 26,
+    "minWeeks": 26
+   },
+   "baseline": "SPY / exposure-matched SPY",
+   "costAssumptions": "10 bps per side",
+   "decisionRule": "Pre-registered gate in its plan document",
+   "status": "REJECTED",
+   "result": null,
+   "disposition": "FAILS 8 of 9 gates after costs (turnover ~224x/yr).",
+   "source": "existing",
+   "registeredAt": "2026-11-13T21:00:00Z",
+   "history": [
+    {
+     "at": "2026-11-13T21:00:00Z",
+     "from": null,
+     "to": "REJECTED",
+     "reason": "seeded from the recorded result: FAILS 8 of 9 gates after costs (turnover ~224x/yr).",
+     "inputFingerprint": null
+    }
+   ]
+  },
+  {
+   "id": "daily-momentum5d-v1",
+   "domain": "stocks",
+   "hypothesisKey": "stocks:daily-short-term-momentum",
+   "hypothesis": "See config/research/registry.json and its results document.",
+   "dataDependencies": [
+    "Alpaca daily bars"
+   ],
+   "frozen": {
+    "features": [],
+    "parameters": {}
+   },
+   "dataCutoff": "2026-11-10T00:00:00Z",
+   "codeFingerprint": "config/research/registry.json",
+   "datasetFingerprints": [],
+   "metrics": {
+    "primary": "weekly excess return vs base",
+    "secondary": [
+     "holdout CAGR",
+     "Sharpe",
+     "max drawdown",
+     "exposure-matched SPY"
+    ]
+   },
+   "sampleRequirements": {
+    "minObservations": 26,
+    "minWeeks": 26
+   },
+   "baseline": "SPY / exposure-matched SPY",
+   "costAssumptions": "10 bps per side",
+   "decisionRule": "Pre-registered gate in its plan document",
+   "status": "REJECTED",
+   "result": null,
+   "disposition": "FAILS 8 of 9 gates after costs.",
+   "source": "existing",
+   "registeredAt": "2026-11-13T21:00:00Z",
+   "history": [
+    {
+     "at": "2026-11-13T21:00:00Z",
+     "from": null,
+     "to": "REJECTED",
+     "reason": "seeded from the recorded result: FAILS 8 of 9 gates after costs.",
+     "inputFingerprint": null
+    }
+   ]
+  },
+  {
+   "id": "daily-spy-trend50-v1",
+   "domain": "stocks",
+   "hypothesisKey": "stocks:daily-spy-trend-filter",
+   "hypothesis": "See config/research/registry.json and its results document.",
+   "dataDependencies": [
+    "Alpaca daily bars"
+   ],
+   "frozen": {
+    "features": [],
+    "parameters": {}
+   },
+   "dataCutoff": "2026-11-10T00:00:00Z",
+   "codeFingerprint": "config/research/registry.json",
+   "datasetFingerprints": [],
+   "metrics": {
+    "primary": "weekly excess return vs base",
+    "secondary": [
+     "holdout CAGR",
+     "Sharpe",
+     "max drawdown",
+     "exposure-matched SPY"
+    ]
+   },
+   "sampleRequirements": {
+    "minObservations": 26,
+    "minWeeks": 26
+   },
+   "baseline": "SPY / exposure-matched SPY",
+   "costAssumptions": "10 bps per side",
+   "decisionRule": "Pre-registered gate in its plan document",
+   "status": "REJECTED",
+   "result": null,
+   "disposition": "FAILS: below exposure-matched SPY.",
+   "source": "existing",
+   "registeredAt": "2026-11-13T21:00:00Z",
+   "history": [
+    {
+     "at": "2026-11-13T21:00:00Z",
+     "from": null,
+     "to": "REJECTED",
+     "reason": "seeded from the recorded result: FAILS: below exposure-matched SPY.",
+     "inputFingerprint": null
+    }
+   ]
+  },
+  {
+   "id": "spy-tom-v1",
+   "domain": "stocks",
+   "hypothesisKey": "stocks:turn-of-month",
+   "hypothesis": "See config/research/registry.json and its results document.",
+   "dataDependencies": [
+    "Alpaca daily bars"
+   ],
+   "frozen": {
+    "features": [],
+    "parameters": {}
+   },
+   "dataCutoff": "2026-11-10T00:00:00Z",
+   "codeFingerprint": "config/research/registry.json",
+   "datasetFingerprints": [],
+   "metrics": {
+    "primary": "weekly excess return vs base",
+    "secondary": [
+     "holdout CAGR",
+     "Sharpe",
+     "max drawdown",
+     "exposure-matched SPY"
+    ]
+   },
+   "sampleRequirements": {
+    "minObservations": 26,
+    "minWeeks": 26
+   },
+   "baseline": "SPY / exposure-matched SPY",
+   "costAssumptions": "10 bps per side",
+   "decisionRule": "Pre-registered gate in its plan document",
+   "status": "REJECTED",
+   "result": null,
+   "disposition": "FAILS: below exposure-matched SPY.",
+   "source": "existing",
+   "registeredAt": "2026-11-13T21:00:00Z",
+   "history": [
+    {
+     "at": "2026-11-13T21:00:00Z",
+     "from": null,
+     "to": "REJECTED",
+     "reason": "seeded from the recorded result: FAILS: below exposure-matched SPY.",
+     "inputFingerprint": null
+    }
+   ]
+  },
+  {
+   "id": "qmom-disclosure-follower-v1",
+   "domain": "stocks",
+   "hypothesisKey": "stocks:disclosed-holdings-follower",
+   "hypothesis": "Following QMOM published holdings beats SPY after the disclosure delay.",
+   "dataDependencies": [
+    "qmom-holdings"
+   ],
+   "frozen": {
+    "features": [],
+    "parameters": {}
+   },
+   "dataCutoff": "2026-11-10T00:00:00Z",
+   "codeFingerprint": "config/research/registry.json",
+   "datasetFingerprints": [],
+   "metrics": {
+    "primary": "weekly excess return vs base",
+    "secondary": [
+     "holdout CAGR",
+     "Sharpe",
+     "max drawdown",
+     "exposure-matched SPY"
+    ]
+   },
+   "sampleRequirements": {
+    "minObservations": 26,
+    "minWeeks": 26
+   },
+   "baseline": "SPY",
+   "costAssumptions": "10 bps per side",
+   "decisionRule": "Registered forward gate",
+   "status": "INSUFFICIENT_DATA",
+   "result": {
+    "evidence": "forward",
+    "disposition": "NO_CLEAR_EFFECT",
+    "observations": 0,
+    "reason": "QMOM research: 23 forward sessions recorded. Graded weeks are not supplied; no weekly observations are credited toward the registered 26-week gate. Sessions are not weeks. Recorded research return -3.57%; status INSUFFICIENT FORWARD SAMPLE. No strategy is activated."
+   },
+   "disposition": "NO_CLEAR_EFFECT",
+   "source": "existing",
+   "registeredAt": "2026-11-13T21:00:00Z",
+   "history": [
+    {
+     "at": "2026-11-13T21:00:00Z",
+     "from": null,
+     "to": "INSUFFICIENT_DATA",
+     "reason": "seeded from the recorded result: Forward only (no reliable historical holdings); 2 sessions recorded.",
+     "inputFingerprint": null
+    },
+    {
+     "at": "2026-11-27T04:38:30.102Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 0/26, weeks 0/26",
+     "inputFingerprint": "aadd2cf7588e7850e94a3217b4ec19d09846e984a11d6f07607c534f505accbf"
+    },
+    {
+     "at": "2026-11-28T06:14:41.744Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 0/26, weeks 0/26",
+     "inputFingerprint": "4af773e331312a61f7396b5cd0c3d9991d490e48e35a03646194c341140d648b"
+    },
+    {
+     "at": "2026-12-01T05:53:04.526Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 0/26, weeks 0/26",
+     "inputFingerprint": "90dc7dc3efd02103dd5634f4cb1efd68923f3e26deba9010c4dd4993082787a7"
+    },
+    {
+     "at": "2026-12-02T07:02:39.605Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 0/26, weeks 0/26",
+     "inputFingerprint": "4329ae29a6f573b73b04c9270c9bc608c643e2d847fe8307455223416ed5c796"
+    },
+    {
+     "at": "2026-12-03T10:34:28.547Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 0/26, weeks 0/26",
+     "inputFingerprint": "5bd15a6cbb03fda105c41abe10ae5a1eccb63a4e2e9c2d069ebb4eb622dad841"
+    },
+    {
+     "at": "2026-12-04T04:21:10.222Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 0/26, weeks 0/26",
+     "inputFingerprint": "862106404b8ff25c71c4e33c5dcb069618f3983ae3f65e2fa83c1221d814218b"
+    },
+    {
+     "at": "2026-12-05T07:32:56.238Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 0/26, weeks 0/26",
+     "inputFingerprint": "6fad2077cc8dc5cbd55efdcee1722ad990e323bb95b937eaebc032403f12a074"
+    },
+    {
+     "at": "2026-12-08T05:47:40.626Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 0/26, weeks 0/26",
+     "inputFingerprint": "4dfbcca812736258e2bd608f95489d969b91a3447404700454e6813085634dd1"
+    },
+    {
+     "at": "2026-12-09T06:42:24.306Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 0/26, weeks 0/26",
+     "inputFingerprint": "6d10715d7203808eb0a20b91603108aaa29b6e40e1d244e3981d3f32fbe1221e"
+    },
+    {
+     "at": "2026-12-10T05:48:02.154Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 0/26, weeks 0/26",
+     "inputFingerprint": "88d10ae7d3a6d6fa2afaf24e3edf4d1c7de55e9072c63693b083134ac19991d0"
+    },
+    {
+     "at": "2026-12-11T07:40:04.072Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 0/26, weeks 0/26",
+     "inputFingerprint": "89fc9c0a39b372a26009781a1771b5594d383d2c6bcba26cdf9e0c41599c1869"
+    },
+    {
+     "at": "2026-12-12T07:46:03.899Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 0/26, weeks 0/26",
+     "inputFingerprint": "f971d59ab5e4719ca2e58d11adef69bd87c5dbdf3cfdda63f9dfaa3619711a16"
+    }
+   ]
+  },
+  {
+   "id": "lab-stock-psychology-v1",
+   "domain": "stocks",
+   "hypothesisKey": "stocks:behavioural-overlays",
+   "hypothesis": "Attention, volatility-shock, overreaction and regime overlays improve the weekly strategy.",
+   "dataDependencies": [
+    "Alpaca daily bars"
+   ],
+   "frozen": {
+    "features": [],
+    "parameters": {}
+   },
+   "dataCutoff": "2026-11-12T00:00:00Z",
+   "codeFingerprint": "53dbe9a0937a41336e0faad34541f1898a99602e",
+   "datasetFingerprints": [],
+   "metrics": {
+    "primary": "weekly excess return vs base",
+    "secondary": [
+     "holdout CAGR",
+     "Sharpe",
+     "max drawdown",
+     "exposure-matched SPY"
+    ]
+   },
+   "sampleRequirements": {
+    "minObservations": 26,
+    "minWeeks": 26
+   },
+   "baseline": "stock-v2-weekly-1",
+   "costAssumptions": "10 and 25 bps per side",
+   "decisionRule": "Holm across 9; layer helps only if addition and removal both favour it",
+   "status": "INSUFFICIENT_DATA",
+   "result": {
+    "evidence": "forward",
+    "disposition": "NO_CLEAR_EFFECT",
+    "observations": 2,
+    "weeks": 2,
+    "reason": "2/26 graded forward weeks (frozen before each open). Per variant: base 2 wk -0.73%; base+attention_spike 2 wk -0.73%; base+market_regime 3 wk -1.91%; base+short_term_overreaction 2 wk -0.73%; base+volatility_shock 2 wk -0.73%; combined 3 wk -1.91%; combined-attention_spike 3 wk -1.91%; combined-market_regime 2 wk -0.73%; combined-short_term_overreaction 3 wk -1.91%; combined-volatility_shock 3 wk -1.91%. Research picks only; never orders."
+   },
+   "disposition": "NO_CLEAR_EFFECT",
+   "source": "existing",
+   "registeredAt": "2026-11-13T21:00:00Z",
+   "history": [
+    {
+     "at": "2026-11-13T21:00:00Z",
+     "from": null,
+     "to": "RUNNING",
+     "reason": "seeded from the recorded result: No clear effect after Holm (2023+ holdout); frozen forward picks from 2026-11-16.",
+     "inputFingerprint": null
+    },
+    {
+     "at": "2026-11-26T10:34:53.617Z",
+     "from": "RUNNING",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 0/26, weeks 0/26",
+     "inputFingerprint": "2fec91cdd08b82ed0de87e5154fb621a2af83351ef1451eda8c64a87ee82677f"
+    },
+    {
+     "at": "2026-12-01T05:53:04.526Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 1/26, weeks 1/26",
+     "inputFingerprint": "61e87da37ddc9ad92372b0a63426d5ec012ad13c01388f5ffb6c803339079d06"
+    },
+    {
+     "at": "2026-12-05T07:32:56.238Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 1/26, weeks 1/26",
+     "inputFingerprint": "73f2f4a72bab041f359a2822533c941111a49ca38bb79149c414d5ba4aa225f9"
+    },
+    {
+     "at": "2026-12-08T05:47:40.626Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 2/26, weeks 2/26",
+     "inputFingerprint": "70ad3307d15865787cbb288c038313fd8201f6e92a6908f69c7fc621e4dc0c18"
+    },
+    {
+     "at": "2026-12-12T07:46:03.899Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 2/26, weeks 2/26",
+     "inputFingerprint": "9dea8f665f93b441f501b8f5cc2d807ec62b48f22d6a1ce2ed47bb6e904e7cb7"
+    }
+   ]
+  },
+  {
+   "id": "lab-stock-v3-riskadj",
+   "domain": "stocks",
+   "hypothesisKey": "stocks:risk-adjusted-momentum",
+   "hypothesis": "Ranking by momentum divided by volatility beats the live weekly rules and passive SPY at the same exposure.",
+   "dataDependencies": [
+    "Alpaca daily bars (read-only)"
+   ],
+   "frozen": {
+    "features": [],
+    "parameters": {}
+   },
+   "dataCutoff": "2026-11-13T00:00:00Z",
+   "codeFingerprint": "c92909e90474da972d57023276b7c96836a55ed7",
+   "datasetFingerprints": [],
+   "metrics": {
+    "primary": "weekly excess return vs base",
+    "secondary": [
+     "holdout CAGR",
+     "Sharpe",
+     "max drawdown",
+     "exposure-matched SPY"
+    ]
+   },
+   "sampleRequirements": {
+    "minObservations": 26,
+    "minWeeks": 26
+   },
+   "baseline": "stock-v2-weekly-1",
+   "costAssumptions": "10 and 25 bps per side",
+   "decisionRule": "See analytics/stock_research_v3.py decision rule",
+   "status": "REJECTED",
+   "result": {
+    "evidence": "retrospective",
+    "disposition": "REJECTED",
+    "observations": 202,
+    "weeks": 202,
+    "reason": "riskadj-mom and core-satellite-riskadj below exposure-matched SPY in dev and holdout (run 43488863136)."
+   },
+   "disposition": "REJECTED",
+   "source": "existing",
+   "registeredAt": "2026-11-13T21:00:00Z",
+   "history": [
+    {
+     "at": "2026-11-13T18:55:00Z",
+     "from": null,
+     "to": "PROPOSED",
+     "reason": "pre-registered before the run",
+     "inputFingerprint": null
+    },
+    {
+     "at": "2026-11-13T21:30:00Z",
+     "from": "PROPOSED",
+     "to": "REJECTED",
+     "reason": "riskadj-mom and core-satellite-riskadj below exposure-matched SPY in dev and holdout (run 43488863136).",
+     "inputFingerprint": "0bd5470503d5a7fc61659d9b9e7e09a5da080c6320a61266b583317f4def8253"
+    }
+   ],
+   "alsoCovers": [
+    "stocks:selection-signal-replacement"
+   ]
+  },
+  {
+   "id": "lab-stock-v3-mom-lowvol",
+   "domain": "stocks",
+   "hypothesisKey": "stocks:momentum-lowvol-quality-proxy",
+   "hypothesis": "Ranking by momentum and low-volatility ranks (quality proxy) beats the live weekly rules.",
+   "dataDependencies": [
+    "Alpaca daily bars (read-only)"
+   ],
+   "frozen": {
+    "features": [],
+    "parameters": {}
+   },
+   "dataCutoff": "2026-11-13T00:00:00Z",
+   "codeFingerprint": "c92909e90474da972d57023276b7c96836a55ed7",
+   "datasetFingerprints": [],
+   "metrics": {
+    "primary": "weekly excess return vs base",
+    "secondary": [
+     "holdout CAGR",
+     "Sharpe",
+     "max drawdown",
+     "exposure-matched SPY"
+    ]
+   },
+   "sampleRequirements": {
+    "minObservations": 26,
+    "minWeeks": 26
+   },
+   "baseline": "stock-v2-weekly-1",
+   "costAssumptions": "10 and 25 bps per side",
+   "decisionRule": "See analytics/stock_research_v3.py decision rule",
+   "status": "RUNNING",
+   "result": {
+    "evidence": "retrospective",
+    "disposition": "NO_CLEAR_EFFECT",
+    "observations": 202,
+    "weeks": 202,
+    "reason": "Holm p 0.61 vs live rules; holdout 5.6% vs exposure-matched SPY 10.7%; true quality needs point-in-time fundamentals (run 43488863136)."
+   },
+   "disposition": "NO_CLEAR_EFFECT",
+   "source": "existing",
+   "registeredAt": "2026-11-13T21:00:00Z",
+   "history": [
+    {
+     "at": "2026-11-13T18:55:00Z",
+     "from": null,
+     "to": "PROPOSED",
+     "reason": "pre-registered before the run",
+     "inputFingerprint": null
+    },
+    {
+     "at": "2026-11-13T21:30:00Z",
+     "from": "PROPOSED",
+     "to": "RUNNING",
+     "reason": "No clear effect yet; continues only through prospective evaluation. Holm p 0.61 vs live rules; holdout 5.6% vs exposure-matched SPY 10.7%; true quality needs point-in-time fundamentals (run 43488863136).",
+     "inputFingerprint": "55c6d01c54fd852362e7cedc65cc02c78f9e9a822a833d48480f111c2b5ae7ac"
+    }
+   ]
+  },
+  {
+   "id": "lab-stock-v3-core-satellite",
+   "domain": "stocks",
+   "hypothesisKey": "stocks:exposure-core-satellite",
+   "hypothesis": "50% SPY + 50% fully invested momentum sleeve beats the live rules and passive SPY.",
+   "dataDependencies": [
+    "Alpaca daily bars (read-only)"
+   ],
+   "frozen": {
+    "features": [],
+    "parameters": {}
+   },
+   "dataCutoff": "2026-11-13T00:00:00Z",
+   "codeFingerprint": "c92909e90474da972d57023276b7c96836a55ed7",
+   "datasetFingerprints": [],
+   "metrics": {
+    "primary": "weekly excess return vs base",
+    "secondary": [
+     "holdout CAGR",
+     "Sharpe",
+     "max drawdown",
+     "exposure-matched SPY"
+    ]
+   },
+   "sampleRequirements": {
+    "minObservations": 26,
+    "minWeeks": 26
+   },
+   "baseline": "stock-v2-weekly-1",
+   "costAssumptions": "10 and 25 bps per side",
+   "decisionRule": "See analytics/stock_research_v3.py decision rule",
+   "status": "RUNNING",
+   "result": {
+    "evidence": "retrospective",
+    "disposition": "NO_CLEAR_EFFECT",
+    "observations": 202,
+    "weeks": 202,
+    "reason": "Beats live rules (Holm p 0.0075) only by adding SPY exposure; below SPY and exposure-matched SPY (run 43488863136). Portfolio-policy question for the owner."
+   },
+   "disposition": "NO_CLEAR_EFFECT",
+   "source": "existing",
+   "registeredAt": "2026-11-13T21:00:00Z",
+   "history": [
+    {
+     "at": "2026-11-13T18:55:00Z",
+     "from": null,
+     "to": "PROPOSED",
+     "reason": "pre-registered before the run",
+     "inputFingerprint": null
+    },
+    {
+     "at": "2026-11-13T21:30:00Z",
+     "from": "PROPOSED",
+     "to": "RUNNING",
+     "reason": "No clear effect yet; continues only through prospective evaluation. Beats live rules (Holm p 0.0075) only by adding SPY exposure; below SPY and exposure-matched SPY (run 43488863136). Portfolio-policy question for the owner.",
+     "inputFingerprint": "b158efbda5c33efde8eff082b8c5523bf32244e711ac07a50d718a696e7eab4c"
+    }
+   ]
+  },
+  {
+   "id": "props-learn-v2-shadow",
+   "domain": "sports",
+   "hypothesisKey": "sports:registered-shadow-props-learn-v2",
+   "hypothesis": "The production-registered shadow improves probability quality on its own later frozen predictions.",
+   "dataDependencies": [
+    "immutable production model artifact fc03a504db73ca143bf6f18a9dfd4c7ec93382e539032deec2868b6732b4faec",
+    "pre-lock predictions and verified box-score results"
+   ],
+   "frozen": {
+    "features": [
+     "bias",
+     "stats_logit",
+     "books_logit",
+     "books_present",
+     "line_gap_books",
+     "opp_allowed_ratio",
+     "home",
+     "rest_days",
+     "back_to_back"
+    ],
+    "parameters": {
+     "modelVersion": "props-learn-v2",
+     "artifactSha256": "fc03a504db73ca143bf6f18a9dfd4c7ec93382e539032deec2868b6732b4faec"
+    }
+   },
+   "dataCutoff": "2026-11-01T16:35:01.060Z",
+   "codeFingerprint": "registered-model-artifact:fc03a504db73ca143bf6f18a9dfd4c7ec93382e539032deec2868b6732b4faec",
+   "datasetFingerprints": [
+    {
+     "name": "production model artifact",
+     "sha256": "fc03a504db73ca143bf6f18a9dfd4c7ec93382e539032deec2868b6732b4faec"
+    }
+   ],
+   "metrics": {
+    "primary": "paired Brier difference",
+    "secondary": [
+     "log loss",
+     "calibration",
+     "selected-pick hit rate"
+    ]
+   },
+   "sampleRequirements": {
+    "minObservations": 500,
+    "minDates": 14,
+    "minClusters": 50,
+    "minDecisions": 100
+   },
+   "baseline": "props-nb-minutes-rate-v1",
+   "costAssumptions": null,
+   "decisionRule": "Unchanged production review gate; model remains a shadow pending review.",
+   "forward": {
+    "kind": "ledger-models",
+    "candidate": "props-learn-v2",
+    "baseline": "props-nb-minutes-rate-v1",
+    "maxStaleDays": 7,
+    "notBefore": "2026-11-15T16:35:05.847843+00:00"
+   },
+   "status": "INSUFFICIENT_DATA",
+   "result": {
+    "evidence": "forward",
+    "observations": 1181,
+    "dates": 24,
+    "clusters": 42,
+    "decisions": 81,
+    "details": {
+     "candidate": "props-learn-v2",
+     "baseline": "props-nb-minutes-rate-v1",
+     "pairs": 1181,
+     "dates": 24,
+     "games": 42,
+     "candidateBrier": 0.26454001517793757,
+     "baselineBrier": 0.267800907051086,
+     "interval": {
+      "lower95": -0.006146352264405233,
+      "upper95": -0.0005088978203786211,
+      "games": 42
+     },
+     "failed": [
+      "min_games",
+      "min_decisions",
+      "brier_interval"
+     ],
+     "refusedAfterLock": 0,
+     "invalidPredictions": 0,
+     "excludedBeforeRegistration": 496,
+     "invalidGrades": 0,
+     "metadataConflicts": 0,
+     "unpaired": 0,
+     "ungraded": 39,
+     "latestCandidateAt": "2026-12-11T23:38:42.635782+00:00",
+     "stale": false
+    },
+    "disposition": "NO_CLEAR_EFFECT",
+    "reason": "Collecting: 1181 paired lines, 24 dates, 42 games; gate needs 500/14/50.",
+    "candidate": "props-learn-v2",
+    "baseline": "props-nb-minutes-rate-v1",
+    "pairs": 1181,
+    "games": 42,
+    "candidateBrier": 0.26454001517793757,
+    "baselineBrier": 0.267800907051086,
+    "interval": {
+     "lower95": -0.006146352264405233,
+     "upper95": -0.0005088978203786211,
+     "games": 42
+    },
+    "failed": [
+     "min_games",
+     "min_decisions",
+     "brier_interval"
+    ],
+    "refusedAfterLock": 0,
+    "invalidPredictions": 0,
+    "excludedBeforeRegistration": 496,
+    "invalidGrades": 0,
+    "metadataConflicts": 0,
+    "unpaired": 0,
+    "ungraded": 39,
+    "latestCandidateAt": "2026-12-11T23:38:42.635782+00:00",
+    "stale": false
+   },
+   "disposition": "NO_CLEAR_EFFECT",
+   "source": "existing",
+   "registeredAt": "2026-11-15T16:35:05.847843+00:00",
+   "history": [
+    {
+     "at": "2026-11-19T19:42:01.681Z",
+     "from": null,
+     "to": "RUNNING",
+     "reason": "registered",
+     "inputFingerprint": null
+    },
+    {
+     "at": "2026-11-19T19:42:01.681Z",
+     "from": "RUNNING",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 169/500, dates 3/14, clusters 6/50, decisions 14/100",
+     "inputFingerprint": "b55f16431d9d221c5523bc236751cdaaf7b4904121a9468655bf20e1a46f6b98"
+    },
+    {
+     "at": "2026-11-19T20:00:50.722Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 169/500, dates 3/14, clusters 6/50, decisions 14/100",
+     "inputFingerprint": "e72479150b909d0c1fee401dc73fcbdec2ced9a73e927bd40bb2fb529711c3a5"
+    },
+    {
+     "at": "2026-11-20T10:34:59.614Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 199/500, dates 4/14, clusters 7/50, decisions 15/100",
+     "inputFingerprint": "9770f8824c8fa9d912aefeed711e01bc89071ae04c2d30f427959d62d31bf549"
+    },
+    {
+     "at": "2026-11-21T10:34:17.571Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 250/500, dates 5/14, clusters 9/50, decisions 18/100",
+     "inputFingerprint": "b38dcfa75d33dff5f6cd6c068d0d391ad5a117a985d8b5037ce69449ffe54a03"
+    },
+    {
+     "at": "2026-11-22T10:34:14.345Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 289/500, dates 6/14, clusters 11/50, decisions 26/100",
+     "inputFingerprint": "452a8c7278c5f394a01b5b9895b424ad9bb3a5644ba2a06858cad2cfe62975f9"
+    },
+    {
+     "at": "2026-11-23T10:34:33.006Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 359/500, dates 7/14, clusters 13/50, decisions 33/100",
+     "inputFingerprint": "8e1406e270a8534afbb53fadd411ef83c455a0e9175d1778c535fa2771df1583"
+    },
+    {
+     "at": "2026-11-24T10:34:20.150Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 406/500, dates 8/14, clusters 15/50, decisions 34/100",
+     "inputFingerprint": "0cc81c1b48a79ac5195e4e3493e8b830442f30e14eb6da0f0fddc57730633685"
+    },
+    {
+     "at": "2026-11-25T10:34:12.520Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 431/500, dates 9/14, clusters 16/50, decisions 36/100",
+     "inputFingerprint": "e5d7bd99a811b3c6cd3969e2d43de37c610be0b779674b8fb72ff65f30ff4a3c"
+    },
+    {
+     "at": "2026-11-26T10:34:53.617Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 496/500, dates 10/14, clusters 18/50, decisions 40/100",
+     "inputFingerprint": "1a7d62999d358237fcea1e4c1de4c0a0f0e33a031598c6e80532a75aee193907"
+    },
+    {
+     "at": "2026-11-28T10:34:25.641Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: dates 11/14, clusters 20/50, decisions 41/100",
+     "inputFingerprint": "1a0770b8ca3133acf28e7060450f1e34ba43a3496398ffc8f1bd61d4d5679a07"
+    },
+    {
+     "at": "2026-11-29T10:34:51.724Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: dates 12/14, clusters 22/50, decisions 46/100",
+     "inputFingerprint": "6382f5fcfda92474093c6b44b3160589e88f01920671a5d0783685c8dfd6bfc1"
+    },
+    {
+     "at": "2026-11-30T10:34:44.034Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: dates 13/14, clusters 24/50, decisions 54/100",
+     "inputFingerprint": "b915cc653cbcb4cabdbc5caa5ee13908e5d1886da69aa6d278e0d976eaa9bbe9"
+    },
+    {
+     "at": "2026-12-01T10:34:16.270Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 26/50, decisions 58/100",
+     "inputFingerprint": "5ea3346b55a9c14185af2a24a27cc3d526dc8b50f80fceb979cdd5f5d2a87156"
+    },
+    {
+     "at": "2026-12-02T10:34:26.719Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 27/50, decisions 60/100",
+     "inputFingerprint": "324daf39bd6c9f28703beeec2daeb839e85a3d334fc701b00d8cf7d3e20bf9b1"
+    },
+    {
+     "at": "2026-12-03T10:34:28.547Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 29/50, decisions 64/100",
+     "inputFingerprint": "f88d1bc6346e04691e1419cd9157609fd4152ffc9cdc3babdcc674d1e92af619"
+    },
+    {
+     "at": "2026-12-03T16:29:59.952Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 29/50, decisions 64/100",
+     "inputFingerprint": "c2ca4ea5b303fc82f91b600f774c0b247ba329c20bc7c8f880d4ad7079dd35af"
+    },
+    {
+     "at": "2026-12-04T16:29:46.978Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 31/50, decisions 67/100",
+     "inputFingerprint": "041330c7ebdfd3a6774881e9a5602656a5fac1a180244f82a3e273238423a13a"
+    },
+    {
+     "at": "2026-12-05T10:34:22.874Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 32/50, decisions 70/100",
+     "inputFingerprint": "cd0e369e5ef01a81c9315f8f4b51c211b0ee60f29cb000dfae038aa9b226e734"
+    },
+    {
+     "at": "2026-12-06T10:34:30.713Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 34/50, decisions 73/100",
+     "inputFingerprint": "3fb92d8b0a43f07a1fc68c408d3fe80a60a750da0f0fd15274ad291068cce070"
+    },
+    {
+     "at": "2026-12-07T10:34:22.067Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 35/50, decisions 76/100",
+     "inputFingerprint": "345a33e5b7f8d6b44a5792ada0215a664a56e93d7f2431d62af29a276e9d278e"
+    },
+    {
+     "at": "2026-12-08T10:34:48.282Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 37/50, decisions 78/100",
+     "inputFingerprint": "63965bcdc62b0bce790f58c22397d0c532d470d7d7d7956419214e58f0e0d074"
+    },
+    {
+     "at": "2026-12-09T10:34:39.937Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 39/50, decisions 80/100",
+     "inputFingerprint": "ca650e06657be72d8fd4c79b0b5fa7cd5972a4ce8ea95becb8281f67cf9c85cf"
+    },
+    {
+     "at": "2026-12-11T10:34:18.561Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 41/50, decisions 81/100",
+     "inputFingerprint": "612892e336485c91a1919d587061a6d32685bdac1a5c33f1bc180f434cfb47cb"
+    },
+    {
+     "at": "2026-12-12T10:34:11.642Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: clusters 42/50, decisions 81/100",
+     "inputFingerprint": "caeaf9cbd7d0fa8896b94f29ce142d42983eab6b237a1deb5afc52a73080a6e5"
+    }
+   ]
+  },
+  {
+   "id": "lab-stock-holdrank10-wholeshare",
+   "domain": "stocks",
+   "hypothesisKey": "stocks:rank-hold-buffer-whole-shares",
+   "hypothesis": "Keeping a held stock while it ranks in the momentum top 10 (frozen hold buffer) beats the live weekly rules on the $1,000 whole-share account after costs, and beats SPY held at the same exposure.",
+   "dataDependencies": [
+    "Alpaca SIP daily bars, raw and all-adjusted (read-only)",
+    "config/paper-auto/universe-large-cap-v1.json revision large-cap-v1-2026-11-09"
+   ],
+   "frozen": {
+    "features": [
+     "mom252-skip21",
+     "trend200",
+     "holdrank10"
+    ],
+    "parameters": {
+     "HOLD_RANK_MAX": 10,
+     "picks": 5,
+     "perSector": 2,
+     "weightPerPick": 0.1,
+     "maxLastClose": 95,
+     "execution": "whole shares, floor(10% of equity / open)",
+     "costBpsJudged": 10,
+     "costBpsRobustness": 25,
+     "dev": "2017-01-01..2022-12-31",
+     "holdout": "2023-01-01..2026-11-18"
+    }
+   },
+   "dataCutoff": "2026-11-18T21:00:00Z",
+   "codeFingerprint": "93ab33ed2725793e94f23b5922c1909952181596a4cf17ce9b66c6057f36719c",
+   "datasetFingerprints": [],
+   "metrics": {
+    "primary": "Sharpe vs the live rules in development and holdout (whole shares, 10 bps)",
+    "secondary": [
+     "holdout max drawdown",
+     "turnover per year",
+     "full-period Sharpe at 25 bps",
+     "Sharpe vs SPY at the strategy's realized exposure"
+    ]
+   },
+   "sampleRequirements": {
+    "minObservations": 26,
+    "minWeeks": 26
+   },
+   "baseline": "stock-v2-weekly-1",
+   "costAssumptions": "10 bps per side judged; 25 bps robustness",
+   "decisionRule": "docs/STOCK_CHALLENGER_HOLDRANK10_PREREG_2026_11_19.md: R1 Sharpe above the live rules in dev AND holdout, holdout drawdown within 5 points, lower turnover; R2 full Sharpe above at 25 bps; R3 Sharpe above SPY at its own exposure in dev AND holdout. R1+R2+R3 PROMISING; R1+R2 only RUNNING (forward only); otherwise REJECTED.",
+   "status": "INSUFFICIENT_DATA",
+   "result": {
+    "evidence": "forward",
+    "disposition": "NO_CLEAR_EFFECT",
+    "observations": 1,
+    "weeks": 1,
+    "reason": "1/26 graded forward weeks (frozen before each open). Per variant: holdrank10 1 wk 1.15%. Research picks only; never orders."
+   },
+   "disposition": "NO_CLEAR_EFFECT",
+   "source": "existing",
+   "registeredAt": "2026-11-19T19:53:19Z",
+   "history": [
+    {
+     "at": "2026-11-19T19:53:19Z",
+     "from": null,
+     "to": "PROPOSED",
+     "reason": "pre-registered before the run (docs/STOCK_CHALLENGER_HOLDRANK10_PREREG_2026_11_19.md); zero fitted parameters",
+     "inputFingerprint": null
+    },
+    {
+     "at": "2026-11-19T20:05:00Z",
+     "from": "PROPOSED",
+     "to": "RUNNING",
+     "reason": "No clear effect yet; continues only through prospective evaluation. Pre-registered verdict BEATS_CURRENT_BELOW_MATCHED_SPY (run 44602976829, whole shares, 10 bps). Beats the live rules: Sharpe dev 0.62 vs 0.45, holdout 0.49 vs 0.47, turnover 3.9x vs 8.9x/yr, full Sharpe at 25 bps 0.57 vs 0.40. Holdout edge negligible (paired weekly t 0.17, 203 weeks). Below SPY at its own exposure: holdout Sharpe 0.49 vs 1.27, CAGR 3.8% vs 7.5%. Forward only; never eligible for review until it beats matched SPY forward.",
+     "inputFingerprint": "c525ffab94b96dbd78c5577634ab36521b23dc1867a9b9aa66ef41fd8a566558"
+    },
+    {
+     "at": "2026-11-28T06:14:41.744Z",
+     "from": "RUNNING",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 0/26, weeks 0/26",
+     "inputFingerprint": "f865fbd0a42660762c037c42f0e02c9760ab8955a806677bf270f25298e9f301"
+    },
+    {
+     "at": "2026-12-08T05:47:40.626Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 1/26, weeks 1/26",
+     "inputFingerprint": "bf20b9ea5c84aa22ab7ce5342bb97490f267b1d79d4f97c379a291c85a4ad0b5"
+    }
+   ]
+  },
+  {
+   "id": "props-learn-v3-shadow",
+   "domain": "sports",
+   "hypothesisKey": "sports:registered-shadow-props-learn-v3",
+   "hypothesis": "The production-registered shadow improves probability quality on its own later frozen predictions.",
+   "dataDependencies": [
+    "immutable production model artifact 92819939f9d02d239177d7fbf398292061c749874b0fd932cab8e4e9bb417c01",
+    "pre-lock predictions and verified box-score results"
+   ],
+   "frozen": {
+    "features": [
+     "bias",
+     "stats_logit",
+     "books_logit",
+     "books_present",
+     "line_gap_books",
+     "opp_allowed_ratio",
+     "home",
+     "rest_days",
+     "back_to_back"
+    ],
+    "parameters": {
+     "modelVersion": "props-learn-v3",
+     "artifactSha256": "92819939f9d02d239177d7fbf398292061c749874b0fd932cab8e4e9bb417c01"
+    }
+   },
+   "dataCutoff": "2026-11-08T16:35:01.932Z",
+   "codeFingerprint": "registered-model-artifact:92819939f9d02d239177d7fbf398292061c749874b0fd932cab8e4e9bb417c01",
+   "datasetFingerprints": [
+    {
+     "name": "production model artifact",
+     "sha256": "92819939f9d02d239177d7fbf398292061c749874b0fd932cab8e4e9bb417c01"
+    }
+   ],
+   "metrics": {
+    "primary": "paired Brier difference",
+    "secondary": [
+     "log loss",
+     "calibration",
+     "selected-pick hit rate"
+    ]
+   },
+   "sampleRequirements": {
+    "minObservations": 500,
+    "minDates": 14,
+    "minClusters": 50,
+    "minDecisions": 100
+   },
+   "baseline": "props-nb-minutes-rate-v1",
+   "costAssumptions": null,
+   "decisionRule": "Unchanged production review gate; model remains a shadow pending review.",
+   "forward": {
+    "kind": "ledger-models",
+    "candidate": "props-learn-v3",
+    "baseline": "props-nb-minutes-rate-v1",
+    "maxStaleDays": 7,
+    "notBefore": "2026-11-22T16:35:09.115724+00:00"
+   },
+   "status": "FAILED",
+   "result": {
+    "evidence": "forward",
+    "observations": 0,
+    "dates": 0,
+    "clusters": 0,
+    "decisions": 0,
+    "details": {
+     "candidate": "props-learn-v3",
+     "baseline": "props-nb-minutes-rate-v1",
+     "pairs": 0,
+     "dates": 0,
+     "games": 0,
+     "candidateBrier": null,
+     "baselineBrier": null,
+     "interval": null,
+     "failed": [
+      "min_lines",
+      "min_dates",
+      "min_games",
+      "min_decisions",
+      "brier_interval",
+      "log_loss"
+     ],
+     "refusedAfterLock": 0,
+     "invalidPredictions": 0,
+     "excludedBeforeRegistration": 875,
+     "invalidGrades": 0,
+     "metadataConflicts": 0,
+     "unpaired": 0,
+     "ungraded": 0,
+     "latestCandidateAt": null,
+     "stale": true
+    },
+    "disposition": "ERROR",
+    "reason": "STALE_CANDIDATE: no frozen props-learn-v3 prediction within 7 days (latest none).",
+    "candidate": "props-learn-v3",
+    "baseline": "props-nb-minutes-rate-v1",
+    "pairs": 0,
+    "games": 0,
+    "candidateBrier": null,
+    "baselineBrier": null,
+    "interval": null,
+    "failed": [
+     "min_lines",
+     "min_dates",
+     "min_games",
+     "min_decisions",
+     "brier_interval",
+     "log_loss"
+    ],
+    "refusedAfterLock": 0,
+    "invalidPredictions": 0,
+    "excludedBeforeRegistration": 875,
+    "invalidGrades": 0,
+    "metadataConflicts": 0,
+    "unpaired": 0,
+    "ungraded": 0,
+    "latestCandidateAt": null,
+    "stale": true
+   },
+   "disposition": "ERROR",
+   "source": "existing",
+   "registeredAt": "2026-11-22T16:35:09.115724+00:00",
+   "history": [
+    {
+     "at": "2026-11-22T17:13:36.676Z",
+     "from": null,
+     "to": "RUNNING",
+     "reason": "registered",
+     "inputFingerprint": null
+    },
+    {
+     "at": "2026-11-22T17:13:36.676Z",
+     "from": "RUNNING",
+     "to": "FAILED",
+     "reason": "The research run failed: STALE_CANDIDATE: no frozen props-learn-v3 prediction within 7 days (latest none).",
+     "inputFingerprint": "5e4c01f25f998620c9e5f6a4ce2c2be6820a23c42a312e057d8fc9c23e2c93af"
+    }
+   ]
+  },
+  {
+   "id": "lab-weather-knyc-multisource-emos-v1",
+   "domain": "weather",
+   "hypothesisKey": "weather:knyc-multisource-emos-high-temperature",
+   "hypothesis": "A bias-corrected, spread-calibrated combination of NWS, NBM, GFS MOS and HRRR daily-high forecasts gives a better whole-degree distribution of the Central Park CLI high than the best single corrected model, NBM's own N(TXN, XND) and trailing climatology (CRPS), at a day-ahead and a same-day horizon.",
+   "dataDependencies": [
+    "IEM MOS archive: GFS MOS and NBM NBS for KNYC (retrieved by PR #226's workflow; read-only)",
+    "IEM AFOS archive: CLINYC next-morning reports (PR #226)",
+    "live NWS hourly grid forecast (existing collector, forward only)"
+   ],
+   "frozen": {
+    "features": [
+     "NBM TXN",
+     "NBM XND",
+     "GFS MOS X",
+     "NWS grid max",
+     "HRRR 2 m max (when an archive exists)"
+    ],
+    "parameters": {
+     "protocol": "research/kalshi_weather_multisource_v1_20261126/protocol.json",
+     "protocolSha256": "23762ccab292e7dccabfbb66d3f695cee7792f8c67c90cb7ef0683df1192df77",
+     "windowDays": 30,
+     "minTrainingDays": 30,
+     "shrinkToEqual": 0.5,
+     "anchors": [
+      "DAY_AHEAD D-1 14:00Z",
+      "SAME_DAY D 11:00Z"
+     ],
+     "split": "first half BACKTEST, second half HOLDOUT"
+    }
+   },
+   "dataCutoff": "2026-11-26T04:01:56Z",
+   "codeFingerprint": "23762ccab292e7dccabfbb66d3f695cee7792f8c67c90cb7ef0683df1192df77",
+   "datasetFingerprints": [
+    {
+     "name": "eval-2024-knyc.json",
+     "sha256": "f3640fd9a18fbbe830fbcc2104900f239350b5a3e5a2a924c68cfe8caa01b888"
+    }
+   ],
+   "metrics": {
+    "primary": "whole-degree CRPS on HOLDOUT vs the BACKTEST-chosen best corrected member",
+    "secondary": [
+     "MAE",
+     "log loss",
+     "event Brier on the independent ladder",
+     "80% interval coverage",
+     "PIT"
+    ]
+   },
+   "sampleRequirements": {
+    "minObservations": 50,
+    "minDates": 50
+   },
+   "baseline": "best single bias-corrected member; NBM_NATIVE; CLIMATOLOGY",
+   "costAssumptions": null,
+   "decisionRule": "docs/KALSHI_WEATHER_MULTISOURCE_PREREG_2026_11_26.md: PROMISING only with >=50 holdout days, CRPS below the best member, NBM native and climatology, bootstrap 95% upper bound of the difference < 0 and 80% coverage in [0.70,0.90]; REJECTED if the lower bound > 0. Forecast accuracy only, never profitability.",
+   "status": "INSUFFICIENT_DATA",
+   "result": {
+    "evidence": "forward",
+    "disposition": "NO_CLEAR_EFFECT",
+    "observations": 15,
+    "dates": 15,
+    "reason": "DAY_AHEAD: NO_CLEAR_EFFECT, 15 graded forward days, 0 missed anchors (15/50 graded forward days.) SAME_DAY: NO_CLEAR_EFFECT, 16 graded forward days, 0 missed anchors (16/50 graded forward days.) Frozen before each anchor; forecast accuracy only, no market data."
+   },
+   "disposition": "NO_CLEAR_EFFECT",
+   "source": "existing",
+   "registeredAt": "2026-11-26T04:01:56Z",
+   "history": [
+    {
+     "at": "2026-11-26T04:01:56Z",
+     "from": null,
+     "to": "PROPOSED",
+     "reason": "pre-registered before any outcome was read (docs/KALSHI_WEATHER_MULTISOURCE_PREREG_2026_11_26.md)",
+     "inputFingerprint": null
+    },
+    {
+     "at": "2026-11-26T05:20:00Z",
+     "from": "PROPOSED",
+     "to": "RUNNING",
+     "reason": "No clear effect yet; continues only through prospective evaluation. Pre-registered 2024 evaluation (CI run 45760830405, #226 run 45756206033, 166 holdout days per horizon): NO_CLEAR_EFFECT. Combined holdout CRPS 1.223 day-ahead / 0.983 same-day vs corrected NBM 1.258 / 1.013; combined minus corrected NBM -0.035 [-0.093, +0.021] and -0.030 [-0.101, +0.070]; 80% coverage 0.84 / 0.89. Retrospective only; shadow PAPER forecasts and 50 graded forward days per horizon are required before review.",
+     "inputFingerprint": "f3640fd9a18fbbe830fbcc2104900f239350b5a3e5a2a924c68cfe8caa01b888"
+    },
+    {
+     "at": "2026-11-26T10:34:53.617Z",
+     "from": "RUNNING",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 0/50, dates 0/50",
+     "inputFingerprint": "d7f20b600a2b3adde62f27b87aba80c0aa4c51b3d37f44eddd1025fa081d2574"
+    },
+    {
+     "at": "2026-11-26T16:29:35.644Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 0/50, dates 0/50",
+     "inputFingerprint": "5950f227c84f700bec21a00fa849a7b6431a31cd5e7e57e2e50631162f2cfe57"
+    },
+    {
+     "at": "2026-11-27T10:34:12.532Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 0/50, dates 0/50",
+     "inputFingerprint": "846d28bee448d92a295e0d293c391ab02fbbfd5ff99bf84609219fadd29392da"
+    },
+    {
+     "at": "2026-11-27T16:29:56.739Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 0/50, dates 0/50",
+     "inputFingerprint": "1efb3830519a76b23daef7211f148c1c9f627159cabe92be77081c0c712c1c39"
+    },
+    {
+     "at": "2026-11-28T10:34:25.641Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 1/50, dates 1/50",
+     "inputFingerprint": "b1b67bc8f98d9e5a1598e59984d8ef24dba5a9f558c9bc45cce692d7bb0fecef"
+    },
+    {
+     "at": "2026-11-28T16:29:33.534Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 1/50, dates 1/50",
+     "inputFingerprint": "48b2e1a2263d97cd81372e25a4d8108ee9c9a861d58505a4f3ca28fa9b3b433c"
+    },
+    {
+     "at": "2026-11-29T10:34:51.724Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 2/50, dates 2/50",
+     "inputFingerprint": "0e8e8ddafb775eeba703a78eae8845dedf0861c933df10c4b725be2b85babf05"
+    },
+    {
+     "at": "2026-11-29T16:29:28.567Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 2/50, dates 2/50",
+     "inputFingerprint": "f22c9ed8b268bcbc680d14af17a6be6aa2937203e631b933fee8d68dec0be457"
+    },
+    {
+     "at": "2026-11-30T10:34:44.034Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 3/50, dates 3/50",
+     "inputFingerprint": "bd9230fb07ef28bc809daec88f87e9ffb2cb6131a134b2fbcd2378fb1410b39b"
+    },
+    {
+     "at": "2026-11-30T16:29:42.439Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 3/50, dates 3/50",
+     "inputFingerprint": "593ccfd7617610aa2a8d60c31e0a5fbd630087bc9da37b117a563bca27cc52c6"
+    },
+    {
+     "at": "2026-12-01T10:34:16.270Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 4/50, dates 4/50",
+     "inputFingerprint": "f7eb529df919172499d46e8ed345375ea02543e384f52aaccafd284291a1945f"
+    },
+    {
+     "at": "2026-12-01T16:29:42.633Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 4/50, dates 4/50",
+     "inputFingerprint": "558b83139c965c85d994a5e1120bfa07b013c8691c1af005dfd222016da5a944"
+    },
+    {
+     "at": "2026-12-02T10:34:26.719Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 5/50, dates 5/50",
+     "inputFingerprint": "3b319378c43ec1030c6e48178e714e22487e5f64fa6d74d63b4de8e9e7a7543e"
+    },
+    {
+     "at": "2026-12-02T13:09:45.162Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 5/50, dates 5/50",
+     "inputFingerprint": "4686ea51a9e4f924bd5fea62e2651ad7c7b78abea6788678deea61756b78f7f7"
+    },
+    {
+     "at": "2026-12-03T10:34:28.547Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 6/50, dates 6/50",
+     "inputFingerprint": "a5051cd6a87c6e38c75d88ed7661015bb3f5c59535db2e5469807bf29eaa24c6"
+    },
+    {
+     "at": "2026-12-03T16:29:59.952Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 6/50, dates 6/50",
+     "inputFingerprint": "f4fa2b69081a04d7b8e27d68fc90df4d6aad323c8d594f434453dea76d1529fc"
+    },
+    {
+     "at": "2026-12-04T10:34:21.119Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 7/50, dates 7/50",
+     "inputFingerprint": "058278ba4b708446b19975d54badea9be6b91e54d88818b34c9eaae54409ae33"
+    },
+    {
+     "at": "2026-12-04T13:21:38.603Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 7/50, dates 7/50",
+     "inputFingerprint": "6aac1a00d3bf2810a483543aea226dce6944aafc7b1204184a99c7996fc37379"
+    },
+    {
+     "at": "2026-12-05T10:34:22.874Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 8/50, dates 8/50",
+     "inputFingerprint": "60583fc2f7650505ceae4f13e0272b4c67776fbb4ffaabe0906319f87f0aec79"
+    },
+    {
+     "at": "2026-12-05T13:21:37.717Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 8/50, dates 8/50",
+     "inputFingerprint": "03ef7f56013194c541babad1c102675a456d5698f009c1a6a9881737952b6cf3"
+    },
+    {
+     "at": "2026-12-06T10:34:30.713Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 9/50, dates 9/50",
+     "inputFingerprint": "bdfcd87c32a635ac576190bb787b1b3026f300dc93169f9ef90e309b8237b17d"
+    },
+    {
+     "at": "2026-12-06T13:21:40.143Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 9/50, dates 9/50",
+     "inputFingerprint": "b81cb1f703034a0560db8844b616ce5f04207e22210552f3925ce773a7f7db1d"
+    },
+    {
+     "at": "2026-12-07T10:34:22.067Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 10/50, dates 10/50",
+     "inputFingerprint": "cd802c7781f24b9ab9917839e97ad3216d8631106cd932d058ebef8d346e0498"
+    },
+    {
+     "at": "2026-12-07T13:21:45.255Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 10/50, dates 10/50",
+     "inputFingerprint": "99e6000b76433ea0b4a549af86d214fe501f0ad096bfe33c72da6b948f87241c"
+    },
+    {
+     "at": "2026-12-08T10:34:48.282Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 11/50, dates 11/50",
+     "inputFingerprint": "8e30c83341b4ece5489e3f5c8c52bb1cee283949f6d9aecd3810fb5abe33402f"
+    },
+    {
+     "at": "2026-12-08T13:21:47.867Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 11/50, dates 11/50",
+     "inputFingerprint": "997abe5cf5ec4aff35758666953f0cb50e407f3fde4c75d692e7d1e30a923821"
+    },
+    {
+     "at": "2026-12-09T10:34:39.937Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 12/50, dates 12/50",
+     "inputFingerprint": "30aba40eb6b8890d7d4c90580daf1dbd8262317355d073bc1da90a4ddcff36ab"
+    },
+    {
+     "at": "2026-12-09T13:22:05.706Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 12/50, dates 12/50",
+     "inputFingerprint": "261bf3a438e332907966bc64fdf2548543fe7c939a25965bcda03667a0db6671"
+    },
+    {
+     "at": "2026-12-10T10:21:23.223Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 13/50, dates 13/50",
+     "inputFingerprint": "c5409b8e079a9ac486c42f6fec0e897b25eb7f68dbd10589c3d72c2f8944af4b"
+    },
+    {
+     "at": "2026-12-10T13:22:17.522Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 13/50, dates 13/50",
+     "inputFingerprint": "85d2e8b7a4f965ed903595aa7b7c258d4441fe333cb4724a883056809ed8e159"
+    },
+    {
+     "at": "2026-12-11T09:42:31.686Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 14/50, dates 14/50",
+     "inputFingerprint": "0445431b655f06b54256005a3e2b677e29e136298edcfff5c853f37f1bfd63da"
+    },
+    {
+     "at": "2026-12-11T13:21:53.508Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 14/50, dates 14/50",
+     "inputFingerprint": "e021d7edcebb22035a0b0e9a3f1ce53bbc5a09b28d0281bbb375f89500554cb5"
+    },
+    {
+     "at": "2026-12-12T10:06:22.284Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 15/50, dates 15/50",
+     "inputFingerprint": "dc6d975d7b7f481792d17df0217d13027923560e8ef28595b6024462b24f9498"
+    }
+   ]
+  },
+  {
+   "id": "lab-props-opponent-rate",
+   "domain": "sports",
+   "hypothesisKey": "sports:opponent-allowed-rate-only",
+   "hypothesis": "Scaling the frozen baseline per-minute rate by a walk-forward opponent allowed-rate factor (beta per stat, fit on the preceding season) improves NBA props probability quality. Narrower than lab-sports-ablation-v1-matchup-rest (opponent only, no home/rest).",
+   "dataDependencies": [
+    "SportsDataverse ESPN NBA player box scores (CC BY 4.0), player_box_2017..2021.csv pinned in research/props_opponent_rate_v1_20261124/protocol.json"
+   ],
+   "frozen": {
+    "features": [
+     "opponent allowed per-minute rate / league, season-to-date, >=10 earlier games"
+    ],
+    "parameters": {
+     "betaGrid": "0..1.5 step 0.1",
+     "betaFit": "min binary Brier on the preceding season only",
+     "fittedBetas": {
+      "2018-19": {
+       "points": 0.6,
+       "rebounds": 0.5,
+       "assists": 0.7
+      },
+      "2019-20": {
+       "points": 0.8,
+       "rebounds": 0.5,
+       "assists": 0.6
+      },
+      "2020-21": {
+       "points": 0.7,
+       "rebounds": 0.5,
+       "assists": 0.7
+      }
+     },
+     "minOpponentGames": 10
+    }
+   },
+   "dataCutoff": "2021-05-16T23:59:59Z",
+   "codeFingerprint": "7c926814f6bd975a7765d2c70df8c54691eccd0883dac7e6d409e39feb32f856",
+   "datasetFingerprints": [
+    {
+     "name": "research/props_opponent_rate_v1_20261124/results.json",
+     "sha256": "a814f22fb71fe13e711a352eec88cc64698ee60ee4f6446c083ab2acfa07a6e8"
+    }
+   ],
+   "metrics": {
+    "primary": "paired binary Brier difference vs props-nb-minutes-rate-v1 (game-clustered bootstrap)",
+    "secondary": [
+     "log loss",
+     "residual slope on log opponent factor",
+     "calibration gap"
+    ]
+   },
+   "sampleRequirements": {
+    "minObservations": 500,
+    "minDates": 14,
+    "minClusters": 50,
+    "minDecisions": 100
+   },
+   "baseline": "props-nb-minutes-rate-v1",
+   "costAssumptions": null,
+   "decisionRule": "docs/PROPS_CHALLENGER_OPPONENT_RATE_PREREG_2026_11_24.md: pooled Brier diff upper 95% < 0, every test season mean < 0, pooled log-loss diff < 0 -> QUALIFIES_FOR_FORWARD_TEST; forward review only under the unchanged production REVIEW_GATE on real lines.",
+   "status": "PROMISING",
+   "result": {
+    "evidence": "retrospective",
+    "disposition": "PROMISING",
+    "observations": 191607,
+    "clusters": 3231,
+    "reason": "Pre-registered verdict QUALIFIES_FOR_FORWARD_TEST on untouched 2018-19, 2019-20 and 2020-21 proxy lines (chronological folds, beta fit on the preceding season only): pooled paired Brier diff -0.000308 (95% CI -0.000384 to -0.000229, 191,607 lines, 3,231 games), every season improved, log loss -0.00066. Residual-vs-opponent slope ~0.36 -> ~0.02. Effect is ~7x smaller than the production REVIEW_GATE threshold (-0.002); no forward predictions are recorded; never auto-promoted."
+   },
+   "disposition": "PROMISING",
+   "source": "existing",
+   "registeredAt": "2026-11-24T20:59:05Z",
+   "history": [
+    {
+     "at": "2026-11-24T20:59:05Z",
+     "from": null,
+     "to": "PROPOSED",
+     "reason": "pre-registered before any 2016-17..2020-21 props line was scored (docs/PROPS_CHALLENGER_OPPONENT_RATE_PREREG_2026_11_24.md); one mechanism, beta per stat from a fixed grid",
+     "inputFingerprint": null
+    },
+    {
+     "at": "2026-11-24T21:01:27Z",
+     "from": "PROPOSED",
+     "to": "RUNNING",
+     "reason": "one pre-registered chronological evaluation run (scripts/props-opponent-eval.ts)",
+     "inputFingerprint": null
+    },
+    {
+     "at": "2026-11-24T21:01:27Z",
+     "from": "RUNNING",
+     "to": "PROMISING",
+     "reason": "Retrospective evidence only; forward frozen predictions must meet the registered minimums before review. Pre-registered verdict QUALIFIES_FOR_FORWARD_TEST on untouched 2018-19, 2019-20 and 2020-21 proxy lines (chronological folds, beta fit on the preceding season only): pooled paired Brier diff -0.000308 (95% CI -0.000384 to -0.000229, 191,607 lines, 3,231 games), every season improved, log loss -0.00066. Residual-vs-opponent slope ~0.36 -> ~0.02. Effect is ~7x smaller than the production REVIEW_GATE threshold (-0.002); no forward predictions are recorded; never auto-promoted.",
+     "inputFingerprint": "a814f22fb71fe13e711a352eec88cc64698ee60ee4f6446c083ab2acfa07a6e8"
+    }
+   ]
+  },
+  {
+   "id": "lab-props-low-minutes",
+   "domain": "sports",
+   "hypothesisKey": "sports:low-expected-minutes-adjustment",
+   "hypothesis": "For lines under 15 baseline expected minutes, scaling expected minutes by m and widening the minutes SD by s (fit on the preceding season from realized minutes only) improves NBA props probability quality.",
+   "dataDependencies": [
+    "SportsDataverse ESPN NBA player box scores (CC BY 4.0), player_box_2012..2016.csv pinned in research/props_low_minutes_v1_20261124/protocol.json"
+   ],
+   "frozen": {
+    "features": [
+     "baseline expected minutes < 15"
+    ],
+    "parameters": {
+     "segmentMaxExpectedMinutes": 15,
+     "fit": "fitAdjustment on unique low-minute player-games of the preceding season",
+     "fitted": {
+      "2013-14": {
+       "m": 0.9341,
+       "s": 0.4754
+      },
+      "2014-15": {
+       "m": 0.9089,
+       "s": 0.4423
+      },
+      "2015-16": {
+       "m": 0.9281,
+       "s": 0.4599
+      }
+     }
+    }
+   },
+   "dataCutoff": "2016-04-13T23:59:59Z",
+   "codeFingerprint": "101ccf489b7b7ef3ce0ce9601757e503c021c5293934f1a13e759291f12920ac",
+   "datasetFingerprints": [
+    {
+     "name": "research/props_low_minutes_v1_20261124/results.json",
+     "sha256": "de7930dbed741345ffcffe08967501b31f0e0e1daf6225df820ffd1c5decb0f0"
+    }
+   ],
+   "metrics": {
+    "primary": "paired binary Brier difference vs props-nb-minutes-rate-v1 on all lines (game-clustered bootstrap)",
+    "secondary": [
+     "log loss",
+     "under-15 segment gap and bias",
+     "combined with props-nb-opponent-rate-v1"
+    ]
+   },
+   "sampleRequirements": {
+    "minObservations": 500,
+    "minDates": 14,
+    "minClusters": 50,
+    "minDecisions": 100
+   },
+   "baseline": "props-nb-minutes-rate-v1",
+   "costAssumptions": null,
+   "decisionRule": "docs/PROPS_CHALLENGER_LOW_MINUTES_PREREG_2026_11_24.md: pooled Brier diff upper 95% < 0, every test season mean < 0, pooled log-loss diff < 0 -> QUALIFIES_FOR_FORWARD_TEST; forward review only under the unchanged production REVIEW_GATE on real lines.",
+   "status": "PROMISING",
+   "result": {
+    "evidence": "retrospective",
+    "disposition": "PROMISING",
+    "observations": 213087,
+    "clusters": 3561,
+    "reason": "Pre-registered verdict QUALIFIES_FOR_FORWARD_TEST on untouched 2013-14, 2014-15 and 2015-16 proxy lines (m, s fit on the preceding season from realized minutes only): pooled paired Brier diff -0.00138 (95% CI -0.00152 to -0.00122; 213,087 lines, 3,561 games), every season improved, log loss -0.0039. Under-15-minute segment Brier -0.008 to -0.010, bias about -9 -> -3 points. Additive with the opponent challenger. Below the production REVIEW_GATE (-0.002); no forward predictions are recorded; never auto-promoted."
+   },
+   "disposition": "PROMISING",
+   "source": "existing",
+   "registeredAt": "2026-11-24T21:27:59Z",
+   "history": [
+    {
+     "at": "2026-11-24T21:27:59Z",
+     "from": null,
+     "to": "PROPOSED",
+     "reason": "pre-registered before any 2011-12..2015-16 props line was scored (docs/PROPS_CHALLENGER_LOW_MINUTES_PREREG_2026_11_24.md); m and s from realized minutes only",
+     "inputFingerprint": null
+    },
+    {
+     "at": "2026-11-24T21:29:21Z",
+     "from": "PROPOSED",
+     "to": "RUNNING",
+     "reason": "one pre-registered chronological evaluation run (scripts/props-low-minutes-eval.ts)",
+     "inputFingerprint": null
+    },
+    {
+     "at": "2026-11-24T21:29:21Z",
+     "from": "RUNNING",
+     "to": "PROMISING",
+     "reason": "Retrospective evidence only; forward frozen predictions must meet the registered minimums before review. Pre-registered verdict QUALIFIES_FOR_FORWARD_TEST on untouched 2013-14, 2014-15 and 2015-16 proxy lines (m, s fit on the preceding season from realized minutes only): pooled paired Brier diff -0.00138 (95% CI -0.00152 to -0.00122; 213,087 lines, 3,561 games), every season improved, log loss -0.0039. Under-15-minute segment Brier -0.008 to -0.010, bias about -9 -> -3 points. Additive with the opponent challenger. Below the production REVIEW_GATE (-0.002); no forward predictions are recorded; never auto-promoted.",
+     "inputFingerprint": "de7930dbed741345ffcffe08967501b31f0e0e1daf6225df820ffd1c5decb0f0"
+    }
+   ]
+  },
+  {
+   "id": "props-nb-monotone-cal-v1-real-lines",
+   "domain": "sports",
+   "hypothesisKey": "sports:monotone-nonparametric-recalibration",
+   "hypothesis": "The frozen monotone map improves probability quality on later real platform lines; proxy evidence stays separate.",
+   "dataDependencies": [
+    "pre-lock real platform baseline and shadow predictions",
+    "verified line outcomes"
+   ],
+   "frozen": {
+    "features": [
+     "baseline conditional P(more)",
+     "stat"
+    ],
+    "parameters": {
+     "modelVersion": "props-nb-monotone-cal-v1",
+     "calibratorDigest": "8b84007d37b9084a7cd486fe3f387bf6d2ac0062d6b230d48f79310924f4a633",
+     "baselineArtifactSha256": "4ca4be3779f188c3aa5dc6ccd2b24ceabf9cd07d1dfac0b534b59d26918298be"
+    }
+   },
+   "dataCutoff": "2026-11-21T03:37:17Z",
+   "codeFingerprint": "frozen-monotone:8b84007d37b9084a7cd486fe3f387bf6d2ac0062d6b230d48f79310924f4a633",
+   "datasetFingerprints": [
+    {
+     "name": "frozen forward calibrator",
+     "sha256": "8b84007d37b9084a7cd486fe3f387bf6d2ac0062d6b230d48f79310924f4a633"
+    }
+   ],
+   "metrics": {
+    "primary": "paired tie-aware Brier difference",
+    "secondary": [
+     "log loss",
+     "calibration",
+     "selected-pick hit rate"
+    ]
+   },
+   "sampleRequirements": {
+    "minObservations": 500,
+    "minDates": 14,
+    "minClusters": 50,
+    "minDecisions": 100
+   },
+   "baseline": "props-nb-minutes-rate-v1",
+   "costAssumptions": null,
+   "decisionRule": "Unchanged real-line production review gate. Historical proxy results do not promote the model.",
+   "forward": {
+    "kind": "ledger-models",
+    "candidate": "props-nb-monotone-cal-v1",
+    "baseline": "props-nb-minutes-rate-v1",
+    "maxStaleDays": 7,
+    "notBefore": "2026-11-21T03:37:17Z"
+   },
+   "status": "INSUFFICIENT_DATA",
+   "result": {
+    "evidence": "forward",
+    "observations": 625,
+    "dates": 13,
+    "clusters": 22,
+    "decisions": 39,
+    "details": {
+     "candidate": "props-nb-monotone-cal-v1",
+     "baseline": "props-nb-minutes-rate-v1",
+     "pairs": 625,
+     "dates": 13,
+     "games": 22,
+     "candidateBrier": 0.2626442593837499,
+     "baselineBrier": 0.2652469593698768,
+     "interval": {
+      "lower95": -0.005008501651529755,
+      "upper95": -0.00010600541799558736,
+      "games": 22
+     },
+     "failed": [
+      "min_dates",
+      "min_games",
+      "min_decisions",
+      "brier_interval"
+     ],
+     "refusedAfterLock": 0,
+     "invalidPredictions": 0,
+     "excludedBeforeRegistration": 819,
+     "invalidGrades": 0,
+     "metadataConflicts": 0,
+     "unpaired": 320,
+     "ungraded": 23,
+     "latestCandidateAt": "2026-12-11T23:38:42.84006+00:00",
+     "stale": false
+    },
+    "disposition": "NO_CLEAR_EFFECT",
+    "reason": "Collecting: 625 paired lines, 13 dates, 22 games; gate needs 500/14/50.",
+    "candidate": "props-nb-monotone-cal-v1",
+    "baseline": "props-nb-minutes-rate-v1",
+    "pairs": 625,
+    "games": 22,
+    "candidateBrier": 0.2626442593837499,
+    "baselineBrier": 0.2652469593698768,
+    "interval": {
+     "lower95": -0.005008501651529755,
+     "upper95": -0.00010600541799558736,
+     "games": 22
+    },
+    "failed": [
+     "min_dates",
+     "min_games",
+     "min_decisions",
+     "brier_interval"
+    ],
+    "refusedAfterLock": 0,
+    "invalidPredictions": 0,
+    "excludedBeforeRegistration": 819,
+    "invalidGrades": 0,
+    "metadataConflicts": 0,
+    "unpaired": 320,
+    "ungraded": 23,
+    "latestCandidateAt": "2026-12-11T23:38:42.84006+00:00",
+    "stale": false
+   },
+   "disposition": "NO_CLEAR_EFFECT",
+   "source": "existing",
+   "registeredAt": "2026-11-28T19:18:05.825962+00:00",
+   "history": [
+    {
+     "at": "2026-11-28T19:18:05.825962+00:00",
+     "from": null,
+     "to": "RUNNING",
+     "reason": "registered",
+     "inputFingerprint": null
+    },
+    {
+     "at": "2026-11-28T20:11:55.191Z",
+     "from": "RUNNING",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 0/500, dates 0/14, clusters 0/50, decisions 0/100",
+     "inputFingerprint": "df46d79279a77e757c39a33e07563f6b885778a76b1e6cc7cdf2ec74342f9eab"
+    },
+    {
+     "at": "2026-11-29T10:34:51.724Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 46/500, dates 1/14, clusters 2/50, decisions 5/100",
+     "inputFingerprint": "536a39fcc027130531da624520a01805e816c114b223ee9116b650ea22e57c4a"
+    },
+    {
+     "at": "2026-11-30T10:34:44.034Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 98/500, dates 2/14, clusters 4/50, decisions 13/100",
+     "inputFingerprint": "3ddfa2406e0e330ee4a70bc04feb103918ac31620252d4f096e227d62cbdadbc"
+    },
+    {
+     "at": "2026-12-01T10:34:16.270Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 139/500, dates 3/14, clusters 6/50, decisions 17/100",
+     "inputFingerprint": "ed39310f47d682319e1e8253d224674324d6471ce47333fdc7eaf22ffd039f45"
+    },
+    {
+     "at": "2026-12-02T10:34:26.719Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 161/500, dates 4/14, clusters 7/50, decisions 21/100",
+     "inputFingerprint": "d56f2f8e4263094c181125f304957356114b01637fa7d3b0fe54f835a9d461e4"
+    },
+    {
+     "at": "2026-12-03T10:34:28.547Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 236/500, dates 5/14, clusters 9/50, decisions 25/100",
+     "inputFingerprint": "ab7fb0b6941e5b2f852b87cba50a913b4b249b562501c48db29a9abd98b14a63"
+    },
+    {
+     "at": "2026-12-03T16:29:59.952Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 236/500, dates 5/14, clusters 9/50, decisions 25/100",
+     "inputFingerprint": "6fe9bb7774c7d1e6fdfe3918efa016d43b967c98954d2f3a7ed67467b11919b2"
+    },
+    {
+     "at": "2026-12-04T16:29:46.978Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 299/500, dates 6/14, clusters 11/50, decisions 29/100",
+     "inputFingerprint": "c37560e934b2ead57ebfd54613ce231afd5211b2cdead00defdd3a16be59a3fd"
+    },
+    {
+     "at": "2026-12-05T10:34:22.874Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 327/500, dates 7/14, clusters 12/50, decisions 31/100",
+     "inputFingerprint": "8dd8fe6abe60490a980a07002b7f1cf28f9af2392043209525450d23626fc0a4"
+    },
+    {
+     "at": "2026-12-06T10:34:30.713Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 383/500, dates 8/14, clusters 14/50, decisions 33/100",
+     "inputFingerprint": "086e884782185456f5aeb6a21f80faef642bf33a5b610b3e4b92494dfb5441d4"
+    },
+    {
+     "at": "2026-12-07T10:34:22.067Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 413/500, dates 9/14, clusters 15/50, decisions 34/100",
+     "inputFingerprint": "8280e63cfd66fc1d8813631fdd9e098568451ed6291b538916606d2b4f483a24"
+    },
+    {
+     "at": "2026-12-08T10:34:48.282Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: observations 461/500, dates 10/14, clusters 17/50, decisions 36/100",
+     "inputFingerprint": "d515090860a076baf98f0a3fd2f8570485f6e16a80c23156ec5e680f623e6110"
+    },
+    {
+     "at": "2026-12-09T10:34:39.937Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: dates 11/14, clusters 19/50, decisions 37/100",
+     "inputFingerprint": "a1da75a3b30610f78eaf2878d64a0fc00a0c628e7eb9b2d40990121e387d6205"
+    },
+    {
+     "at": "2026-12-11T10:34:18.561Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: dates 12/14, clusters 21/50, decisions 39/100",
+     "inputFingerprint": "656653057a801429f6509ba5537f19b7d08c08ad41bff98f35dd392827d39774"
+    },
+    {
+     "at": "2026-12-12T10:34:11.642Z",
+     "from": "INSUFFICIENT_DATA",
+     "to": "INSUFFICIENT_DATA",
+     "reason": "Forward sample below the registered minimums: dates 13/14, clusters 22/50, decisions 39/100",
+     "inputFingerprint": "3a8f6e6fe8a7101d920382e2d4b3c18b9f612982986ef1713f19aba1b5eae144"
+    }
+   ]
+  }
+ ]
+}
