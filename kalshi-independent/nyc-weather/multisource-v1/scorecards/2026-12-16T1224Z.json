@@ -1,0 +1,105 @@
+{
+ "schema": "kalshi-weather-multisource-paper-scorecard-v1",
+ "at": "2026-12-16T12:24:08.740Z",
+ "anchor": "DAY_AHEAD",
+ "inputsDigest": "54f9096b71421cf0b43cbea6600c46269df55f2220f3b831d8ff47c616b7e79e",
+ "inputsRetrievedAt": "2026-12-16T12:23:44.485674+00:00",
+ "inputsCapturedAt": "2026-12-16T12:23:44.485621+00:00",
+ "frozenNow": [
+  "2026-12-17-DAY_AHEAD"
+ ],
+ "gradedNow": [],
+ "skipped": {},
+ "outcomeConflicts": [],
+ "summary": [
+  {
+   "anchor": "DAY_AHEAD",
+   "frozen": 21,
+   "awaitingHistory": 0,
+   "graded": 19,
+   "ungraded": 2,
+   "missedSince": [],
+   "firstDate": "2026-11-27",
+   "lastDate": "2026-12-17",
+   "meanCrps": {
+    "COMBINED": 0.763751,
+    "NBM_RAW": 1.075823,
+    "NBM_CORRECTED": 1.071731,
+    "GFS_MOS_RAW": 1.217938,
+    "GFS_MOS_CORRECTED": 1.199203,
+    "NBM_NATIVE": 1.114795,
+    "CLIMATOLOGY": 4.214783
+   },
+   "coverage80": 0.947368,
+   "vsBest": {
+    "against": "NBM_CORRECTED",
+    "n": 19,
+    "mean": -0.307979,
+    "lower95": -0.610074,
+    "upper95": -0.20594
+   },
+   "disposition": "NO_CLEAR_EFFECT",
+   "reason": "19/50 graded forward days."
+  },
+  {
+   "anchor": "SAME_DAY",
+   "frozen": 20,
+   "awaitingHistory": 0,
+   "graded": 19,
+   "ungraded": 1,
+   "missedSince": [
+    "2026-12-15"
+   ],
+   "firstDate": "2026-11-26",
+   "lastDate": "2026-12-16",
+   "meanCrps": {
+    "COMBINED": 1.048805,
+    "NBM_RAW": 1.322029,
+    "NBM_CORRECTED": 1.321929,
+    "GFS_MOS_RAW": 1.549012,
+    "GFS_MOS_CORRECTED": 1.66067,
+    "NBM_NATIVE": 1.314159,
+    "CLIMATOLOGY": 4.140894
+   },
+   "coverage80": 0.842105,
+   "vsBest": {
+    "against": "NBM_NATIVE",
+    "n": 19,
+    "mean": -0.265355,
+    "lower95": -0.698323,
+    "upper95": 0.343073
+   },
+   "disposition": "NO_CLEAR_EFFECT",
+   "reason": "19/50 graded forward days."
+  }
+ ],
+ "readiness": {
+  "modelId": "knyc-multisource-emos-v1-research",
+  "paperForecasting": {
+   "status": "READY",
+   "missing": []
+  },
+  "ownerReview": {
+   "status": "NOT_READY",
+   "missing": [
+    "DAY_AHEAD: 19/50 graded forward days",
+    "DAY_AHEAD: forward rule NO_CLEAR_EFFECT",
+    "SAME_DAY: 19/50 graded forward days",
+    "SAME_DAY: forward rule NO_CLEAR_EFFECT"
+   ]
+  },
+  "exchange": "DISABLED",
+  "ordersEnabled": false,
+  "note": "PAPER forecasting means frozen forecasts graded against NWS CLI reports. It uses no market data and places no order. Exchange access is a separate owner decision."
+ },
+ "engineResult": {
+  "experimentId": "lab-weather-knyc-multisource-emos-v1",
+  "result": {
+   "evidence": "forward",
+   "disposition": "NO_CLEAR_EFFECT",
+   "observations": 19,
+   "dates": 19,
+   "reason": "DAY_AHEAD: NO_CLEAR_EFFECT, 19 graded forward days, 0 missed anchors (19/50 graded forward days.) SAME_DAY: NO_CLEAR_EFFECT, 19 graded forward days, 1 missed anchors (19/50 graded forward days.) Frozen before each anchor; forecast accuracy only, no market data."
+  }
+ }
+}
