@@ -1,10 +1,10 @@
 {
  "schemaVersion": "ops-status-v1",
- "generatedAt": "2026-12-18T01:57:33.896Z",
+ "generatedAt": "2026-12-18T01:58:34.387Z",
  "timezoneShown": "America/Denver",
  "monitorRun": {
-  "id": 50205403824,
-  "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/50205403824",
+  "id": 50205414762,
+  "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/50205414762",
   "event": "workflow_run"
  },
  "overall": {
@@ -770,7 +770,7 @@
    "workflowStatus": "OK",
    "dailyEvidence": {
     "schemaVersion": "noaa-daily-memory-health-v1",
-    "checkedAt": "2026-12-18T01:57:47.204Z",
+    "checkedAt": "2026-12-18T01:58:47.120Z",
     "state": "OK",
     "issues": [],
     "requiredForecastDate": "2026-12-17",
@@ -995,7 +995,7 @@
     "id": 50205414762,
     "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/50205414762",
     "event": "workflow_run",
-    "status": "pending",
+    "status": "in_progress",
     "conclusion": null,
     "startedAt": "2026-12-18T01:57:29.000Z",
     "finishedAt": null,
@@ -1005,20 +1005,20 @@
     "id": 50205414762,
     "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/50205414762",
     "event": "workflow_run",
-    "status": "pending",
+    "status": "in_progress",
     "conclusion": null,
     "startedAt": "2026-12-18T01:57:29.000Z",
     "finishedAt": null,
     "headSha": "4f16d61581a62a159dabfdb9f55124361affd97f"
    },
    "lastSuccess": {
-    "id": 50202482852,
-    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/50202482852",
+    "id": 50205403824,
+    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/50205403824",
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "success",
-    "startedAt": "2026-12-18T01:36:01.000Z",
-    "finishedAt": "2026-12-18T01:36:56.000Z",
+    "startedAt": "2026-12-18T01:57:24.000Z",
+    "finishedAt": "2026-12-18T01:58:17.000Z",
     "headSha": "4f16d61581a62a159dabfdb9f55124361affd97f"
    },
    "lastFailure": null,
@@ -1167,98 +1167,98 @@
   },
   "kalshi": {
    "schemaVersion": "kalshi-research-health-v1",
-   "checkedAt": "2026-12-18T01:57:49.985Z",
+   "checkedAt": "2026-12-18T01:58:50.153Z",
    "state": "OK",
    "issues": []
   }
  },
  "site": {
   "url": "https://sports-edge-eta.vercel.app",
-  "checkedAt": "2026-12-18T01:58:11.960Z",
+  "checkedAt": "2026-12-18T01:59:05.941Z",
   "ok": true,
   "checks": [
    {
     "name": "Overview page",
     "ok": true,
-    "ms": 6260,
+    "ms": 5818,
     "detail": "HTTP 200"
    },
    {
     "name": "Ask SportsEdge page",
     "ok": true,
-    "ms": 431,
+    "ms": 388,
     "detail": "HTTP 200"
    },
    {
     "name": "Automation page",
     "ok": true,
-    "ms": 4493,
+    "ms": 4109,
     "detail": "HTTP 200"
    },
    {
     "name": "Strategy research page",
     "ok": true,
-    "ms": 172,
+    "ms": 156,
     "detail": "HTTP 200"
    },
    {
     "name": "PrizePicks page",
     "ok": true,
-    "ms": 4212,
+    "ms": 4081,
     "detail": "HTTP 200"
    },
    {
     "name": "Chat: sports",
     "ok": true,
-    "ms": 4946,
+    "ms": 239,
     "detail": "answered"
    },
    {
     "name": "Chat: research and follow-up",
     "ok": true,
-    "ms": 259,
+    "ms": 220,
     "detail": "answered"
    },
    {
     "name": "Chat: combined status",
     "ok": true,
-    "ms": 154,
+    "ms": 132,
     "detail": "answered"
    },
    {
     "name": "Chat: health briefing",
     "ok": true,
-    "ms": 151,
+    "ms": 142,
     "detail": "answered"
    },
    {
     "name": "Owner protection: stock account in chat",
     "ok": true,
-    "ms": 54,
+    "ms": 107,
     "detail": "requires sign-in"
    },
    {
     "name": "Owner protection: session probe",
     "ok": true,
-    "ms": 88,
+    "ms": 102,
     "detail": "no owner access"
    },
    {
     "name": "Owner protection: stock autopilot API",
     "ok": true,
-    "ms": 71,
+    "ms": 105,
     "detail": "HTTP 401"
    },
    {
     "name": "Owner protection: cron kickoff",
     "ok": true,
-    "ms": 831,
+    "ms": 357,
     "detail": "HTTP 401"
    },
    {
     "name": "Owner protection: backup scheduler",
     "ok": true,
-    "ms": 98,
+    "ms": 108,
     "detail": "HTTP 401"
    }
   ],
