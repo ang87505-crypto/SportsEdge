@@ -11,9 +11,9 @@
    "active": false,
    "forward": {
     "firstExecution": "2026-12-01",
-    "sessions": 13,
+    "sessions": 14,
     "status": "INSUFFICIENT FORWARD SAMPLE",
-    "totalReturn": -0.05182283633333307
+    "totalReturn": -0.028831169666666545
    },
    "historical": {
     "asLive": {
@@ -42,9 +42,9 @@
    "active": false,
    "forward": {
     "firstExecution": "2026-11-10",
-    "sessions": 27,
+    "sessions": 28,
     "status": "INSUFFICIENT FORWARD SAMPLE",
-    "totalReturn": -0.006535200966666599
+    "totalReturn": 0.0035111323666667804
    },
    "historical": null,
    "id": "qmom-disclosure-follower-v1"
@@ -53,9 +53,9 @@
    "active": false,
    "forward": {
     "firstExecution": "2026-11-10",
-    "sessions": 27,
+    "sessions": 28,
     "status": "INSUFFICIENT FORWARD SAMPLE",
-    "totalReturn": -0.062079718333333256
+    "totalReturn": -0.04980005166666657
    },
    "historical": {
     "asLive": {
@@ -86,7 +86,7 @@
  "capital": 30000.0,
  "daily": {
   "datasetFingerprint": "1f22939a0068b34e09a8c4249b2d764e4f375ab526c26a456a50b7841a01102e",
-  "forwardAt": "2026-12-18T08:27:14Z",
+  "forwardAt": "2026-12-19T04:43:47Z",
   "historicalAt": "2026-12-04T05:22:28Z",
   "overall": "NONE QUALIFIES",
   "prereg": "docs/STOCK_DAILY_STRATEGIES_PREREG_2026_11_10.md",
@@ -96,15 +96,15 @@
     "forward": {
      "firstExecution": "2026-11-10",
      "lastTargets": {
+      "ABT": 0.2,
       "ACN": 0.2,
       "CMG": 0.2,
-      "CRM": 0.2,
-      "GE": 0.2,
-      "PFE": 0.2
+      "MDT": 0.2,
+      "TJX": 0.2
      },
-     "sessions": 27,
+     "sessions": 28,
      "status": "INSUFFICIENT FORWARD SAMPLE",
-     "totalReturn": -0.15700105896666416
+     "totalReturn": -0.14424361963333077
     },
     "historical": {
      "asLive": {
@@ -149,15 +149,15 @@
     "forward": {
      "firstExecution": "2026-11-10",
      "lastTargets": {
-      "AMT": 0.2,
+      "AMD": 0.2,
       "AVGO": 0.2,
-      "EQIX": 0.2,
-      "META": 0.2,
-      "MU": 0.2
+      "MU": 0.2,
+      "ORCL": 0.2,
+      "QCOM": 0.2
      },
-     "sessions": 27,
+     "sessions": 28,
      "status": "INSUFFICIENT FORWARD SAMPLE",
-     "totalReturn": -0.1267470029999992
+     "totalReturn": -0.12656875699999925
     },
     "historical": {
      "asLive": {
@@ -202,7 +202,7 @@
     "forward": {
      "firstExecution": "2026-11-10",
      "lastTargets": {},
-     "sessions": 27,
+     "sessions": 28,
      "status": "INSUFFICIENT FORWARD SAMPLE",
      "totalReturn": 0.0
     },
@@ -241,8 +241,8 @@
   ]
  },
  "datasetFingerprint": "1262ba60f3cdfe7e832c496f22e224135a09328544b86086bf8380ec640229e1",
- "forwardAt": "2026-12-18T08:26:57Z",
- "generatedAt": "2026-12-18T08:27:32Z",
+ "forwardAt": "2026-12-19T04:43:44Z",
+ "generatedAt": "2026-12-19T04:43:51Z",
  "historicalAt": "2026-12-04T05:21:40Z",
  "lab": {
   "benchmarks": {
@@ -265,78 +265,78 @@
   "experiment": "lab-stock-psychology-v1",
   "forward": {
    "firstDecision": "2026-11-16",
-   "frozenRows": 40,
+   "frozenRows": 50,
    "minWeeks": 26,
    "variants": {
     "base": {
-     "latest_session": "2026-12-14",
-     "pending": 1,
+     "latest_session": "2026-12-21",
+     "pending": 2,
      "status": "collecting",
      "total_return": -0.038201565145809746,
      "weeks": 3
     },
     "base+attention_spike": {
-     "latest_session": "2026-12-14",
-     "pending": 1,
+     "latest_session": "2026-12-21",
+     "pending": 2,
      "status": "collecting",
      "total_return": -0.038201565145809746,
      "weeks": 3
     },
     "base+market_regime": {
-     "latest_session": "2026-12-14",
+     "latest_session": "2026-12-21",
      "pending": 1,
      "status": "collecting",
      "total_return": -0.019126007459311478,
-     "weeks": 3
+     "weeks": 4
     },
     "base+short_term_overreaction": {
-     "latest_session": "2026-12-14",
-     "pending": 1,
+     "latest_session": "2026-12-21",
+     "pending": 2,
      "status": "collecting",
      "total_return": -0.038201565145809746,
      "weeks": 3
     },
     "base+volatility_shock": {
-     "latest_session": "2026-12-14",
-     "pending": 1,
+     "latest_session": "2026-12-21",
+     "pending": 2,
      "status": "collecting",
      "total_return": -0.038201565145809746,
      "weeks": 3
     },
     "combined": {
-     "latest_session": "2026-12-14",
+     "latest_session": "2026-12-21",
      "pending": 1,
      "status": "collecting",
      "total_return": -0.019126007459311478,
-     "weeks": 3
+     "weeks": 4
     },
     "combined-attention_spike": {
-     "latest_session": "2026-12-14",
+     "latest_session": "2026-12-21",
      "pending": 1,
      "status": "collecting",
      "total_return": -0.019126007459311478,
-     "weeks": 3
+     "weeks": 4
     },
     "combined-market_regime": {
-     "latest_session": "2026-12-14",
-     "pending": 1,
+     "latest_session": "2026-12-21",
+     "pending": 2,
      "status": "collecting",
      "total_return": -0.038201565145809746,
      "weeks": 3
     },
     "combined-short_term_overreaction": {
-     "latest_session": "2026-12-14",
+     "latest_session": "2026-12-21",
      "pending": 1,
      "status": "collecting",
      "total_return": -0.019126007459311478,
-     "weeks": 3
+     "weeks": 4
     },
     "combined-volatility_shock": {
-     "latest_session": "2026-12-14",
+     "latest_session": "2026-12-21",
      "pending": 1,
      "status": "collecting",
      "total_return": -0.019126007459311478,
-     "weeks": 3
+     "weeks": 4
     }
    }
   },
@@ -459,14 +459,14 @@
   "experiment": "lab-stock-holdrank10-wholeshare",
   "forward": {
    "holdrank10": {
-    "latest_session": "2026-12-14",
-    "pending": 1,
+    "latest_session": "2026-12-21",
+    "pending": 2,
     "status": "collecting",
     "total_return": -0.028413173239078326,
     "weeks": 2
    }
   },
-  "frozenRows": 3
+  "frozenRows": 4
  },
  "limitations": [
   "Historical results use previously inspected data and a survivorship-biased stock universe.",
@@ -493,8 +493,8 @@
     "items": 1
    },
    "lastSuccessAt": "2026-12-18T08:26:56Z",
-   "retrievedAt": "2026-12-18T08:26:56Z",
-   "status": "OK"
+   "retrievedAt": "2026-12-19T04:43:43Z",
+   "status": "PARSE_FAILED"
   },
   {
    "id": "sec-company-tickers",
@@ -512,8 +512,8 @@
     "failed": [],
     "items": 3
    },
-   "lastSuccessAt": "2026-12-18T08:26:56Z",
-   "retrievedAt": "2026-12-18T08:26:56Z",
+   "lastSuccessAt": "2026-12-19T04:43:43Z",
+   "retrievedAt": "2026-12-19T04:43:43Z",
    "status": "OK"
   },
   {
