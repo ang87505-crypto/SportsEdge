@@ -1,11 +1,11 @@
 {
  "schemaVersion": "ops-status-v1",
- "generatedAt": "2026-12-22T12:04:58.656Z",
+ "generatedAt": "2026-12-22T12:34:48.121Z",
  "timezoneShown": "America/Denver",
  "monitorRun": {
-  "id": 51052834801,
-  "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/51052834801",
-  "event": "workflow_run"
+  "id": 51058709322,
+  "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/51058709322",
+  "event": "schedule"
  },
  "overall": {
   "state": "ATTENTION",
@@ -547,23 +547,23 @@
    "workflowState": "active",
    "running": null,
    "lastRun": {
-    "id": 51021827088,
-    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/51021827088",
+    "id": 51055921881,
+    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/51055921881",
     "event": "workflow_dispatch",
     "status": "completed",
     "conclusion": "success",
-    "startedAt": "2026-12-22T09:25:39.000Z",
-    "finishedAt": "2026-12-22T09:29:47.000Z",
+    "startedAt": "2026-12-22T12:20:30.000Z",
+    "finishedAt": "2026-12-22T12:24:37.000Z",
     "headSha": "4f16d61581a62a159dabfdb9f55124361affd97f"
    },
    "lastSuccess": {
-    "id": 51021827088,
-    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/51021827088",
+    "id": 51055921881,
+    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/51055921881",
     "event": "workflow_dispatch",
     "status": "completed",
     "conclusion": "success",
-    "startedAt": "2026-12-22T09:25:39.000Z",
-    "finishedAt": "2026-12-22T09:29:47.000Z",
+    "startedAt": "2026-12-22T12:20:30.000Z",
+    "finishedAt": "2026-12-22T12:24:37.000Z",
     "headSha": "4f16d61581a62a159dabfdb9f55124361affd97f"
    },
    "lastFailure": {
@@ -717,8 +717,8 @@
    "workflow": "kalshi-independent-weather-memory.yml",
    "note": "Daily forecast, CLI, grade and scorecard are verified from saved bytes. Late/missed primary and backup firings remain visible; this monitor never changes the frozen capture horizon or recollects a missed forecast.",
    "historyUrl": "https://github.com/ang87505-crypto/SportsEdge/actions/workflows/kalshi-independent-weather-memory.yml",
-   "status": "OK",
-   "detail": "Verified forecast 2026-12-22 and graded outcome 2026-12-20. Last run succeeded.",
+   "status": "RAN_LATE",
+   "detail": "Verified forecast 2026-12-22 and graded outcome 2026-12-20. Daily evidence is complete; planned firings remain late/missed. See original slot counts and capture timestamps.",
    "workflowState": "active",
    "running": null,
    "lastRun": {
@@ -763,9 +763,9 @@
    },
    "consecutiveFailures": 0,
    "slots7d": {
-    "due": 26,
-    "missed": 14,
-    "lastMissedAt": "2026-12-22T01:11:00.000Z"
+    "due": 27,
+    "missed": 15,
+    "lastMissedAt": "2026-12-22T09:17:00.000Z"
    },
    "nextPlanned": [
     "2026-12-23T01:11:00.000Z",
@@ -776,10 +776,10 @@
     "17 9,11 * * *"
    ],
    "stuckQueued": 0,
-   "workflowStatus": "OK",
+   "workflowStatus": "MISSED_SLOT",
    "dailyEvidence": {
     "schemaVersion": "noaa-daily-memory-health-v1",
-    "checkedAt": "2026-12-22T12:05:12.771Z",
+    "checkedAt": "2026-12-22T12:35:01.532Z",
     "state": "OK",
     "issues": [],
     "requiredForecastDate": "2026-12-22",
@@ -1002,33 +1002,33 @@
    "detail": "Last run succeeded.",
    "workflowState": "active",
    "running": {
-    "id": 51052834801,
-    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/51052834801",
-    "event": "workflow_run",
+    "id": 51058709322,
+    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/51058709322",
+    "event": "schedule",
     "status": "in_progress",
     "conclusion": null,
-    "startedAt": "2026-12-22T12:04:45.000Z",
+    "startedAt": "2026-12-22T12:34:36.000Z",
     "finishedAt": null,
     "headSha": "4f16d61581a62a159dabfdb9f55124361affd97f"
    },
    "lastRun": {
-    "id": 51052834801,
-    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/51052834801",
-    "event": "workflow_run",
+    "id": 51058709322,
+    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/51058709322",
+    "event": "schedule",
     "status": "in_progress",
     "conclusion": null,
-    "startedAt": "2026-12-22T12:04:45.000Z",
+    "startedAt": "2026-12-22T12:34:36.000Z",
     "finishedAt": null,
     "headSha": "4f16d61581a62a159dabfdb9f55124361affd97f"
    },
    "lastSuccess": {
-    "id": 51035518970,
-    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/51035518970",
+    "id": 51052834801,
+    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/51052834801",
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "success",
-    "startedAt": "2026-12-22T10:35:04.000Z",
-    "finishedAt": "2026-12-22T10:35:56.000Z",
+    "startedAt": "2026-12-22T12:04:45.000Z",
+    "finishedAt": "2026-12-22T12:05:42.000Z",
     "headSha": "4f16d61581a62a159dabfdb9f55124361affd97f"
    },
    "lastFailure": null,
@@ -1177,98 +1177,98 @@
   },
   "kalshi": {
    "schemaVersion": "kalshi-research-health-v1",
-   "checkedAt": "2026-12-22T12:05:15.664Z",
+   "checkedAt": "2026-12-22T12:35:04.555Z",
    "state": "OK",
    "issues": []
   }
  },
  "site": {
   "url": "https://sports-edge-eta.vercel.app",
-  "checkedAt": "2026-12-22T12:05:36.837Z",
+  "checkedAt": "2026-12-22T12:35:26.403Z",
   "ok": true,
   "checks": [
    {
     "name": "Overview page",
     "ok": true,
-    "ms": 6100,
+    "ms": 6422,
     "detail": "HTTP 200"
    },
    {
     "name": "Ask SportsEdge page",
     "ok": true,
-    "ms": 436,
+    "ms": 456,
     "detail": "HTTP 200"
    },
    {
     "name": "Automation page",
     "ok": true,
-    "ms": 3435,
+    "ms": 4030,
     "detail": "HTTP 200"
    },
    {
     "name": "Strategy research page",
     "ok": true,
-    "ms": 146,
+    "ms": 96,
     "detail": "HTTP 200"
    },
    {
     "name": "PrizePicks page",
     "ok": true,
-    "ms": 3390,
+    "ms": 3824,
     "detail": "HTTP 200"
    },
    {
     "name": "Chat: sports",
     "ok": true,
-    "ms": 6333,
+    "ms": 5877,
     "detail": "answered"
    },
    {
     "name": "Chat: research and follow-up",
     "ok": true,
-    "ms": 175,
+    "ms": 132,
     "detail": "answered"
    },
    {
     "name": "Chat: combined status",
     "ok": true,
-    "ms": 115,
+    "ms": 69,
     "detail": "answered"
    },
    {
     "name": "Chat: health briefing",
     "ok": true,
-    "ms": 151,
+    "ms": 113,
     "detail": "answered"
    },
    {
     "name": "Owner protection: stock account in chat",
     "ok": true,
-    "ms": 70,
+    "ms": 44,
     "detail": "requires sign-in"
    },
    {
     "name": "Owner protection: session probe",
     "ok": true,
-    "ms": 68,
+    "ms": 32,
     "detail": "no owner access"
    },
    {
     "name": "Owner protection: stock autopilot API",
     "ok": true,
-    "ms": 96,
+    "ms": 145,
     "detail": "HTTP 401"
    },
    {
     "name": "Owner protection: cron kickoff",
     "ok": true,
-    "ms": 830,
+    "ms": 780,
     "detail": "HTTP 401"
    },
    {
     "name": "Owner protection: backup scheduler",
     "ok": true,
-    "ms": 86,
+    "ms": 46,
     "detail": "HTTP 401"
    }
   ],
