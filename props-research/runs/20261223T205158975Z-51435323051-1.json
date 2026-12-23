@@ -1,0 +1,115 @@
+{
+ "schema": "props-research-evidence-v1",
+ "asOf": "2026-12-23T20:51:58.975Z",
+ "runId": "51435323051-1",
+ "sourceCommit": "4f16d61581a62a159dabfdb9f55124361affd97f",
+ "activeModel": "props-nb-minutes-rate-v1",
+ "protocolSha256": "9d28ceb335b79372c397931c04bc283822f3fa5d36528041f5b24b3145531e60",
+ "gap": {
+  "version": "props-gap-shrink-v1",
+  "protocolId": "props-gap-shrink-20261112-v1",
+  "forwardStartsAt": "2026-11-12T12:00:00Z",
+  "baseline": {
+   "n": 1683,
+   "brier": 0.2684854476187302,
+   "logLoss": 0.782727119860885
+  },
+  "candidate": {
+   "n": 1683,
+   "brier": 0.2655476368097284,
+   "logLoss": 0.7757558480926842
+  },
+  "progress": {
+   "dates": 33,
+   "games": 59,
+   "pending": 0,
+   "voided": 50,
+   "preRegistration": 216,
+   "invalid": 0,
+   "missingMean": 0
+  },
+  "interval": {
+   "lower95": -0.004929045057047717,
+   "upper95": -0.0009220916419789631
+  },
+  "status": "no_improvement_yet",
+  "promotionEnabled": false,
+  "profitabilityDemonstrated": false
+ },
+ "challengersV2": {
+  "version": "lab-sports-challengers-v2",
+  "specSha256": "eee835a55f01aa22f3b7c25eea0b5c42138724a459ac31b6fe61397c1d8195d9",
+  "artifactSha256": "5a61e9c9ccfec3b3b02595c53e2796fb86b00eb3d8a3316aabc99cb4bc4fedf6",
+  "forwardStartsAt": "2026-11-14T00:00:00Z",
+  "baseline": {
+   "n": 1555,
+   "brier": 0.2657909205139937,
+   "logLoss": 0.7778183378293002,
+   "variant": "recal"
+  },
+  "variants": {
+   "side_asym": {
+    "experimentId": "lab-sports-challengers-v2-side-asym",
+    "candidate": {
+     "n": 1555,
+     "brier": 0.26652282829939966,
+     "logLoss": 0.7795924980055341
+    },
+    "interval": {
+     "lower95": -0.0002871433820606554,
+     "upper95": 0.0018219027121699227
+    }
+   },
+   "uncertainty": {
+    "experimentId": "lab-sports-challengers-v2-uncertainty",
+    "candidate": {
+     "n": 1555,
+     "brier": 0.26637184091883553,
+     "logLoss": 0.7790443012639758
+    },
+    "interval": {
+     "lower95": -0.00006217502035052586,
+     "upper95": 0.0011749349967875766
+    }
+   },
+   "line_gap": {
+    "experimentId": "lab-sports-challengers-v2-line-gap",
+    "candidate": {
+     "n": 1555,
+     "brier": 0.2669810170003598,
+     "logLoss": 0.7804755080260695
+    },
+    "interval": {
+     "lower95": 0.0002848729430891213,
+     "upper95": 0.002066779817610721
+    }
+   },
+   "all_new": {
+    "experimentId": "lab-sports-challengers-v2-all-new",
+    "candidate": {
+     "n": 1555,
+     "brier": 0.2669183376920299,
+     "logLoss": 0.7803811732797603
+    },
+    "interval": {
+     "lower95": 0.00011485610030672088,
+     "upper95": 0.0022340479335293687
+    }
+   }
+  },
+  "progress": {
+   "lines": 1555,
+   "dates": 31,
+   "games": 55,
+   "pending": 0,
+   "voided": 50,
+   "preRegistration": 344,
+   "invalid": 0,
+   "missingInputs": 0
+  },
+  "status": "sample_gate_met_review_required",
+  "promotionEnabled": false,
+  "profitabilityDemonstrated": false
+ },
+ "sha256": "d088f46370014c61517438ec45bf34423efec44ba66b5c358055d919190b717f"
+}
