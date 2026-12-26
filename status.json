@@ -1,17 +1,18 @@
 {
  "schemaVersion": "ops-status-v1",
- "generatedAt": "2026-12-26T16:39:14.106Z",
+ "generatedAt": "2026-12-26T16:44:40.261Z",
  "timezoneShown": "America/Denver",
  "monitorRun": {
-  "id": 51976676049,
-  "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/51976676049",
+  "id": 51977320316,
+  "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/51977320316",
   "event": "workflow_run"
  },
  "overall": {
   "state": "ATTENTION",
   "attention": [
    "props-learn",
-   "research-engine"
+   "research-engine",
+   "kalshi-weather"
   ]
  },
  "jobs": [
@@ -118,23 +119,23 @@
    "workflowState": "active",
    "running": null,
    "lastRun": {
-    "id": 51883852788,
-    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/51883852788",
-    "event": "schedule",
+    "id": 51977236406,
+    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/51977236406",
+    "event": "workflow_dispatch",
     "status": "completed",
     "conclusion": "success",
-    "startedAt": "2026-12-26T02:26:43.000Z",
-    "finishedAt": "2026-12-26T02:27:36.000Z",
+    "startedAt": "2026-12-26T16:43:43.000Z",
+    "finishedAt": "2026-12-26T16:44:23.000Z",
     "headSha": "4f16d61581a62a159dabfdb9f55124361affd97f"
    },
    "lastSuccess": {
-    "id": 51883852788,
-    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/51883852788",
-    "event": "schedule",
+    "id": 51977236406,
+    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/51977236406",
+    "event": "workflow_dispatch",
     "status": "completed",
     "conclusion": "success",
-    "startedAt": "2026-12-26T02:26:43.000Z",
-    "finishedAt": "2026-12-26T02:27:36.000Z",
+    "startedAt": "2026-12-26T16:43:43.000Z",
+    "finishedAt": "2026-12-26T16:44:23.000Z",
     "headSha": "4f16d61581a62a159dabfdb9f55124361affd97f"
    },
    "lastFailure": {
@@ -678,17 +679,26 @@
    "note": null,
    "historyUrl": "https://github.com/ang87505-crypto/SportsEdge/actions/workflows/research-engine.yml",
    "status": "FAILING",
-   "detail": "100 failed runs since the last success.",
+   "detail": "99 failed runs since the last success.",
    "workflowState": "active",
-   "running": null,
-   "lastRun": {
-    "id": 51976582329,
-    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/51976582329",
+   "running": {
+    "id": 51977320283,
+    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/51977320283",
     "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "failure",
-    "startedAt": "2026-12-26T16:38:14.000Z",
-    "finishedAt": "2026-12-26T16:39:01.000Z",
+    "status": "in_progress",
+    "conclusion": null,
+    "startedAt": "2026-12-26T16:44:25.000Z",
+    "finishedAt": null,
+    "headSha": "4f16d61581a62a159dabfdb9f55124361affd97f"
+   },
+   "lastRun": {
+    "id": 51977320283,
+    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/51977320283",
+    "event": "workflow_run",
+    "status": "in_progress",
+    "conclusion": null,
+    "startedAt": "2026-12-26T16:44:25.000Z",
+    "finishedAt": null,
     "headSha": "4f16d61581a62a159dabfdb9f55124361affd97f"
    },
    "lastSuccess": null,
@@ -703,11 +713,11 @@
     "headSha": "4f16d61581a62a159dabfdb9f55124361affd97f"
    },
    "lastScheduledSuccess": null,
-   "consecutiveFailures": 100,
+   "consecutiveFailures": 99,
    "slots7d": {
     "due": 7,
-    "missed": 4,
-    "lastMissedAt": "2026-12-22T17:47:00.000Z"
+    "missed": 5,
+    "lastMissedAt": "2026-12-23T17:47:00.000Z"
    },
    "nextPlanned": [
     "2026-12-26T17:47:00.000Z",
@@ -726,8 +736,8 @@
    "workflow": "kalshi-independent-weather-memory.yml",
    "note": "Daily forecast, CLI, grade and scorecard are verified from saved bytes. Late/missed primary and backup firings remain visible; this monitor never changes the frozen capture horizon or recollects a missed forecast.",
    "historyUrl": "https://github.com/ang87505-crypto/SportsEdge/actions/workflows/kalshi-independent-weather-memory.yml",
-   "status": "OK",
-   "detail": "Verified forecast 2026-12-26 and graded outcome 2026-12-25. Last run succeeded.",
+   "status": "FAILING",
+   "detail": "Daily NOAA archive check failed: CURRENT_FORECAST_UNAVAILABLE, NEXT_FORECAST_UNAVAILABLE, OUTCOME_FORECAST_UNAVAILABLE, SCORECARD_UNAVAILABLE. Workflow success is insufficient.",
    "workflowState": "active",
    "running": null,
    "lastRun": {
@@ -788,35 +798,20 @@
    "workflowStatus": "OK",
    "dailyEvidence": {
     "schemaVersion": "noaa-daily-memory-health-v1",
-    "checkedAt": "2026-12-26T16:39:26.408Z",
-    "state": "OK",
-    "issues": [],
+    "checkedAt": "2026-12-26T16:44:52.590Z",
+    "state": "UNAVAILABLE",
+    "issues": [
+     "CURRENT_FORECAST_UNAVAILABLE",
+     "NEXT_FORECAST_UNAVAILABLE",
+     "OUTCOME_FORECAST_UNAVAILABLE",
+     "SCORECARD_UNAVAILABLE"
+    ],
     "requiredForecastDate": "2026-12-26",
     "requiredOutcomeDate": "2026-12-25",
-    "forecast": {
-     "date": "2026-12-26",
-     "capturedAt": "2026-12-25T07:38:41.124Z",
-     "id": "9cfb8f2a8f98fc973a01eccc25bd8f74f1159edce87eb9e2611fa2dff9c0efec",
-     "hoursBeforeDay": 21.355
-    },
-    "nextForecast": {
-     "date": "2026-12-27",
-     "capturedAt": "2026-12-26T07:14:18.137Z",
-     "id": "cff2a263f7fd2354043f9f10d76931c9685817367746ba20c7179b652752b332",
-     "hoursBeforeDay": 21.762
-    },
-    "outcome": {
-     "date": "2026-12-25",
-     "fetchedAt": "2026-12-26T07:14:17.767Z",
-     "issuedAt": "2026-12-26T06:47:00.000Z",
-     "id": "bc559e03ff26705ab21f4a9e1af534cdef0ce3ff86cc743f626143fd10b8f9a3",
-     "gradeId": "3df8d373ba46027676c00a35968121716a050f36050768b6ce2fe1e8918e83b5"
-    },
-    "scorecard": {
-     "throughDate": "2026-12-25",
-     "days": 38,
-     "id": "ad0a8566e34505613214a0ed1cbec3e17c3573190916e632492f7cacf195720e"
-    }
+    "forecast": null,
+    "nextForecast": null,
+    "outcome": null,
+    "scorecard": null
    }
   },
   {
@@ -991,7 +986,7 @@
    "slots7d": {
     "due": 165,
     "missed": 165,
-    "lastMissedAt": "2026-12-26T12:43:00.000Z"
+    "lastMissedAt": "2026-12-26T13:43:00.000Z"
    },
    "nextPlanned": [],
    "schedule": [
@@ -1011,33 +1006,33 @@
    "detail": "Last run succeeded.",
    "workflowState": "active",
    "running": {
-    "id": 51976676049,
-    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/51976676049",
+    "id": 51977320316,
+    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/51977320316",
     "event": "workflow_run",
     "status": "in_progress",
     "conclusion": null,
-    "startedAt": "2026-12-26T16:39:03.000Z",
+    "startedAt": "2026-12-26T16:44:25.000Z",
     "finishedAt": null,
     "headSha": "4f16d61581a62a159dabfdb9f55124361affd97f"
    },
    "lastRun": {
-    "id": 51976676049,
-    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/51976676049",
+    "id": 51977320316,
+    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/51977320316",
     "event": "workflow_run",
     "status": "in_progress",
     "conclusion": null,
-    "startedAt": "2026-12-26T16:39:03.000Z",
+    "startedAt": "2026-12-26T16:44:25.000Z",
     "finishedAt": null,
     "headSha": "4f16d61581a62a159dabfdb9f55124361affd97f"
    },
    "lastSuccess": {
-    "id": 51975665526,
-    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/51975665526",
+    "id": 51976676049,
+    "url": "https://github.com/ang87505-crypto/SportsEdge/actions/runs/51976676049",
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "success",
-    "startedAt": "2026-12-26T16:30:40.000Z",
-    "finishedAt": "2026-12-26T16:31:43.000Z",
+    "startedAt": "2026-12-26T16:39:03.000Z",
+    "finishedAt": "2026-12-26T16:39:50.000Z",
     "headSha": "4f16d61581a62a159dabfdb9f55124361affd97f"
    },
    "lastFailure": null,
@@ -1186,98 +1181,98 @@
   },
   "kalshi": {
    "schemaVersion": "kalshi-research-health-v1",
-   "checkedAt": "2026-12-26T16:39:29.166Z",
+   "checkedAt": "2026-12-26T16:44:55.399Z",
    "state": "OK",
    "issues": []
   }
  },
  "site": {
   "url": "https://sports-edge-eta.vercel.app",
-  "checkedAt": "2026-12-26T16:39:46.126Z",
+  "checkedAt": "2026-12-26T16:45:17.575Z",
   "ok": true,
   "checks": [
    {
     "name": "Overview page",
     "ok": true,
-    "ms": 4355,
+    "ms": 4171,
     "detail": "HTTP 200"
    },
    {
     "name": "Ask SportsEdge page",
     "ok": true,
-    "ms": 447,
+    "ms": 571,
     "detail": "HTTP 200"
    },
    {
     "name": "Automation page",
     "ok": true,
-    "ms": 3169,
+    "ms": 4938,
     "detail": "HTTP 200"
    },
    {
     "name": "Strategy research page",
     "ok": true,
-    "ms": 57,
+    "ms": 228,
     "detail": "HTTP 200"
    },
    {
     "name": "PrizePicks page",
     "ok": true,
-    "ms": 3161,
+    "ms": 6512,
     "detail": "HTTP 200"
    },
    {
     "name": "Chat: sports",
     "ok": true,
-    "ms": 4629,
+    "ms": 3859,
     "detail": "answered"
    },
    {
     "name": "Chat: research and follow-up",
     "ok": true,
-    "ms": 114,
+    "ms": 245,
     "detail": "answered"
    },
    {
     "name": "Chat: combined status",
     "ok": true,
-    "ms": 74,
+    "ms": 141,
     "detail": "answered"
    },
    {
     "name": "Chat: health briefing",
     "ok": true,
-    "ms": 153,
+    "ms": 246,
     "detail": "answered"
    },
    {
     "name": "Owner protection: stock account in chat",
     "ok": true,
-    "ms": 25,
+    "ms": 214,
     "detail": "requires sign-in"
    },
    {
     "name": "Owner protection: session probe",
     "ok": true,
-    "ms": 35,
+    "ms": 106,
     "detail": "no owner access"
    },
    {
     "name": "Owner protection: stock autopilot API",
     "ok": true,
-    "ms": 48,
+    "ms": 107,
     "detail": "HTTP 401"
    },
    {
     "name": "Owner protection: cron kickoff",
     "ok": true,
-    "ms": 782,
+    "ms": 898,
     "detail": "HTTP 401"
    },
    {
     "name": "Owner protection: backup scheduler",
     "ok": true,
-    "ms": 48,
+    "ms": 116,
     "detail": "HTTP 401"
    }
   ],
@@ -1370,8 +1365,13 @@
   },
   {
    "id": "job:research-engine",
-   "text": "Learning engine: evaluate frozen predictions: 100 failed runs since the last success.",
+   "text": "Learning engine: evaluate frozen predictions: 99 failed runs since the last success.",
    "action": "Open https://github.com/ang87505-crypto/SportsEdge/actions/workflows/research-engine.yml and read the latest failed run."
+  },
+  {
+   "id": "job:kalshi-weather",
+   "text": "Kalshi research: independent NOAA collection: Daily NOAA archive check failed: CURRENT_FORECAST_UNAVAILABLE, NEXT_FORECAST_UNAVAILABLE, OUTCOME_FORECAST_UNAVAILABLE, SCORECARD_UNAVAILABLE. Workflow success is insufficient.",
+   "action": "Open https://github.com/ang87505-crypto/SportsEdge/actions/workflows/kalshi-independent-weather-memory.yml and read the latest failed run."
   },
   {
    "id": "props-control",
