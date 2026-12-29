@@ -11,9 +11,9 @@
    "active": false,
    "forward": {
     "firstExecution": "2026-12-01",
-    "sessions": 18,
+    "sessions": 19,
     "status": "INSUFFICIENT FORWARD SAMPLE",
-    "totalReturn": -0.00863683633333312
+    "totalReturn": -0.0006615029999996747
    },
    "historical": {
     "asLive": {
@@ -42,9 +42,9 @@
    "active": false,
    "forward": {
     "firstExecution": "2026-11-10",
-    "sessions": 32,
+    "sessions": 33,
     "status": "INSUFFICIENT FORWARD SAMPLE",
-    "totalReturn": 0.015267965699999886
+    "totalReturn": 0.011949132366666504
    },
    "historical": null,
    "id": "qmom-disclosure-follower-v1"
@@ -53,9 +53,9 @@
    "active": false,
    "forward": {
     "firstExecution": "2026-11-10",
-    "sessions": 32,
+    "sessions": 33,
     "status": "INSUFFICIENT FORWARD SAMPLE",
-    "totalReturn": -0.02952171833333317
+    "totalReturn": -0.03155005166666658
    },
    "historical": {
     "asLive": {
@@ -86,7 +86,7 @@
  "capital": 30000.0,
  "daily": {
   "datasetFingerprint": "1f22939a0068b34e09a8c4249b2d764e4f375ab526c26a456a50b7841a01102e",
-  "forwardAt": "2026-12-26T08:47:11Z",
+  "forwardAt": "2026-12-29T04:44:02Z",
   "historicalAt": "2026-12-04T05:22:28Z",
   "overall": "NONE QUALIFIES",
   "prereg": "docs/STOCK_DAILY_STRATEGIES_PREREG_2026_11_10.md",
@@ -96,15 +96,15 @@
     "forward": {
      "firstExecution": "2026-11-10",
      "lastTargets": {
-      "BKNG": 0.2,
-      "CRM": 0.2,
-      "MPC": 0.2,
-      "NOW": 0.2,
-      "OXY": 0.2
+      "AMAT": 0.2,
+      "AMD": 0.2,
+      "INTC": 0.2,
+      "LRCX": 0.2,
+      "MU": 0.2
      },
-     "sessions": 32,
+     "sessions": 33,
      "status": "INSUFFICIENT FORWARD SAMPLE",
-     "totalReturn": -0.1286998207999972
+     "totalReturn": -0.10500791779999696
     },
     "historical": {
      "asLive": {
@@ -149,15 +149,15 @@
     "forward": {
      "firstExecution": "2026-11-10",
      "lastTargets": {
-      "AVGO": 0.2,
       "F": 0.2,
       "GE": 0.2,
+      "GM": 0.2,
       "NUE": 0.2,
       "TMUS": 0.2
      },
-     "sessions": 32,
+     "sessions": 33,
      "status": "INSUFFICIENT FORWARD SAMPLE",
-     "totalReturn": -0.14022458633333224
+     "totalReturn": -0.14463412233333217
     },
     "historical": {
      "asLive": {
@@ -201,10 +201,12 @@
     "active": false,
     "forward": {
      "firstExecution": "2026-11-10",
-     "lastTargets": {},
-     "sessions": 32,
+     "lastTargets": {
+      "SPY": 1.0
+     },
+     "sessions": 33,
      "status": "INSUFFICIENT FORWARD SAMPLE",
-     "totalReturn": 0.0
+     "totalReturn": 0.001724600000000187
     },
     "historical": {
      "asLive": {
@@ -241,8 +243,8 @@
   ]
  },
  "datasetFingerprint": "1262ba60f3cdfe7e832c496f22e224135a09328544b86086bf8380ec640229e1",
- "forwardAt": "2026-12-26T08:46:55Z",
- "generatedAt": "2026-12-26T08:47:28Z",
+ "forwardAt": "2026-12-29T04:43:46Z",
+ "generatedAt": "2026-12-29T04:44:19Z",
  "historicalAt": "2026-12-04T05:21:40Z",
  "lab": {
   "benchmarks": {
@@ -270,72 +272,72 @@
    "variants": {
     "base": {
      "latest_session": "2026-12-28",
-     "pending": 2,
+     "pending": 1,
      "status": "collecting",
-     "total_return": -0.040406215148641955,
-     "weeks": 4
+     "total_return": -0.02607991455590364,
+     "weeks": 5
     },
     "base+attention_spike": {
      "latest_session": "2026-12-28",
-     "pending": 2,
+     "pending": 1,
      "status": "collecting",
-     "total_return": -0.040406215148641955,
-     "weeks": 4
+     "total_return": -0.02607991455590364,
+     "weeks": 5
     },
     "base+market_regime": {
      "latest_session": "2026-12-28",
      "pending": 1,
      "status": "collecting",
-     "total_return": -0.019126007459311478,
+     "total_return": -0.019122840322521872,
      "weeks": 5
     },
     "base+short_term_overreaction": {
      "latest_session": "2026-12-28",
-     "pending": 2,
+     "pending": 1,
      "status": "collecting",
-     "total_return": -0.049867612769166514,
-     "weeks": 4
+     "total_return": -0.03567101989207966,
+     "weeks": 5
     },
     "base+volatility_shock": {
      "latest_session": "2026-12-28",
-     "pending": 2,
+     "pending": 1,
      "status": "collecting",
-     "total_return": -0.040406215148641955,
-     "weeks": 4
+     "total_return": -0.02607991455590364,
+     "weeks": 5
     },
     "combined": {
      "latest_session": "2026-12-28",
      "pending": 1,
      "status": "collecting",
-     "total_return": -0.019126007459311478,
+     "total_return": -0.019122840322521872,
      "weeks": 5
     },
     "combined-attention_spike": {
      "latest_session": "2026-12-28",
      "pending": 1,
      "status": "collecting",
-     "total_return": -0.019126007459311478,
+     "total_return": -0.019122840322521872,
      "weeks": 5
     },
     "combined-market_regime": {
      "latest_session": "2026-12-28",
-     "pending": 2,
+     "pending": 1,
      "status": "collecting",
-     "total_return": -0.049867612769166514,
-     "weeks": 4
+     "total_return": -0.03567101989207966,
+     "weeks": 5
     },
     "combined-short_term_overreaction": {
      "latest_session": "2026-12-28",
      "pending": 1,
      "status": "collecting",
-     "total_return": -0.019126007459311478,
+     "total_return": -0.019122840322521872,
      "weeks": 5
     },
     "combined-volatility_shock": {
      "latest_session": "2026-12-28",
      "pending": 1,
      "status": "collecting",
-     "total_return": -0.019126007459311478,
+     "total_return": -0.019122840322521872,
      "weeks": 5
     }
    }
@@ -460,10 +462,10 @@
   "forward": {
    "holdrank10": {
     "latest_session": "2026-12-28",
-    "pending": 2,
+    "pending": 1,
     "status": "collecting",
-    "total_return": -0.04019794828182144,
-    "weeks": 3
+    "total_return": -0.026063645078912456,
+    "weeks": 4
    }
   },
   "frozenRows": 5
@@ -493,7 +495,7 @@
     "items": 1
    },
    "lastSuccessAt": "2026-12-24T04:43:44Z",
-   "retrievedAt": "2026-12-26T08:46:53Z",
+   "retrievedAt": "2026-12-29T04:43:45Z",
    "status": "INCOMPLETE"
   },
   {
@@ -512,8 +514,8 @@
     "failed": [],
     "items": 3
    },
-   "lastSuccessAt": "2026-12-26T08:46:53Z",
-   "retrievedAt": "2026-12-26T08:46:53Z",
+   "lastSuccessAt": "2026-12-29T04:43:45Z",
+   "retrievedAt": "2026-12-29T04:43:45Z",
    "status": "OK"
   },
   {
