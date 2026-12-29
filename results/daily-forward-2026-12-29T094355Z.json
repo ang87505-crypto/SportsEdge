@@ -1,0 +1,8429 @@
+{
+ "at": "2026-12-29T09:43:55Z",
+ "data": {
+  "actions_dropped": [
+   {
+    "date": "2026-07-02",
+    "kind": "name_change",
+    "new_symbol": "XOM",
+    "ratio": 1.0,
+    "source": "alpaca-ca:name_changes:71daae23-2985-4549-870e-a6d678474b6b",
+    "symbol": "XOM",
+    "why": "SAME_SYMBOL"
+   },
+   {
+    "date": "2026-06-29",
+    "expected": 2.0,
+    "factor_ratio": 1.048212,
+    "kind": "split",
+    "ratio": 0.5,
+    "source": "alpaca-ca:reverse_splits:08faf3fd-5e20-43f1-a96d-e858c083cb65",
+    "symbol": "HON",
+    "why": "NO_ADJUSTMENT_FOOTPRINT"
+   }
+  ],
+  "fingerprint": "dd95cadcc8c8e0c298f514a50728c11e62a97d51026a9ea54032dfa7ccf915a1",
+  "joins": [],
+  "missing": [],
+  "requests": 13,
+  "symbols_rejected": []
+ },
+ "kind": "daily-forward",
+ "latest_session": "2026-12-28",
+ "ledgers": {
+  "daily-momentum5d-v1": {
+   "benchmarks": {
+    "spy-hold": {
+     "early": {},
+     "full": {
+      "cagr": -0.06883328602248118,
+      "end_value": 29721.130501267588,
+      "max_drawdown": -0.09376237885229888,
+      "sharpe": -0.1626603671153643,
+      "total": -0.00929564995774712,
+      "vol": 0.24884781026724967,
+      "years": 0.13095238095238096
+     },
+     "late": {
+      "cagr": -0.06883328602248118,
+      "end_value": 29721.130501267588,
+      "max_drawdown": -0.09376237885229888,
+      "sharpe": -0.1626603671153643,
+      "total": -0.00929564995774712,
+      "vol": 0.24884781026724967,
+      "years": 0.13095238095238096
+     },
+     "years": {}
+    }
+   },
+   "decisions": [
+    {
+     "date": "2026-11-09",
+     "targets": {
+      "AMZN": 0.2,
+      "CMG": 0.2,
+      "LOW": 0.2,
+      "MSFT": 0.2,
+      "NEM": 0.2
+     }
+    },
+    {
+     "date": "2026-11-10",
+     "targets": {
+      "AMZN": 0.2,
+      "CHTR": 0.2,
+      "LOW": 0.2,
+      "NEM": 0.2,
+      "TMUS": 0.2
+     }
+    },
+    {
+     "date": "2026-11-11",
+     "targets": {
+      "AMD": 0.2,
+      "CHTR": 0.2,
+      "CVS": 0.2,
+      "EOG": 0.2,
+      "TMUS": 0.2
+     }
+    },
+    {
+     "date": "2026-11-12",
+     "targets": {
+      "ADI": 0.2,
+      "AMD": 0.2,
+      "AVGO": 0.2,
+      "TSLA": 0.2,
+      "TXN": 0.2
+     }
+    },
+    {
+     "date": "2026-11-13",
+     "targets": {
+      "ADI": 0.2,
+      "AVGO": 0.2,
+      "CHTR": 0.2,
+      "TSLA": 0.2,
+      "TXN": 0.2
+     }
+    },
+    {
+     "date": "2026-11-16",
+     "targets": {
+      "CB": 0.2,
+      "CHTR": 0.2,
+      "COP": 0.2,
+      "COST": 0.2,
+      "EOG": 0.2
+     }
+    },
+    {
+     "date": "2026-11-17",
+     "targets": {
+      "CHTR": 0.2,
+      "COP": 0.2,
+      "COST": 0.2,
+      "ORLY": 0.2,
+      "REGN": 0.2
+     }
+    },
+    {
+     "date": "2026-11-18",
+     "targets": {
+      "AVGO": 0.2,
+      "CHTR": 0.2,
+      "DIS": 0.2,
+      "ORLY": 0.2,
+      "TJX": 0.2
+     }
+    },
+    {
+     "date": "2026-11-19",
+     "targets": {
+      "CMG": 0.2,
+      "DIS": 0.2,
+      "GIS": 0.2,
+      "SO": 0.2,
+      "TJX": 0.2
+     }
+    },
+    {
+     "date": "2026-11-20",
+     "targets": {
+      "CMG": 0.2,
+      "DUK": 0.2,
+      "GIS": 0.2,
+      "ORLY": 0.2,
+      "TJX": 0.2
+     }
+    },
+    {
+     "date": "2026-11-23",
+     "targets": {
+      "GILD": 0.2,
+      "HON": 0.2,
+      "MMM": 0.2,
+      "TJX": 0.2,
+      "TSLA": 0.2
+     }
+    },
+    {
+     "date": "2026-11-24",
+     "targets": {
+      "DIS": 0.2,
+      "GILD": 0.2,
+      "LOW": 0.2,
+      "TJX": 0.2,
+      "VRTX": 0.2
+     }
+    },
+    {
+     "date": "2026-11-25",
+     "targets": {
+      "AMGN": 0.2,
+      "CHTR": 0.2,
+      "F": 0.2,
+      "HD": 0.2,
+      "IBM": 0.2
+     }
+    },
+    {
+     "date": "2026-11-27",
+     "targets": {
+      "ACN": 0.2,
+      "CHTR": 0.2,
+      "F": 0.2,
+      "IBM": 0.2,
+      "QCOM": 0.2
+     }
+    },
+    {
+     "date": "2026-11-30",
+     "targets": {
+      "CHTR": 0.2,
+      "DIS": 0.2,
+      "F": 0.2,
+      "IBM": 0.2,
+      "TSLA": 0.2
+     }
+    },
+    {
+     "date": "2026-12-01",
+     "targets": {
+      "AVGO": 0.2,
+      "CHTR": 0.2,
+      "DIS": 0.2,
+      "NUE": 0.2,
+      "TSLA": 0.2
+     }
+    },
+    {
+     "date": "2026-12-02",
+     "targets": {
+      "AVGO": 0.2,
+      "CHTR": 0.2,
+      "KMI": 0.2,
+      "TSLA": 0.2,
+      "WMB": 0.2
+     }
+    },
+    {
+     "date": "2026-12-03",
+     "targets": {
+      "AVGO": 0.2,
+      "CSCO": 0.2,
+      "IBM": 0.2,
+      "TSLA": 0.2,
+      "WMB": 0.2
+     }
+    },
+    {
+     "date": "2026-12-04",
+     "targets": {
+      "CSCO": 0.2,
+      "IBM": 0.2,
+      "NEM": 0.2,
+      "NUE": 0.2,
+      "WMB": 0.2
+     }
+    },
+    {
+     "date": "2026-12-07",
+     "targets": {
+      "CSCO": 0.2,
+      "IBM": 0.2,
+      "NEM": 0.2,
+      "REGN": 0.2,
+      "WMB": 0.2
+     }
+    },
+    {
+     "date": "2026-12-08",
+     "targets": {
+      "ACN": 0.2,
+      "CHTR": 0.2,
+      "CSCO": 0.2,
+      "IBM": 0.2,
+      "REGN": 0.2
+     }
+    },
+    {
+     "date": "2026-12-09",
+     "targets": {
+      "CHTR": 0.2,
+      "CMCSA": 0.2,
+      "CMG": 0.2,
+      "CSCO": 0.2,
+      "IBM": 0.2
+     }
+    },
+    {
+     "date": "2026-12-10",
+     "targets": {
+      "AMT": 0.2,
+      "CHTR": 0.2,
+      "CMCSA": 0.2,
+      "CSCO": 0.2,
+      "REGN": 0.2
+     }
+    },
+    {
+     "date": "2026-12-11",
+     "targets": {
+      "AVGO": 0.2,
+      "CHTR": 0.2,
+      "CMCSA": 0.2,
+      "CSCO": 0.2,
+      "META": 0.2
+     }
+    },
+    {
+     "date": "2026-12-14",
+     "targets": {
+      "AVGO": 0.2,
+      "CHTR": 0.2,
+      "CMCSA": 0.2,
+      "CSCO": 0.2,
+      "GE": 0.2
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "targets": {
+      "AMT": 0.2,
+      "AVGO": 0.2,
+      "CSCO": 0.2,
+      "EQIX": 0.2,
+      "PEP": 0.2
+     }
+    },
+    {
+     "date": "2026-12-16",
+     "targets": {
+      "AMT": 0.2,
+      "AVGO": 0.2,
+      "EQIX": 0.2,
+      "META": 0.2,
+      "MU": 0.2
+     }
+    },
+    {
+     "date": "2026-12-17",
+     "targets": {
+      "AMD": 0.2,
+      "AVGO": 0.2,
+      "MU": 0.2,
+      "ORCL": 0.2,
+      "QCOM": 0.2
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "targets": {
+      "AMD": 0.2,
+      "AVGO": 0.2,
+      "CSCO": 0.2,
+      "ORCL": 0.2,
+      "TSLA": 0.2
+     }
+    },
+    {
+     "date": "2026-12-21",
+     "targets": {
+      "AMD": 0.2,
+      "AVGO": 0.2,
+      "CSCO": 0.2,
+      "ORCL": 0.2,
+      "TXN": 0.2
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "targets": {
+      "AVGO": 0.2,
+      "GM": 0.2,
+      "META": 0.2,
+      "NUE": 0.2,
+      "TXN": 0.2
+     }
+    },
+    {
+     "date": "2026-12-23",
+     "targets": {
+      "AVGO": 0.2,
+      "F": 0.2,
+      "GE": 0.2,
+      "NUE": 0.2,
+      "TMUS": 0.2
+     }
+    },
+    {
+     "date": "2026-12-24",
+     "targets": {
+      "F": 0.2,
+      "GE": 0.2,
+      "GM": 0.2,
+      "NUE": 0.2,
+      "TMUS": 0.2
+     }
+    }
+   ],
+   "first_execution": "2026-11-10",
+   "result": {
+    "bps0": {
+     "as_live": {
+      "avg_exposure": 0.2648227575628421,
+      "blocked_by_unresolved": 0,
+      "cash_end": 26984.950000000004,
+      "costs": 0.0,
+      "curve_end": [
+       "2026-12-28",
+       26984.950000000004
+      ],
+      "dividends": 0.0,
+      "early": {},
+      "equity_after_halt_exit": 26984.950000000004,
+      "execution_log": [
+       {
+        "date": "2026-11-10",
+        "filled": [
+         "NEM",
+         "AMZN",
+         "CMG",
+         "MSFT",
+         "LOW"
+        ],
+        "label": "close 2026-11-09",
+        "targets": {
+         "AMZN": 0.2,
+         "CMG": 0.2,
+         "LOW": 0.2,
+         "MSFT": 0.2,
+         "NEM": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-11",
+        "filled": [
+         "CHTR",
+         "TMUS"
+        ],
+        "label": "close 2026-11-10",
+        "targets": {
+         "AMZN": 0.2,
+         "CHTR": 0.2,
+         "LOW": 0.2,
+         "NEM": 0.2,
+         "TMUS": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-12",
+        "filled": [
+         "AMD",
+         "CVS",
+         "EOG"
+        ],
+        "label": "close 2026-11-11",
+        "targets": {
+         "AMD": 0.2,
+         "CHTR": 0.2,
+         "CVS": 0.2,
+         "EOG": 0.2,
+         "TMUS": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-13",
+        "filled": [
+         "AVGO",
+         "TSLA",
+         "ADI",
+         "TXN"
+        ],
+        "label": "close 2026-11-12",
+        "targets": {
+         "ADI": 0.2,
+         "AMD": 0.2,
+         "AVGO": 0.2,
+         "TSLA": 0.2,
+         "TXN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-16",
+        "filled": [
+         "CHTR"
+        ],
+        "label": "close 2026-11-13",
+        "targets": {
+         "ADI": 0.2,
+         "AVGO": 0.2,
+         "CHTR": 0.2,
+         "TSLA": 0.2,
+         "TXN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-17",
+        "filled": [
+         "COP",
+         "CB",
+         "EOG",
+         "COST"
+        ],
+        "label": "close 2026-11-16",
+        "targets": {
+         "CB": 0.2,
+         "CHTR": 0.2,
+         "COP": 0.2,
+         "COST": 0.2,
+         "EOG": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-18",
+        "filled": [
+         "REGN",
+         "ORLY"
+        ],
+        "label": "close 2026-11-17",
+        "targets": {
+         "CHTR": 0.2,
+         "COP": 0.2,
+         "COST": 0.2,
+         "ORLY": 0.2,
+         "REGN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-19",
+        "filled": [
+         "TJX",
+         "AVGO",
+         "DIS"
+        ],
+        "label": "close 2026-11-18",
+        "targets": {
+         "AVGO": 0.2,
+         "CHTR": 0.2,
+         "DIS": 0.2,
+         "ORLY": 0.2,
+         "TJX": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-20",
+        "filled": [
+         "CMG",
+         "GIS",
+         "SO"
+        ],
+        "label": "close 2026-11-19",
+        "targets": {
+         "CMG": 0.2,
+         "DIS": 0.2,
+         "GIS": 0.2,
+         "SO": 0.2,
+         "TJX": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       }
+      ],
+      "executions": 9,
+      "filled": 27,
+      "full": {
+       "cagr": -0.5546206833333274,
+       "end_value": 26984.950000000004,
+       "max_drawdown": -0.10336596409436716,
+       "sharpe": -5.44198357494992,
+       "total": -0.10050166666666649,
+       "vol": 0.14637905772976167,
+       "years": 0.13095238095238096
+      },
+      "halt_peak": 30095.835000000003,
+      "halted_on": "2026-11-20",
+      "integrity_examples": [],
+      "integrity_mismatches": 0,
+      "late": {
+       "cagr": -0.5546206833333274,
+       "end_value": 26984.950000000004,
+       "max_drawdown": -0.10336596409436716,
+       "sharpe": -5.44198357494992,
+       "total": -0.10050166666666649,
+       "vol": 0.14637905772976167,
+       "years": 0.13095238095238096
+      },
+      "open_unresolved_at_end": 0,
+      "orders": 27,
+      "reduced_for_cash": 1,
+      "sells_pending": 0,
+      "stale_marks": 0,
+      "turnover_per_year": 83.0665742729224,
+      "unavailable": 0,
+      "unfilled_cash": 0,
+      "unfilled_gap": 0,
+      "unfilled_missing": 0,
+      "unresolved": [],
+      "years": {}
+     },
+     "continuous": {
+      "avg_exposure": 0.9823018074206659,
+      "blocked_by_unresolved": 0,
+      "cash_end": 393.31500000000597,
+      "costs": 0.0,
+      "curve_end": [
+       "2026-12-28",
+       26436.485000000004
+      ],
+      "dividends": 0.0,
+      "early": {},
+      "equity_after_halt_exit": null,
+      "execution_log": [
+       {
+        "date": "2026-11-23",
+        "filled": [
+         "ORLY",
+         "DUK"
+        ],
+        "label": "close 2026-11-20",
+        "targets": {
+         "CMG": 0.2,
+         "DUK": 0.2,
+         "GIS": 0.2,
+         "ORLY": 0.2,
+         "TJX": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-24",
+        "filled": [
+         "HON",
+         "GILD",
+         "MMM",
+         "TSLA"
+        ],
+        "label": "close 2026-11-23",
+        "targets": {
+         "GILD": 0.2,
+         "HON": 0.2,
+         "MMM": 0.2,
+         "TJX": 0.2,
+         "TSLA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-25",
+        "filled": [
+         "VRTX",
+         "LOW",
+         "DIS"
+        ],
+        "label": "close 2026-11-24",
+        "targets": {
+         "DIS": 0.2,
+         "GILD": 0.2,
+         "LOW": 0.2,
+         "TJX": 0.2,
+         "VRTX": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-27",
+        "filled": [
+         "F",
+         "HD",
+         "IBM",
+         "AMGN",
+         "CHTR"
+        ],
+        "label": "close 2026-11-25",
+        "targets": {
+         "AMGN": 0.2,
+         "CHTR": 0.2,
+         "F": 0.2,
+         "HD": 0.2,
+         "IBM": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-30",
+        "filled": [
+         "QCOM",
+         "ACN"
+        ],
+        "label": "close 2026-11-27",
+        "targets": {
+         "ACN": 0.2,
+         "CHTR": 0.2,
+         "F": 0.2,
+         "IBM": 0.2,
+         "QCOM": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-01",
+        "filled": [
+         "TSLA",
+         "DIS"
+        ],
+        "label": "close 2026-11-30",
+        "targets": {
+         "CHTR": 0.2,
+         "DIS": 0.2,
+         "F": 0.2,
+         "IBM": 0.2,
+         "TSLA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-02",
+        "filled": [
+         "AVGO",
+         "NUE"
+        ],
+        "label": "close 2026-12-01",
+        "targets": {
+         "AVGO": 0.2,
+         "CHTR": 0.2,
+         "DIS": 0.2,
+         "NUE": 0.2,
+         "TSLA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-03",
+        "filled": [
+         "WMB",
+         "KMI"
+        ],
+        "label": "close 2026-12-02",
+        "targets": {
+         "AVGO": 0.2,
+         "CHTR": 0.2,
+         "KMI": 0.2,
+         "TSLA": 0.2,
+         "WMB": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-04",
+        "filled": [
+         "CSCO",
+         "IBM"
+        ],
+        "label": "close 2026-12-03",
+        "targets": {
+         "AVGO": 0.2,
+         "CSCO": 0.2,
+         "IBM": 0.2,
+         "TSLA": 0.2,
+         "WMB": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-07",
+        "filled": [
+         "NEM",
+         "NUE"
+        ],
+        "label": "close 2026-12-04",
+        "targets": {
+         "CSCO": 0.2,
+         "IBM": 0.2,
+         "NEM": 0.2,
+         "NUE": 0.2,
+         "WMB": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-08",
+        "filled": [
+         "REGN"
+        ],
+        "label": "close 2026-12-07",
+        "targets": {
+         "CSCO": 0.2,
+         "IBM": 0.2,
+         "NEM": 0.2,
+         "REGN": 0.2,
+         "WMB": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-09",
+        "filled": [
+         "CHTR",
+         "ACN"
+        ],
+        "label": "close 2026-12-08",
+        "targets": {
+         "ACN": 0.2,
+         "CHTR": 0.2,
+         "CSCO": 0.2,
+         "IBM": 0.2,
+         "REGN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-10",
+        "filled": [
+         "CMCSA",
+         "CMG"
+        ],
+        "label": "close 2026-12-09",
+        "targets": {
+         "CHTR": 0.2,
+         "CMCSA": 0.2,
+         "CMG": 0.2,
+         "CSCO": 0.2,
+         "IBM": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-11",
+        "filled": [
+         "AMT",
+         "REGN"
+        ],
+        "label": "close 2026-12-10",
+        "targets": {
+         "AMT": 0.2,
+         "CHTR": 0.2,
+         "CMCSA": 0.2,
+         "CSCO": 0.2,
+         "REGN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-14",
+        "filled": [
+         "AVGO",
+         "META"
+        ],
+        "label": "close 2026-12-11",
+        "targets": {
+         "AVGO": 0.2,
+         "CHTR": 0.2,
+         "CMCSA": 0.2,
+         "CSCO": 0.2,
+         "META": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-15",
+        "filled": [
+         "GE"
+        ],
+        "label": "close 2026-12-14",
+        "targets": {
+         "AVGO": 0.2,
+         "CHTR": 0.2,
+         "CMCSA": 0.2,
+         "CSCO": 0.2,
+         "GE": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-16",
+        "filled": [
+         "EQIX",
+         "AMT",
+         "PEP"
+        ],
+        "label": "close 2026-12-15",
+        "targets": {
+         "AMT": 0.2,
+         "AVGO": 0.2,
+         "CSCO": 0.2,
+         "EQIX": 0.2,
+         "PEP": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-17",
+        "filled": [
+         "MU",
+         "META"
+        ],
+        "label": "close 2026-12-16",
+        "targets": {
+         "AMT": 0.2,
+         "AVGO": 0.2,
+         "EQIX": 0.2,
+         "META": 0.2,
+         "MU": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-18",
+        "filled": [
+         "AMD",
+         "ORCL",
+         "QCOM"
+        ],
+        "label": "close 2026-12-17",
+        "targets": {
+         "AMD": 0.2,
+         "AVGO": 0.2,
+         "MU": 0.2,
+         "ORCL": 0.2,
+         "QCOM": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-21",
+        "filled": [
+         "TSLA",
+         "CSCO"
+        ],
+        "label": "close 2026-12-18",
+        "targets": {
+         "AMD": 0.2,
+         "AVGO": 0.2,
+         "CSCO": 0.2,
+         "ORCL": 0.2,
+         "TSLA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-22",
+        "filled": [
+         "TXN"
+        ],
+        "label": "close 2026-12-21",
+        "targets": {
+         "AMD": 0.2,
+         "AVGO": 0.2,
+         "CSCO": 0.2,
+         "ORCL": 0.2,
+         "TXN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-23",
+        "filled": [
+         "NUE",
+         "META",
+         "GM"
+        ],
+        "label": "close 2026-12-22",
+        "targets": {
+         "AVGO": 0.2,
+         "GM": 0.2,
+         "META": 0.2,
+         "NUE": 0.2,
+         "TXN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-24",
+        "filled": [
+         "GE",
+         "F",
+         "TMUS"
+        ],
+        "label": "close 2026-12-23",
+        "targets": {
+         "AVGO": 0.2,
+         "F": 0.2,
+         "GE": 0.2,
+         "NUE": 0.2,
+         "TMUS": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-28",
+        "filled": [
+         "GM"
+        ],
+        "label": "close 2026-12-24",
+        "targets": {
+         "F": 0.2,
+         "GE": 0.2,
+         "GM": 0.2,
+         "NUE": 0.2,
+         "TMUS": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       }
+      ],
+      "executions": 33,
+      "filled": 81,
+      "full": {
+       "cagr": -0.6192589840380368,
+       "end_value": 26436.485000000004,
+       "max_drawdown": -0.14862986855157867,
+       "sharpe": -3.4469703818066297,
+       "total": -0.1187838333333332,
+       "vol": 0.26905669830289974,
+       "years": 0.13095238095238096
+      },
+      "halt_peak": null,
+      "halted_on": null,
+      "integrity_examples": [],
+      "integrity_mismatches": 0,
+      "late": {
+       "cagr": -0.6192589840380368,
+       "end_value": 26436.485000000004,
+       "max_drawdown": -0.14862986855157867,
+       "sharpe": -3.4469703818066297,
+       "total": -0.1187838333333332,
+       "vol": 0.26905669830289974,
+       "years": 0.13095238095238096
+      },
+      "open_unresolved_at_end": 0,
+      "orders": 81,
+      "reduced_for_cash": 7,
+      "sells_pending": 0,
+      "stale_marks": 0,
+      "turnover_per_year": 231.6148548570772,
+      "unavailable": 0,
+      "unfilled_cash": 0,
+      "unfilled_gap": 0,
+      "unfilled_missing": 0,
+      "unresolved": [],
+      "years": {}
+     }
+    },
+    "bps10": {
+     "as_live": {
+      "avg_exposure": 0.23516922931663364,
+      "blocked_by_unresolved": 0,
+      "cash_end": 27055.391955000006,
+      "costs": 265.793045,
+      "curve_end": [
+       "2026-12-28",
+       27055.391955000006
+      ],
+      "dividends": 0.0,
+      "early": {},
+      "equity_after_halt_exit": 27055.391955000006,
+      "execution_log": [
+       {
+        "date": "2026-11-10",
+        "filled": [
+         "NEM",
+         "AMZN",
+         "CMG",
+         "MSFT",
+         "LOW"
+        ],
+        "label": "close 2026-11-09",
+        "targets": {
+         "AMZN": 0.2,
+         "CMG": 0.2,
+         "LOW": 0.2,
+         "MSFT": 0.2,
+         "NEM": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-11",
+        "filled": [
+         "CHTR",
+         "TMUS"
+        ],
+        "label": "close 2026-11-10",
+        "targets": {
+         "AMZN": 0.2,
+         "CHTR": 0.2,
+         "LOW": 0.2,
+         "NEM": 0.2,
+         "TMUS": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-12",
+        "filled": [
+         "AMD",
+         "CVS",
+         "EOG"
+        ],
+        "label": "close 2026-11-11",
+        "targets": {
+         "AMD": 0.2,
+         "CHTR": 0.2,
+         "CVS": 0.2,
+         "EOG": 0.2,
+         "TMUS": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-13",
+        "filled": [
+         "AVGO",
+         "TSLA",
+         "ADI",
+         "TXN"
+        ],
+        "label": "close 2026-11-12",
+        "targets": {
+         "ADI": 0.2,
+         "AMD": 0.2,
+         "AVGO": 0.2,
+         "TSLA": 0.2,
+         "TXN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-16",
+        "filled": [
+         "CHTR"
+        ],
+        "label": "close 2026-11-13",
+        "targets": {
+         "ADI": 0.2,
+         "AVGO": 0.2,
+         "CHTR": 0.2,
+         "TSLA": 0.2,
+         "TXN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-17",
+        "filled": [
+         "COP",
+         "CB",
+         "EOG",
+         "COST"
+        ],
+        "label": "close 2026-11-16",
+        "targets": {
+         "CB": 0.2,
+         "CHTR": 0.2,
+         "COP": 0.2,
+         "COST": 0.2,
+         "EOG": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-18",
+        "filled": [
+         "REGN",
+         "ORLY"
+        ],
+        "label": "close 2026-11-17",
+        "targets": {
+         "CHTR": 0.2,
+         "COP": 0.2,
+         "COST": 0.2,
+         "ORLY": 0.2,
+         "REGN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-19",
+        "filled": [
+         "TJX",
+         "AVGO",
+         "DIS"
+        ],
+        "label": "close 2026-11-18",
+        "targets": {
+         "AVGO": 0.2,
+         "CHTR": 0.2,
+         "DIS": 0.2,
+         "ORLY": 0.2,
+         "TJX": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       }
+      ],
+      "executions": 8,
+      "filled": 24,
+      "full": {
+       "cagr": -0.5456651725014758,
+       "end_value": 27055.391955000006,
+       "max_drawdown": -0.10415599427017086,
+       "sharpe": -5.07868371176234,
+       "total": -0.09815360149999974,
+       "vol": 0.15274996647869055,
+       "years": 0.13095238095238096
+      },
+      "halt_peak": 30044.105305,
+      "halted_on": "2026-11-19",
+      "integrity_examples": [],
+      "integrity_mismatches": 0,
+      "late": {
+       "cagr": -0.5456651725014758,
+       "end_value": 27055.391955000006,
+       "max_drawdown": -0.10415599427017086,
+       "sharpe": -5.07868371176234,
+       "total": -0.09815360149999974,
+       "vol": 0.15274996647869055,
+       "years": 0.13095238095238096
+      },
+      "open_unresolved_at_end": 0,
+      "orders": 24,
+      "reduced_for_cash": 0,
+      "sells_pending": 0,
+      "stale_marks": 0,
+      "turnover_per_year": 73.79624732906096,
+      "unavailable": 0,
+      "unfilled_cash": 0,
+      "unfilled_gap": 0,
+      "unfilled_missing": 0,
+      "unresolved": [],
+      "years": {}
+     },
+     "continuous": {
+      "avg_exposure": 0.9826770182535325,
+      "blocked_by_unresolved": 0,
+      "cash_end": 480.39633000003414,
+      "costs": 812.7836699999997,
+      "curve_end": [
+       "2026-12-28",
+       25660.976330000034
+      ],
+      "dividends": 0.0,
+      "early": {},
+      "equity_after_halt_exit": null,
+      "execution_log": [
+       {
+        "date": "2026-11-23",
+        "filled": [
+         "ORLY",
+         "DUK"
+        ],
+        "label": "close 2026-11-20",
+        "targets": {
+         "CMG": 0.2,
+         "DUK": 0.2,
+         "GIS": 0.2,
+         "ORLY": 0.2,
+         "TJX": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-24",
+        "filled": [
+         "HON",
+         "GILD",
+         "MMM",
+         "TSLA"
+        ],
+        "label": "close 2026-11-23",
+        "targets": {
+         "GILD": 0.2,
+         "HON": 0.2,
+         "MMM": 0.2,
+         "TJX": 0.2,
+         "TSLA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-25",
+        "filled": [
+         "VRTX",
+         "LOW",
+         "DIS"
+        ],
+        "label": "close 2026-11-24",
+        "targets": {
+         "DIS": 0.2,
+         "GILD": 0.2,
+         "LOW": 0.2,
+         "TJX": 0.2,
+         "VRTX": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-27",
+        "filled": [
+         "F",
+         "HD",
+         "IBM",
+         "AMGN",
+         "CHTR"
+        ],
+        "label": "close 2026-11-25",
+        "targets": {
+         "AMGN": 0.2,
+         "CHTR": 0.2,
+         "F": 0.2,
+         "HD": 0.2,
+         "IBM": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-30",
+        "filled": [
+         "QCOM",
+         "ACN"
+        ],
+        "label": "close 2026-11-27",
+        "targets": {
+         "ACN": 0.2,
+         "CHTR": 0.2,
+         "F": 0.2,
+         "IBM": 0.2,
+         "QCOM": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-01",
+        "filled": [
+         "TSLA",
+         "DIS"
+        ],
+        "label": "close 2026-11-30",
+        "targets": {
+         "CHTR": 0.2,
+         "DIS": 0.2,
+         "F": 0.2,
+         "IBM": 0.2,
+         "TSLA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-02",
+        "filled": [
+         "AVGO",
+         "NUE"
+        ],
+        "label": "close 2026-12-01",
+        "targets": {
+         "AVGO": 0.2,
+         "CHTR": 0.2,
+         "DIS": 0.2,
+         "NUE": 0.2,
+         "TSLA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-03",
+        "filled": [
+         "WMB",
+         "KMI"
+        ],
+        "label": "close 2026-12-02",
+        "targets": {
+         "AVGO": 0.2,
+         "CHTR": 0.2,
+         "KMI": 0.2,
+         "TSLA": 0.2,
+         "WMB": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-04",
+        "filled": [
+         "CSCO",
+         "IBM"
+        ],
+        "label": "close 2026-12-03",
+        "targets": {
+         "AVGO": 0.2,
+         "CSCO": 0.2,
+         "IBM": 0.2,
+         "TSLA": 0.2,
+         "WMB": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-07",
+        "filled": [
+         "NEM",
+         "NUE"
+        ],
+        "label": "close 2026-12-04",
+        "targets": {
+         "CSCO": 0.2,
+         "IBM": 0.2,
+         "NEM": 0.2,
+         "NUE": 0.2,
+         "WMB": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-08",
+        "filled": [
+         "REGN"
+        ],
+        "label": "close 2026-12-07",
+        "targets": {
+         "CSCO": 0.2,
+         "IBM": 0.2,
+         "NEM": 0.2,
+         "REGN": 0.2,
+         "WMB": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-09",
+        "filled": [
+         "CHTR",
+         "ACN"
+        ],
+        "label": "close 2026-12-08",
+        "targets": {
+         "ACN": 0.2,
+         "CHTR": 0.2,
+         "CSCO": 0.2,
+         "IBM": 0.2,
+         "REGN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-10",
+        "filled": [
+         "CMCSA",
+         "CMG"
+        ],
+        "label": "close 2026-12-09",
+        "targets": {
+         "CHTR": 0.2,
+         "CMCSA": 0.2,
+         "CMG": 0.2,
+         "CSCO": 0.2,
+         "IBM": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-11",
+        "filled": [
+         "AMT",
+         "REGN"
+        ],
+        "label": "close 2026-12-10",
+        "targets": {
+         "AMT": 0.2,
+         "CHTR": 0.2,
+         "CMCSA": 0.2,
+         "CSCO": 0.2,
+         "REGN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-14",
+        "filled": [
+         "AVGO",
+         "META"
+        ],
+        "label": "close 2026-12-11",
+        "targets": {
+         "AVGO": 0.2,
+         "CHTR": 0.2,
+         "CMCSA": 0.2,
+         "CSCO": 0.2,
+         "META": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-15",
+        "filled": [
+         "GE"
+        ],
+        "label": "close 2026-12-14",
+        "targets": {
+         "AVGO": 0.2,
+         "CHTR": 0.2,
+         "CMCSA": 0.2,
+         "CSCO": 0.2,
+         "GE": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-16",
+        "filled": [
+         "EQIX",
+         "AMT",
+         "PEP"
+        ],
+        "label": "close 2026-12-15",
+        "targets": {
+         "AMT": 0.2,
+         "AVGO": 0.2,
+         "CSCO": 0.2,
+         "EQIX": 0.2,
+         "PEP": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-17",
+        "filled": [
+         "MU",
+         "META"
+        ],
+        "label": "close 2026-12-16",
+        "targets": {
+         "AMT": 0.2,
+         "AVGO": 0.2,
+         "EQIX": 0.2,
+         "META": 0.2,
+         "MU": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-18",
+        "filled": [
+         "AMD",
+         "ORCL",
+         "QCOM"
+        ],
+        "label": "close 2026-12-17",
+        "targets": {
+         "AMD": 0.2,
+         "AVGO": 0.2,
+         "MU": 0.2,
+         "ORCL": 0.2,
+         "QCOM": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-21",
+        "filled": [
+         "TSLA",
+         "CSCO"
+        ],
+        "label": "close 2026-12-18",
+        "targets": {
+         "AMD": 0.2,
+         "AVGO": 0.2,
+         "CSCO": 0.2,
+         "ORCL": 0.2,
+         "TSLA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-22",
+        "filled": [
+         "TXN"
+        ],
+        "label": "close 2026-12-21",
+        "targets": {
+         "AMD": 0.2,
+         "AVGO": 0.2,
+         "CSCO": 0.2,
+         "ORCL": 0.2,
+         "TXN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-23",
+        "filled": [
+         "NUE",
+         "META",
+         "GM"
+        ],
+        "label": "close 2026-12-22",
+        "targets": {
+         "AVGO": 0.2,
+         "GM": 0.2,
+         "META": 0.2,
+         "NUE": 0.2,
+         "TXN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-24",
+        "filled": [
+         "GE",
+         "F",
+         "TMUS"
+        ],
+        "label": "close 2026-12-23",
+        "targets": {
+         "AVGO": 0.2,
+         "F": 0.2,
+         "GE": 0.2,
+         "NUE": 0.2,
+         "TMUS": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-28",
+        "filled": [
+         "GM"
+        ],
+        "label": "close 2026-12-24",
+        "targets": {
+         "F": 0.2,
+         "GE": 0.2,
+         "GM": 0.2,
+         "NUE": 0.2,
+         "TMUS": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       }
+      ],
+      "executions": 33,
+      "filled": 81,
+      "full": {
+       "cagr": -0.6966895318207122,
+       "end_value": 25660.976330000034,
+       "max_drawdown": -0.16504881222656131,
+       "sharpe": -4.291367860602093,
+       "total": -0.14463412233333217,
+       "vol": 0.26887638623152593,
+       "years": 0.13095238095238096
+      },
+      "halt_peak": null,
+      "halted_on": null,
+      "integrity_examples": [],
+      "integrity_mismatches": 0,
+      "late": {
+       "cagr": -0.6966895318207122,
+       "end_value": 25660.976330000034,
+       "max_drawdown": -0.16504881222656131,
+       "sharpe": -4.291367860602093,
+       "total": -0.14463412233333217,
+       "vol": 0.26887638623152593,
+       "years": 0.13095238095238096
+      },
+      "open_unresolved_at_end": 0,
+      "orders": 81,
+      "reduced_for_cash": 7,
+      "sells_pending": 0,
+      "stale_marks": 0,
+      "turnover_per_year": 231.61689738648835,
+      "unavailable": 0,
+      "unfilled_cash": 0,
+      "unfilled_gap": 0,
+      "unfilled_missing": 0,
+      "unresolved": [],
+      "years": {}
+     }
+    },
+    "bps25": {
+     "as_live": {
+      "avg_exposure": 0.2355090391528315,
+      "blocked_by_unresolved": 0,
+      "cash_end": 26680.049675000017,
+      "costs": 660.6103250000001,
+      "curve_end": [
+       "2026-12-28",
+       26680.049675000017
+      ],
+      "dividends": 0.0,
+      "early": {},
+      "equity_after_halt_exit": 26680.049675000017,
+      "execution_log": [
+       {
+        "date": "2026-11-10",
+        "filled": [
+         "NEM",
+         "AMZN",
+         "CMG",
+         "MSFT",
+         "LOW"
+        ],
+        "label": "close 2026-11-09",
+        "targets": {
+         "AMZN": 0.2,
+         "CMG": 0.2,
+         "LOW": 0.2,
+         "MSFT": 0.2,
+         "NEM": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-11",
+        "filled": [
+         "CHTR",
+         "TMUS"
+        ],
+        "label": "close 2026-11-10",
+        "targets": {
+         "AMZN": 0.2,
+         "CHTR": 0.2,
+         "LOW": 0.2,
+         "NEM": 0.2,
+         "TMUS": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-12",
+        "filled": [
+         "AMD",
+         "CVS",
+         "EOG"
+        ],
+        "label": "close 2026-11-11",
+        "targets": {
+         "AMD": 0.2,
+         "CHTR": 0.2,
+         "CVS": 0.2,
+         "EOG": 0.2,
+         "TMUS": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-13",
+        "filled": [
+         "AVGO",
+         "TSLA",
+         "ADI",
+         "TXN"
+        ],
+        "label": "close 2026-11-12",
+        "targets": {
+         "ADI": 0.2,
+         "AMD": 0.2,
+         "AVGO": 0.2,
+         "TSLA": 0.2,
+         "TXN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-16",
+        "filled": [
+         "CHTR"
+        ],
+        "label": "close 2026-11-13",
+        "targets": {
+         "ADI": 0.2,
+         "AVGO": 0.2,
+         "CHTR": 0.2,
+         "TSLA": 0.2,
+         "TXN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-17",
+        "filled": [
+         "COP",
+         "CB",
+         "EOG",
+         "COST"
+        ],
+        "label": "close 2026-11-16",
+        "targets": {
+         "CB": 0.2,
+         "CHTR": 0.2,
+         "COP": 0.2,
+         "COST": 0.2,
+         "EOG": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-18",
+        "filled": [
+         "REGN",
+         "ORLY"
+        ],
+        "label": "close 2026-11-17",
+        "targets": {
+         "CHTR": 0.2,
+         "COP": 0.2,
+         "COST": 0.2,
+         "ORLY": 0.2,
+         "REGN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-19",
+        "filled": [
+         "TJX",
+         "AVGO",
+         "DIS"
+        ],
+        "label": "close 2026-11-18",
+        "targets": {
+         "AVGO": 0.2,
+         "CHTR": 0.2,
+         "DIS": 0.2,
+         "ORLY": 0.2,
+         "TJX": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       }
+      ],
+      "executions": 8,
+      "filled": 24,
+      "full": {
+       "cagr": -0.5916385724540107,
+       "end_value": 26680.049675000017,
+       "max_drawdown": -0.11394391416666605,
+       "sharpe": -5.584240313486788,
+       "total": -0.1106650108333328,
+       "vol": 0.15781553595056033,
+       "years": 0.13095238095238096
+      },
+      "halt_peak": 30000.0,
+      "halted_on": "2026-11-19",
+      "integrity_examples": [],
+      "integrity_mismatches": 0,
+      "late": {
+       "cagr": -0.5916385724540107,
+       "end_value": 26680.049675000017,
+       "max_drawdown": -0.11394391416666605,
+       "sharpe": -5.584240313486788,
+       "total": -0.1106650108333328,
+       "vol": 0.15781553595056033,
+       "years": 0.13095238095238096
+      },
+      "open_unresolved_at_end": 0,
+      "orders": 24,
+      "reduced_for_cash": 1,
+      "sells_pending": 0,
+      "stale_marks": 0,
+      "turnover_per_year": 74.23134111441199,
+      "unavailable": 0,
+      "unfilled_cash": 0,
+      "unfilled_gap": 0,
+      "unfilled_missing": 0,
+      "unresolved": [],
+      "years": {}
+     },
+     "continuous": {
+      "avg_exposure": 0.9835222590916297,
+      "blocked_by_unresolved": 0,
+      "cash_end": 343.15996250004537,
+      "costs": 1989.9150375000002,
+      "curve_end": [
+       "2026-12-28",
+       24507.419962500047
+      ],
+      "dividends": 0.0,
+      "early": {},
+      "equity_after_halt_exit": null,
+      "execution_log": [
+       {
+        "date": "2026-11-23",
+        "filled": [
+         "ORLY",
+         "DUK"
+        ],
+        "label": "close 2026-11-20",
+        "targets": {
+         "CMG": 0.2,
+         "DUK": 0.2,
+         "GIS": 0.2,
+         "ORLY": 0.2,
+         "TJX": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-24",
+        "filled": [
+         "HON",
+         "GILD",
+         "MMM",
+         "TSLA"
+        ],
+        "label": "close 2026-11-23",
+        "targets": {
+         "GILD": 0.2,
+         "HON": 0.2,
+         "MMM": 0.2,
+         "TJX": 0.2,
+         "TSLA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-25",
+        "filled": [
+         "VRTX",
+         "LOW",
+         "DIS"
+        ],
+        "label": "close 2026-11-24",
+        "targets": {
+         "DIS": 0.2,
+         "GILD": 0.2,
+         "LOW": 0.2,
+         "TJX": 0.2,
+         "VRTX": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-27",
+        "filled": [
+         "F",
+         "HD",
+         "IBM",
+         "AMGN",
+         "CHTR"
+        ],
+        "label": "close 2026-11-25",
+        "targets": {
+         "AMGN": 0.2,
+         "CHTR": 0.2,
+         "F": 0.2,
+         "HD": 0.2,
+         "IBM": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-30",
+        "filled": [
+         "QCOM",
+         "ACN"
+        ],
+        "label": "close 2026-11-27",
+        "targets": {
+         "ACN": 0.2,
+         "CHTR": 0.2,
+         "F": 0.2,
+         "IBM": 0.2,
+         "QCOM": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-01",
+        "filled": [
+         "TSLA",
+         "DIS"
+        ],
+        "label": "close 2026-11-30",
+        "targets": {
+         "CHTR": 0.2,
+         "DIS": 0.2,
+         "F": 0.2,
+         "IBM": 0.2,
+         "TSLA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-02",
+        "filled": [
+         "AVGO",
+         "NUE"
+        ],
+        "label": "close 2026-12-01",
+        "targets": {
+         "AVGO": 0.2,
+         "CHTR": 0.2,
+         "DIS": 0.2,
+         "NUE": 0.2,
+         "TSLA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-03",
+        "filled": [
+         "WMB",
+         "KMI"
+        ],
+        "label": "close 2026-12-02",
+        "targets": {
+         "AVGO": 0.2,
+         "CHTR": 0.2,
+         "KMI": 0.2,
+         "TSLA": 0.2,
+         "WMB": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-04",
+        "filled": [
+         "CSCO",
+         "IBM"
+        ],
+        "label": "close 2026-12-03",
+        "targets": {
+         "AVGO": 0.2,
+         "CSCO": 0.2,
+         "IBM": 0.2,
+         "TSLA": 0.2,
+         "WMB": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-07",
+        "filled": [
+         "NEM",
+         "NUE"
+        ],
+        "label": "close 2026-12-04",
+        "targets": {
+         "CSCO": 0.2,
+         "IBM": 0.2,
+         "NEM": 0.2,
+         "NUE": 0.2,
+         "WMB": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-08",
+        "filled": [
+         "REGN"
+        ],
+        "label": "close 2026-12-07",
+        "targets": {
+         "CSCO": 0.2,
+         "IBM": 0.2,
+         "NEM": 0.2,
+         "REGN": 0.2,
+         "WMB": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-09",
+        "filled": [
+         "CHTR",
+         "ACN"
+        ],
+        "label": "close 2026-12-08",
+        "targets": {
+         "ACN": 0.2,
+         "CHTR": 0.2,
+         "CSCO": 0.2,
+         "IBM": 0.2,
+         "REGN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-10",
+        "filled": [
+         "CMCSA",
+         "CMG"
+        ],
+        "label": "close 2026-12-09",
+        "targets": {
+         "CHTR": 0.2,
+         "CMCSA": 0.2,
+         "CMG": 0.2,
+         "CSCO": 0.2,
+         "IBM": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-11",
+        "filled": [
+         "AMT",
+         "REGN"
+        ],
+        "label": "close 2026-12-10",
+        "targets": {
+         "AMT": 0.2,
+         "CHTR": 0.2,
+         "CMCSA": 0.2,
+         "CSCO": 0.2,
+         "REGN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-14",
+        "filled": [
+         "AVGO",
+         "META"
+        ],
+        "label": "close 2026-12-11",
+        "targets": {
+         "AVGO": 0.2,
+         "CHTR": 0.2,
+         "CMCSA": 0.2,
+         "CSCO": 0.2,
+         "META": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-15",
+        "filled": [
+         "GE"
+        ],
+        "label": "close 2026-12-14",
+        "targets": {
+         "AVGO": 0.2,
+         "CHTR": 0.2,
+         "CMCSA": 0.2,
+         "CSCO": 0.2,
+         "GE": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-16",
+        "filled": [
+         "EQIX",
+         "AMT",
+         "PEP"
+        ],
+        "label": "close 2026-12-15",
+        "targets": {
+         "AMT": 0.2,
+         "AVGO": 0.2,
+         "CSCO": 0.2,
+         "EQIX": 0.2,
+         "PEP": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-17",
+        "filled": [
+         "MU",
+         "META"
+        ],
+        "label": "close 2026-12-16",
+        "targets": {
+         "AMT": 0.2,
+         "AVGO": 0.2,
+         "EQIX": 0.2,
+         "META": 0.2,
+         "MU": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-18",
+        "filled": [
+         "AMD",
+         "ORCL",
+         "QCOM"
+        ],
+        "label": "close 2026-12-17",
+        "targets": {
+         "AMD": 0.2,
+         "AVGO": 0.2,
+         "MU": 0.2,
+         "ORCL": 0.2,
+         "QCOM": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-21",
+        "filled": [
+         "TSLA",
+         "CSCO"
+        ],
+        "label": "close 2026-12-18",
+        "targets": {
+         "AMD": 0.2,
+         "AVGO": 0.2,
+         "CSCO": 0.2,
+         "ORCL": 0.2,
+         "TSLA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-22",
+        "filled": [
+         "TXN"
+        ],
+        "label": "close 2026-12-21",
+        "targets": {
+         "AMD": 0.2,
+         "AVGO": 0.2,
+         "CSCO": 0.2,
+         "ORCL": 0.2,
+         "TXN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-23",
+        "filled": [
+         "NUE",
+         "META",
+         "GM"
+        ],
+        "label": "close 2026-12-22",
+        "targets": {
+         "AVGO": 0.2,
+         "GM": 0.2,
+         "META": 0.2,
+         "NUE": 0.2,
+         "TXN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-24",
+        "filled": [
+         "GE",
+         "F",
+         "TMUS"
+        ],
+        "label": "close 2026-12-23",
+        "targets": {
+         "AVGO": 0.2,
+         "F": 0.2,
+         "GE": 0.2,
+         "NUE": 0.2,
+         "TMUS": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-28",
+        "filled": [
+         "GM"
+        ],
+        "label": "close 2026-12-24",
+        "targets": {
+         "F": 0.2,
+         "GE": 0.2,
+         "GM": 0.2,
+         "NUE": 0.2,
+         "TMUS": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       }
+      ],
+      "executions": 33,
+      "filled": 81,
+      "full": {
+       "cagr": -0.7865252158888709,
+       "end_value": 24507.419962500047,
+       "max_drawdown": -0.1935335933333322,
+       "sharpe": -5.611321938325063,
+       "total": -0.1830860012499984,
+       "vol": 0.267922541217277,
+       "years": 0.13095238095238096
+      },
+      "halt_peak": null,
+      "halted_on": null,
+      "integrity_examples": [],
+      "integrity_mismatches": 0,
+      "late": {
+       "cagr": -0.7865252158888709,
+       "end_value": 24507.419962500047,
+       "max_drawdown": -0.1935335933333322,
+       "sharpe": -5.611321938325063,
+       "total": -0.1830860012499984,
+       "vol": 0.267922541217277,
+       "years": 0.13095238095238096
+      },
+      "open_unresolved_at_end": 0,
+      "orders": 81,
+      "reduced_for_cash": 7,
+      "sells_pending": 0,
+      "stale_marks": 0,
+      "turnover_per_year": 232.37147713017046,
+      "unavailable": 0,
+      "unfilled_cash": 0,
+      "unfilled_gap": 0,
+      "unfilled_missing": 0,
+      "unresolved": [],
+      "years": {}
+     }
+    },
+    "bps5": {
+     "as_live": {
+      "avg_exposure": 0.23504923364517175,
+      "blocked_by_unresolved": 0,
+      "cash_end": 27190.949477500024,
+      "costs": 133.2355225,
+      "curve_end": [
+       "2026-12-28",
+       27190.949477500024
+      ],
+      "dividends": 0.0,
+      "early": {},
+      "equity_after_halt_exit": 27190.949477500024,
+      "execution_log": [
+       {
+        "date": "2026-11-10",
+        "filled": [
+         "NEM",
+         "AMZN",
+         "CMG",
+         "MSFT",
+         "LOW"
+        ],
+        "label": "close 2026-11-09",
+        "targets": {
+         "AMZN": 0.2,
+         "CMG": 0.2,
+         "LOW": 0.2,
+         "MSFT": 0.2,
+         "NEM": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-11",
+        "filled": [
+         "CHTR",
+         "TMUS"
+        ],
+        "label": "close 2026-11-10",
+        "targets": {
+         "AMZN": 0.2,
+         "CHTR": 0.2,
+         "LOW": 0.2,
+         "NEM": 0.2,
+         "TMUS": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-12",
+        "filled": [
+         "AMD",
+         "CVS",
+         "EOG"
+        ],
+        "label": "close 2026-11-11",
+        "targets": {
+         "AMD": 0.2,
+         "CHTR": 0.2,
+         "CVS": 0.2,
+         "EOG": 0.2,
+         "TMUS": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-13",
+        "filled": [
+         "AVGO",
+         "TSLA",
+         "ADI",
+         "TXN"
+        ],
+        "label": "close 2026-11-12",
+        "targets": {
+         "ADI": 0.2,
+         "AMD": 0.2,
+         "AVGO": 0.2,
+         "TSLA": 0.2,
+         "TXN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-16",
+        "filled": [
+         "CHTR"
+        ],
+        "label": "close 2026-11-13",
+        "targets": {
+         "ADI": 0.2,
+         "AVGO": 0.2,
+         "CHTR": 0.2,
+         "TSLA": 0.2,
+         "TXN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-17",
+        "filled": [
+         "COP",
+         "CB",
+         "EOG",
+         "COST"
+        ],
+        "label": "close 2026-11-16",
+        "targets": {
+         "CB": 0.2,
+         "CHTR": 0.2,
+         "COP": 0.2,
+         "COST": 0.2,
+         "EOG": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-18",
+        "filled": [
+         "REGN",
+         "ORLY"
+        ],
+        "label": "close 2026-11-17",
+        "targets": {
+         "CHTR": 0.2,
+         "COP": 0.2,
+         "COST": 0.2,
+         "ORLY": 0.2,
+         "REGN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-19",
+        "filled": [
+         "TJX",
+         "AVGO",
+         "DIS"
+        ],
+        "label": "close 2026-11-18",
+        "targets": {
+         "AVGO": 0.2,
+         "CHTR": 0.2,
+         "DIS": 0.2,
+         "ORLY": 0.2,
+         "TJX": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       }
+      ],
+      "executions": 8,
+      "filled": 24,
+      "full": {
+       "cagr": -0.5279901251848587,
+       "end_value": 27190.949477500024,
+       "max_drawdown": -0.100891491731253,
+       "sharpe": -4.898842927980963,
+       "total": -0.09363501741666591,
+       "vol": 0.15065778673160987,
+       "years": 0.13095238095238096
+      },
+      "halt_peak": 30069.970152500005,
+      "halted_on": "2026-11-19",
+      "integrity_examples": [],
+      "integrity_mismatches": 0,
+      "late": {
+       "cagr": -0.5279901251848587,
+       "end_value": 27190.949477500024,
+       "max_drawdown": -0.100891491731253,
+       "sharpe": -4.898842927980963,
+       "total": -0.09363501741666591,
+       "vol": 0.15065778673160987,
+       "years": 0.13095238095238096
+      },
+      "open_unresolved_at_end": 0,
+      "orders": 24,
+      "reduced_for_cash": 1,
+      "sells_pending": 0,
+      "stale_marks": 0,
+      "turnover_per_year": 73.67425179372644,
+      "unavailable": 0,
+      "unfilled_cash": 0,
+      "unfilled_gap": 0,
+      "unfilled_missing": 0,
+      "unresolved": [],
+      "years": {}
+     },
+     "continuous": {
+      "avg_exposure": 0.9818342038597627,
+      "blocked_by_unresolved": 0,
+      "cash_end": 528.2227975000606,
+      "costs": 409.87220249999984,
+      "curve_end": [
+       "2026-12-28",
+       26062.76279750006
+      ],
+      "dividends": 0.0,
+      "early": {},
+      "equity_after_halt_exit": null,
+      "execution_log": [
+       {
+        "date": "2026-11-23",
+        "filled": [
+         "ORLY",
+         "DUK"
+        ],
+        "label": "close 2026-11-20",
+        "targets": {
+         "CMG": 0.2,
+         "DUK": 0.2,
+         "GIS": 0.2,
+         "ORLY": 0.2,
+         "TJX": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-24",
+        "filled": [
+         "HON",
+         "GILD",
+         "MMM",
+         "TSLA"
+        ],
+        "label": "close 2026-11-23",
+        "targets": {
+         "GILD": 0.2,
+         "HON": 0.2,
+         "MMM": 0.2,
+         "TJX": 0.2,
+         "TSLA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-25",
+        "filled": [
+         "VRTX",
+         "LOW",
+         "DIS"
+        ],
+        "label": "close 2026-11-24",
+        "targets": {
+         "DIS": 0.2,
+         "GILD": 0.2,
+         "LOW": 0.2,
+         "TJX": 0.2,
+         "VRTX": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-27",
+        "filled": [
+         "F",
+         "HD",
+         "IBM",
+         "AMGN",
+         "CHTR"
+        ],
+        "label": "close 2026-11-25",
+        "targets": {
+         "AMGN": 0.2,
+         "CHTR": 0.2,
+         "F": 0.2,
+         "HD": 0.2,
+         "IBM": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-30",
+        "filled": [
+         "QCOM",
+         "ACN"
+        ],
+        "label": "close 2026-11-27",
+        "targets": {
+         "ACN": 0.2,
+         "CHTR": 0.2,
+         "F": 0.2,
+         "IBM": 0.2,
+         "QCOM": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-01",
+        "filled": [
+         "TSLA",
+         "DIS"
+        ],
+        "label": "close 2026-11-30",
+        "targets": {
+         "CHTR": 0.2,
+         "DIS": 0.2,
+         "F": 0.2,
+         "IBM": 0.2,
+         "TSLA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-02",
+        "filled": [
+         "AVGO",
+         "NUE"
+        ],
+        "label": "close 2026-12-01",
+        "targets": {
+         "AVGO": 0.2,
+         "CHTR": 0.2,
+         "DIS": 0.2,
+         "NUE": 0.2,
+         "TSLA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-03",
+        "filled": [
+         "WMB",
+         "KMI"
+        ],
+        "label": "close 2026-12-02",
+        "targets": {
+         "AVGO": 0.2,
+         "CHTR": 0.2,
+         "KMI": 0.2,
+         "TSLA": 0.2,
+         "WMB": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-04",
+        "filled": [
+         "CSCO",
+         "IBM"
+        ],
+        "label": "close 2026-12-03",
+        "targets": {
+         "AVGO": 0.2,
+         "CSCO": 0.2,
+         "IBM": 0.2,
+         "TSLA": 0.2,
+         "WMB": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-07",
+        "filled": [
+         "NEM",
+         "NUE"
+        ],
+        "label": "close 2026-12-04",
+        "targets": {
+         "CSCO": 0.2,
+         "IBM": 0.2,
+         "NEM": 0.2,
+         "NUE": 0.2,
+         "WMB": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-08",
+        "filled": [
+         "REGN"
+        ],
+        "label": "close 2026-12-07",
+        "targets": {
+         "CSCO": 0.2,
+         "IBM": 0.2,
+         "NEM": 0.2,
+         "REGN": 0.2,
+         "WMB": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-09",
+        "filled": [
+         "CHTR",
+         "ACN"
+        ],
+        "label": "close 2026-12-08",
+        "targets": {
+         "ACN": 0.2,
+         "CHTR": 0.2,
+         "CSCO": 0.2,
+         "IBM": 0.2,
+         "REGN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-10",
+        "filled": [
+         "CMCSA",
+         "CMG"
+        ],
+        "label": "close 2026-12-09",
+        "targets": {
+         "CHTR": 0.2,
+         "CMCSA": 0.2,
+         "CMG": 0.2,
+         "CSCO": 0.2,
+         "IBM": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-11",
+        "filled": [
+         "AMT",
+         "REGN"
+        ],
+        "label": "close 2026-12-10",
+        "targets": {
+         "AMT": 0.2,
+         "CHTR": 0.2,
+         "CMCSA": 0.2,
+         "CSCO": 0.2,
+         "REGN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-14",
+        "filled": [
+         "AVGO",
+         "META"
+        ],
+        "label": "close 2026-12-11",
+        "targets": {
+         "AVGO": 0.2,
+         "CHTR": 0.2,
+         "CMCSA": 0.2,
+         "CSCO": 0.2,
+         "META": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-15",
+        "filled": [
+         "GE"
+        ],
+        "label": "close 2026-12-14",
+        "targets": {
+         "AVGO": 0.2,
+         "CHTR": 0.2,
+         "CMCSA": 0.2,
+         "CSCO": 0.2,
+         "GE": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-16",
+        "filled": [
+         "EQIX",
+         "AMT",
+         "PEP"
+        ],
+        "label": "close 2026-12-15",
+        "targets": {
+         "AMT": 0.2,
+         "AVGO": 0.2,
+         "CSCO": 0.2,
+         "EQIX": 0.2,
+         "PEP": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-17",
+        "filled": [
+         "MU",
+         "META"
+        ],
+        "label": "close 2026-12-16",
+        "targets": {
+         "AMT": 0.2,
+         "AVGO": 0.2,
+         "EQIX": 0.2,
+         "META": 0.2,
+         "MU": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-18",
+        "filled": [
+         "AMD",
+         "ORCL",
+         "QCOM"
+        ],
+        "label": "close 2026-12-17",
+        "targets": {
+         "AMD": 0.2,
+         "AVGO": 0.2,
+         "MU": 0.2,
+         "ORCL": 0.2,
+         "QCOM": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-21",
+        "filled": [
+         "TSLA",
+         "CSCO"
+        ],
+        "label": "close 2026-12-18",
+        "targets": {
+         "AMD": 0.2,
+         "AVGO": 0.2,
+         "CSCO": 0.2,
+         "ORCL": 0.2,
+         "TSLA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-22",
+        "filled": [
+         "TXN"
+        ],
+        "label": "close 2026-12-21",
+        "targets": {
+         "AMD": 0.2,
+         "AVGO": 0.2,
+         "CSCO": 0.2,
+         "ORCL": 0.2,
+         "TXN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-23",
+        "filled": [
+         "NUE",
+         "META",
+         "GM"
+        ],
+        "label": "close 2026-12-22",
+        "targets": {
+         "AVGO": 0.2,
+         "GM": 0.2,
+         "META": 0.2,
+         "NUE": 0.2,
+         "TXN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-24",
+        "filled": [
+         "GE",
+         "F",
+         "TMUS"
+        ],
+        "label": "close 2026-12-23",
+        "targets": {
+         "AVGO": 0.2,
+         "F": 0.2,
+         "GE": 0.2,
+         "NUE": 0.2,
+         "TMUS": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-28",
+        "filled": [
+         "GM"
+        ],
+        "label": "close 2026-12-24",
+        "targets": {
+         "F": 0.2,
+         "GE": 0.2,
+         "GM": 0.2,
+         "NUE": 0.2,
+         "TMUS": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       }
+      ],
+      "executions": 33,
+      "filled": 81,
+      "full": {
+       "cagr": -0.6584832194957995,
+       "end_value": 26062.76279750006,
+       "max_drawdown": -0.15544080951178996,
+       "sharpe": -3.868200907878789,
+       "total": -0.13124124008333127,
+       "vol": 0.2678335721788476,
+       "years": 0.13095238095238096
+      },
+      "halt_peak": null,
+      "halted_on": null,
+      "integrity_examples": [],
+      "integrity_mismatches": 0,
+      "late": {
+       "cagr": -0.6584832194957995,
+       "end_value": 26062.76279750006,
+       "max_drawdown": -0.15544080951178996,
+       "sharpe": -3.868200907878789,
+       "total": -0.13124124008333127,
+       "vol": 0.2678335721788476,
+       "years": 0.13095238095238096
+      },
+      "open_unresolved_at_end": 0,
+      "orders": 81,
+      "reduced_for_cash": 7,
+      "sells_pending": 0,
+      "stale_marks": 0,
+      "turnover_per_year": 231.64983153335436,
+      "unavailable": 0,
+      "unfilled_cash": 0,
+      "unfilled_gap": 0,
+      "unfilled_missing": 0,
+      "unresolved": [],
+      "years": {}
+     }
+    },
+    "decisions": 33
+   },
+   "sessions": 33,
+   "status": "INSUFFICIENT FORWARD SAMPLE"
+  },
+  "daily-reversal5-v1": {
+   "benchmarks": {
+    "spy-hold": {
+     "early": {},
+     "full": {
+      "cagr": -0.06883328602248118,
+      "end_value": 29721.130501267588,
+      "max_drawdown": -0.09376237885229888,
+      "sharpe": -0.1626603671153643,
+      "total": -0.00929564995774712,
+      "vol": 0.24884781026724967,
+      "years": 0.13095238095238096
+     },
+     "late": {
+      "cagr": -0.06883328602248118,
+      "end_value": 29721.130501267588,
+      "max_drawdown": -0.09376237885229888,
+      "sharpe": -0.1626603671153643,
+      "total": -0.00929564995774712,
+      "vol": 0.24884781026724967,
+      "years": 0.13095238095238096
+     },
+     "years": {}
+    }
+   },
+   "decisions": [
+    {
+     "date": "2026-11-09",
+     "targets": {
+      "ACN": 0.2,
+      "COF": 0.2,
+      "GIS": 0.2,
+      "NVDA": 0.2,
+      "PM": 0.2
+     }
+    },
+    {
+     "date": "2026-11-10",
+     "targets": {
+      "FCX": 0.2,
+      "NEM": 0.2,
+      "NKE": 0.2,
+      "NOW": 0.2,
+      "NVDA": 0.2
+     }
+    },
+    {
+     "date": "2026-11-11",
+     "targets": {
+      "ACN": 0.2,
+      "AMZN": 0.2,
+      "MCD": 0.2,
+      "META": 0.2,
+      "MSFT": 0.2
+     }
+    },
+    {
+     "date": "2026-11-12",
+     "targets": {
+      "AMAT": 0.2,
+      "CMG": 0.2,
+      "GE": 0.2,
+      "NEM": 0.2,
+      "NVDA": 0.2
+     }
+    },
+    {
+     "date": "2026-11-13",
+     "targets": {
+      "AMD": 0.2,
+      "AVGO": 0.2,
+      "CSCO": 0.2,
+      "LRCX": 0.2,
+      "NUE": 0.2
+     }
+    },
+    {
+     "date": "2026-11-16",
+     "targets": {
+      "AMD": 0.2,
+      "FCX": 0.2,
+      "INTC": 0.2,
+      "LRCX": 0.2,
+      "MU": 0.2
+     }
+    },
+    {
+     "date": "2026-11-17",
+     "targets": {
+      "CRM": 0.2,
+      "INTU": 0.2,
+      "NKE": 0.2,
+      "NOW": 0.2,
+      "UNH": 0.2
+     }
+    },
+    {
+     "date": "2026-11-18",
+     "targets": {
+      "CVS": 0.2,
+      "FCX": 0.2,
+      "MPC": 0.2,
+      "NEM": 0.2,
+      "UNH": 0.2
+     }
+    },
+    {
+     "date": "2026-11-19",
+     "targets": {
+      "AMD": 0.2,
+      "CHTR": 0.2,
+      "FCX": 0.2,
+      "NKE": 0.2,
+      "UNH": 0.2
+     }
+    },
+    {
+     "date": "2026-11-20",
+     "targets": {
+      "AMD": 0.2,
+      "AVGO": 0.2,
+      "INTU": 0.2,
+      "MU": 0.2,
+      "NVDA": 0.2
+     }
+    },
+    {
+     "date": "2026-11-23",
+     "targets": {
+      "AMT": 0.2,
+      "COP": 0.2,
+      "EOG": 0.2,
+      "MPC": 0.2,
+      "OXY": 0.2
+     }
+    },
+    {
+     "date": "2026-11-24",
+     "targets": {
+      "ADI": 0.2,
+      "AMD": 0.2,
+      "INTC": 0.2,
+      "MU": 0.2,
+      "TXN": 0.2
+     }
+    },
+    {
+     "date": "2026-11-25",
+     "targets": {
+      "AMAT": 0.2,
+      "LRCX": 0.2,
+      "MU": 0.2,
+      "NVDA": 0.2,
+      "ORCL": 0.2
+     }
+    },
+    {
+     "date": "2026-11-27",
+     "targets": {
+      "ABBV": 0.2,
+      "BMY": 0.2,
+      "GIS": 0.2,
+      "TJX": 0.2,
+      "VRTX": 0.2
+     }
+    },
+    {
+     "date": "2026-11-30",
+     "targets": {
+      "ADBE": 0.2,
+      "GIS": 0.2,
+      "QCOM": 0.2,
+      "TJX": 0.2,
+      "VRTX": 0.2
+     }
+    },
+    {
+     "date": "2026-12-01",
+     "targets": {
+      "ACN": 0.2,
+      "CHTR": 0.2,
+      "GIS": 0.2,
+      "ISRG": 0.2,
+      "MSFT": 0.2
+     }
+    },
+    {
+     "date": "2026-12-02",
+     "targets": {
+      "ADI": 0.2,
+      "AMAT": 0.2,
+      "F": 0.2,
+      "GM": 0.2,
+      "NUE": 0.2
+     }
+    },
+    {
+     "date": "2026-12-03",
+     "targets": {
+      "ABT": 0.2,
+      "CRM": 0.2,
+      "META": 0.2,
+      "TMUS": 0.2,
+      "USB": 0.2
+     }
+    },
+    {
+     "date": "2026-12-04",
+     "targets": {
+      "AMD": 0.2,
+      "AVGO": 0.2,
+      "INTC": 0.2,
+      "NVDA": 0.2,
+      "ORCL": 0.2
+     }
+    },
+    {
+     "date": "2026-12-07",
+     "targets": {
+      "AMD": 0.2,
+      "INTC": 0.2,
+      "MU": 0.2,
+      "NVDA": 0.2,
+      "TSLA": 0.2
+     }
+    },
+    {
+     "date": "2026-12-08",
+     "targets": {
+      "AMD": 0.2,
+      "BMY": 0.2,
+      "F": 0.2,
+      "MPC": 0.2,
+      "ORLY": 0.2
+     }
+    },
+    {
+     "date": "2026-12-09",
+     "targets": {
+      "ACN": 0.2,
+      "ADBE": 0.2,
+      "CRM": 0.2,
+      "MSFT": 0.2,
+      "TSLA": 0.2
+     }
+    },
+    {
+     "date": "2026-12-10",
+     "targets": {
+      "AMAT": 0.2,
+      "AMD": 0.2,
+      "CAT": 0.2,
+      "INTC": 0.2,
+      "LRCX": 0.2
+     }
+    },
+    {
+     "date": "2026-12-11",
+     "targets": {
+      "CVX": 0.2,
+      "EOG": 0.2,
+      "NOW": 0.2,
+      "SLB": 0.2,
+      "XOM": 0.2
+     }
+    },
+    {
+     "date": "2026-12-14",
+     "targets": {
+      "BA": 0.2,
+      "BMY": 0.2,
+      "CMG": 0.2,
+      "INTC": 0.2,
+      "TXN": 0.2
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "targets": {
+      "LMT": 0.2,
+      "LOW": 0.2,
+      "NVDA": 0.2,
+      "ORLY": 0.2,
+      "PFE": 0.2
+     }
+    },
+    {
+     "date": "2026-12-16",
+     "targets": {
+      "ACN": 0.2,
+      "CMG": 0.2,
+      "CRM": 0.2,
+      "GE": 0.2,
+      "PFE": 0.2
+     }
+    },
+    {
+     "date": "2026-12-17",
+     "targets": {
+      "ABT": 0.2,
+      "ACN": 0.2,
+      "CMG": 0.2,
+      "MDT": 0.2,
+      "TJX": 0.2
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "targets": {
+      "GIS": 0.2,
+      "LRCX": 0.2,
+      "MRK": 0.2,
+      "MU": 0.2,
+      "NKE": 0.2
+     }
+    },
+    {
+     "date": "2026-12-21",
+     "targets": {
+      "AMAT": 0.2,
+      "CHTR": 0.2,
+      "LRCX": 0.2,
+      "QCOM": 0.2,
+      "TJX": 0.2
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "targets": {
+      "AMAT": 0.2,
+      "AMD": 0.2,
+      "INTC": 0.2,
+      "LRCX": 0.2,
+      "NVDA": 0.2
+     }
+    },
+    {
+     "date": "2026-12-23",
+     "targets": {
+      "BKNG": 0.2,
+      "CRM": 0.2,
+      "MPC": 0.2,
+      "NOW": 0.2,
+      "OXY": 0.2
+     }
+    },
+    {
+     "date": "2026-12-24",
+     "targets": {
+      "AMAT": 0.2,
+      "AMD": 0.2,
+      "INTC": 0.2,
+      "LRCX": 0.2,
+      "MU": 0.2
+     }
+    }
+   ],
+   "first_execution": "2026-11-10",
+   "result": {
+    "bps0": {
+     "as_live": {
+      "avg_exposure": 0.23590686303564784,
+      "blocked_by_unresolved": 0,
+      "cash_end": 26028.589999999993,
+      "costs": 0.0,
+      "curve_end": [
+       "2026-12-28",
+       26028.589999999993
+      ],
+      "dividends": 0.0,
+      "early": {},
+      "equity_after_halt_exit": 26028.589999999993,
+      "execution_log": [
+       {
+        "date": "2026-11-10",
+        "filled": [
+         "NVDA",
+         "PM",
+         "ACN",
+         "GIS",
+         "COF"
+        ],
+        "label": "close 2026-11-09",
+        "targets": {
+         "ACN": 0.2,
+         "COF": 0.2,
+         "GIS": 0.2,
+         "NVDA": 0.2,
+         "PM": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-11",
+        "filled": [
+         "NEM",
+         "FCX",
+         "NOW",
+         "NKE"
+        ],
+        "label": "close 2026-11-10",
+        "targets": {
+         "FCX": 0.2,
+         "NEM": 0.2,
+         "NKE": 0.2,
+         "NOW": 0.2,
+         "NVDA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-12",
+        "filled": [
+         "MCD",
+         "MSFT",
+         "META",
+         "ACN",
+         "AMZN"
+        ],
+        "label": "close 2026-11-11",
+        "targets": {
+         "ACN": 0.2,
+         "AMZN": 0.2,
+         "MCD": 0.2,
+         "META": 0.2,
+         "MSFT": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-13",
+        "filled": [
+         "NEM",
+         "NVDA",
+         "CMG",
+         "AMAT",
+         "GE"
+        ],
+        "label": "close 2026-11-12",
+        "targets": {
+         "AMAT": 0.2,
+         "CMG": 0.2,
+         "GE": 0.2,
+         "NEM": 0.2,
+         "NVDA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-16",
+        "filled": [
+         "AMD",
+         "CSCO",
+         "AVGO",
+         "NUE",
+         "LRCX"
+        ],
+        "label": "close 2026-11-13",
+        "targets": {
+         "AMD": 0.2,
+         "AVGO": 0.2,
+         "CSCO": 0.2,
+         "LRCX": 0.2,
+         "NUE": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-17",
+        "filled": [
+         "MU",
+         "INTC",
+         "FCX"
+        ],
+        "label": "close 2026-11-16",
+        "targets": {
+         "AMD": 0.2,
+         "FCX": 0.2,
+         "INTC": 0.2,
+         "LRCX": 0.2,
+         "MU": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-18",
+        "filled": [
+         "CRM",
+         "INTU",
+         "NOW",
+         "NKE",
+         "UNH"
+        ],
+        "label": "close 2026-11-17",
+        "targets": {
+         "CRM": 0.2,
+         "INTU": 0.2,
+         "NKE": 0.2,
+         "NOW": 0.2,
+         "UNH": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-19",
+        "filled": [
+         "FCX",
+         "NEM",
+         "MPC",
+         "CVS"
+        ],
+        "label": "close 2026-11-18",
+        "targets": {
+         "CVS": 0.2,
+         "FCX": 0.2,
+         "MPC": 0.2,
+         "NEM": 0.2,
+         "UNH": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       }
+      ],
+      "executions": 8,
+      "filled": 36,
+      "full": {
+       "cagr": -0.6618878484315872,
+       "end_value": 26028.589999999993,
+       "max_drawdown": -0.13238033333333354,
+       "sharpe": -5.872334749677154,
+       "total": -0.13238033333333354,
+       "vol": 0.18139162720021093,
+       "years": 0.13095238095238096
+      },
+      "halt_peak": 30000.0,
+      "halted_on": "2026-11-19",
+      "integrity_examples": [],
+      "integrity_mismatches": 0,
+      "late": {
+       "cagr": -0.6618878484315872,
+       "end_value": 26028.589999999993,
+       "max_drawdown": -0.13238033333333354,
+       "sharpe": -5.872334749677154,
+       "total": -0.13238033333333354,
+       "vol": 0.18139162720021093,
+       "years": 0.13095238095238096
+      },
+      "open_unresolved_at_end": 0,
+      "orders": 36,
+      "reduced_for_cash": 1,
+      "sells_pending": 0,
+      "stale_marks": 0,
+      "turnover_per_year": 114.20462834770181,
+      "unavailable": 0,
+      "unfilled_cash": 0,
+      "unfilled_gap": 0,
+      "unfilled_missing": 0,
+      "unresolved": [],
+      "years": {}
+     },
+     "continuous": {
+      "avg_exposure": 0.9378503290277685,
+      "blocked_by_unresolved": 0,
+      "cash_end": 1264.8939999999875,
+      "costs": 0.0,
+      "curve_end": [
+       "2026-12-28",
+       28474.103999999985
+      ],
+      "dividends": 11.879999999999999,
+      "early": {},
+      "equity_after_halt_exit": null,
+      "execution_log": [
+       {
+        "date": "2026-11-23",
+        "filled": [
+         "INTU"
+        ],
+        "label": "close 2026-11-20",
+        "targets": {
+         "AMD": 0.2,
+         "AVGO": 0.2,
+         "INTU": 0.2,
+         "MU": 0.2,
+         "NVDA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": [
+         "NVDA",
+         "MU",
+         "AVGO"
+        ]
+       },
+       {
+        "date": "2026-11-24",
+        "filled": [
+         "COP",
+         "AMT",
+         "MPC",
+         "OXY",
+         "EOG"
+        ],
+        "label": "close 2026-11-23",
+        "targets": {
+         "AMT": 0.2,
+         "COP": 0.2,
+         "EOG": 0.2,
+         "MPC": 0.2,
+         "OXY": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-25",
+        "filled": [
+         "ADI",
+         "TXN",
+         "MU",
+         "AMD",
+         "INTC"
+        ],
+        "label": "close 2026-11-24",
+        "targets": {
+         "ADI": 0.2,
+         "AMD": 0.2,
+         "INTC": 0.2,
+         "MU": 0.2,
+         "TXN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-27",
+        "filled": [
+         "ORCL",
+         "NVDA"
+        ],
+        "label": "close 2026-11-25",
+        "targets": {
+         "AMAT": 0.2,
+         "LRCX": 0.2,
+         "MU": 0.2,
+         "NVDA": 0.2,
+         "ORCL": 0.2
+        },
+        "unavailable": [],
+        "unfilled": [
+         "LRCX",
+         "AMAT"
+        ]
+       },
+       {
+        "date": "2026-11-30",
+        "filled": [
+         "VRTX",
+         "TJX",
+         "GIS",
+         "ABBV",
+         "BMY"
+        ],
+        "label": "close 2026-11-27",
+        "targets": {
+         "ABBV": 0.2,
+         "BMY": 0.2,
+         "GIS": 0.2,
+         "TJX": 0.2,
+         "VRTX": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-01",
+        "filled": [
+         "QCOM",
+         "ADBE"
+        ],
+        "label": "close 2026-11-30",
+        "targets": {
+         "ADBE": 0.2,
+         "GIS": 0.2,
+         "QCOM": 0.2,
+         "TJX": 0.2,
+         "VRTX": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-02",
+        "filled": [
+         "ACN",
+         "ISRG",
+         "MSFT",
+         "CHTR"
+        ],
+        "label": "close 2026-12-01",
+        "targets": {
+         "ACN": 0.2,
+         "CHTR": 0.2,
+         "GIS": 0.2,
+         "ISRG": 0.2,
+         "MSFT": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-03",
+        "filled": [
+         "F",
+         "ADI",
+         "GM",
+         "AMAT",
+         "NUE"
+        ],
+        "label": "close 2026-12-02",
+        "targets": {
+         "ADI": 0.2,
+         "AMAT": 0.2,
+         "F": 0.2,
+         "GM": 0.2,
+         "NUE": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-04",
+        "filled": [
+         "CRM",
+         "ABT",
+         "META",
+         "TMUS",
+         "USB"
+        ],
+        "label": "close 2026-12-03",
+        "targets": {
+         "ABT": 0.2,
+         "CRM": 0.2,
+         "META": 0.2,
+         "TMUS": 0.2,
+         "USB": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-07",
+        "filled": [
+         "ORCL",
+         "AMD",
+         "AVGO",
+         "NVDA",
+         "INTC"
+        ],
+        "label": "close 2026-12-04",
+        "targets": {
+         "AMD": 0.2,
+         "AVGO": 0.2,
+         "INTC": 0.2,
+         "NVDA": 0.2,
+         "ORCL": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-08",
+        "filled": [
+         "TSLA",
+         "MU"
+        ],
+        "label": "close 2026-12-07",
+        "targets": {
+         "AMD": 0.2,
+         "INTC": 0.2,
+         "MU": 0.2,
+         "NVDA": 0.2,
+         "TSLA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-09",
+        "filled": [
+         "BMY",
+         "F",
+         "ORLY",
+         "MPC"
+        ],
+        "label": "close 2026-12-08",
+        "targets": {
+         "AMD": 0.2,
+         "BMY": 0.2,
+         "F": 0.2,
+         "MPC": 0.2,
+         "ORLY": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-10",
+        "filled": [
+         "ADBE",
+         "CRM",
+         "TSLA",
+         "MSFT",
+         "ACN"
+        ],
+        "label": "close 2026-12-09",
+        "targets": {
+         "ACN": 0.2,
+         "ADBE": 0.2,
+         "CRM": 0.2,
+         "MSFT": 0.2,
+         "TSLA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-11",
+        "filled": [
+         "AMAT",
+         "CAT",
+         "INTC",
+         "LRCX",
+         "AMD"
+        ],
+        "label": "close 2026-12-10",
+        "targets": {
+         "AMAT": 0.2,
+         "AMD": 0.2,
+         "CAT": 0.2,
+         "INTC": 0.2,
+         "LRCX": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-14",
+        "filled": [
+         "CVX",
+         "NOW",
+         "EOG",
+         "SLB",
+         "XOM"
+        ],
+        "label": "close 2026-12-11",
+        "targets": {
+         "CVX": 0.2,
+         "EOG": 0.2,
+         "NOW": 0.2,
+         "SLB": 0.2,
+         "XOM": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-15",
+        "filled": [
+         "BMY",
+         "CMG",
+         "BA",
+         "INTC",
+         "TXN"
+        ],
+        "label": "close 2026-12-14",
+        "targets": {
+         "BA": 0.2,
+         "BMY": 0.2,
+         "CMG": 0.2,
+         "INTC": 0.2,
+         "TXN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-16",
+        "filled": [
+         "PFE",
+         "ORLY",
+         "LOW",
+         "LMT",
+         "NVDA"
+        ],
+        "label": "close 2026-12-15",
+        "targets": {
+         "LMT": 0.2,
+         "LOW": 0.2,
+         "NVDA": 0.2,
+         "ORLY": 0.2,
+         "PFE": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-17",
+        "filled": [
+         "CMG",
+         "ACN",
+         "GE",
+         "CRM"
+        ],
+        "label": "close 2026-12-16",
+        "targets": {
+         "ACN": 0.2,
+         "CMG": 0.2,
+         "CRM": 0.2,
+         "GE": 0.2,
+         "PFE": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-18",
+        "filled": [
+         "MDT",
+         "ABT",
+         "TJX"
+        ],
+        "label": "close 2026-12-17",
+        "targets": {
+         "ABT": 0.2,
+         "ACN": 0.2,
+         "CMG": 0.2,
+         "MDT": 0.2,
+         "TJX": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-21",
+        "filled": [
+         "NKE",
+         "MU",
+         "GIS",
+         "MRK",
+         "LRCX"
+        ],
+        "label": "close 2026-12-18",
+        "targets": {
+         "GIS": 0.2,
+         "LRCX": 0.2,
+         "MRK": 0.2,
+         "MU": 0.2,
+         "NKE": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-22",
+        "filled": [
+         "CHTR",
+         "AMAT",
+         "TJX",
+         "QCOM"
+        ],
+        "label": "close 2026-12-21",
+        "targets": {
+         "AMAT": 0.2,
+         "CHTR": 0.2,
+         "LRCX": 0.2,
+         "QCOM": 0.2,
+         "TJX": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-23",
+        "filled": [
+         "AMD",
+         "NVDA",
+         "INTC"
+        ],
+        "label": "close 2026-12-22",
+        "targets": {
+         "AMAT": 0.2,
+         "AMD": 0.2,
+         "INTC": 0.2,
+         "LRCX": 0.2,
+         "NVDA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-24",
+        "filled": [
+         "BKNG",
+         "NOW",
+         "OXY",
+         "MPC",
+         "CRM"
+        ],
+        "label": "close 2026-12-23",
+        "targets": {
+         "BKNG": 0.2,
+         "CRM": 0.2,
+         "MPC": 0.2,
+         "NOW": 0.2,
+         "OXY": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-28",
+        "filled": [
+         "INTC",
+         "AMAT",
+         "MU",
+         "AMD",
+         "LRCX"
+        ],
+        "label": "close 2026-12-24",
+        "targets": {
+         "AMAT": 0.2,
+         "AMD": 0.2,
+         "INTC": 0.2,
+         "LRCX": 0.2,
+         "MU": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       }
+      ],
+      "executions": 33,
+      "filled": 138,
+      "full": {
+       "cagr": -0.32876504273506624,
+       "end_value": 28474.103999999985,
+       "max_drawdown": -0.17098666666666695,
+       "sharpe": -0.9291027330661624,
+       "total": -0.05086320000000055,
+       "vol": 0.359261883323836,
+       "years": 0.13095238095238096
+      },
+      "halt_peak": null,
+      "halted_on": null,
+      "integrity_examples": [],
+      "integrity_mismatches": 0,
+      "late": {
+       "cagr": -0.32876504273506624,
+       "end_value": 28474.103999999985,
+       "max_drawdown": -0.17098666666666695,
+       "sharpe": -0.9291027330661624,
+       "total": -0.05086320000000055,
+       "vol": 0.359261883323836,
+       "years": 0.13095238095238096
+      },
+      "open_unresolved_at_end": 0,
+      "orders": 143,
+      "reduced_for_cash": 4,
+      "sells_pending": 0,
+      "stale_marks": 0,
+      "turnover_per_year": 402.04593983972717,
+      "unavailable": 0,
+      "unfilled_cash": 0,
+      "unfilled_gap": 5,
+      "unfilled_missing": 0,
+      "unresolved": [],
+      "years": {}
+     }
+    },
+    "bps10": {
+     "as_live": {
+      "avg_exposure": 0.207259214669922,
+      "blocked_by_unresolved": 0,
+      "cash_end": 26723.27621000001,
+      "costs": 355.71378999999996,
+      "curve_end": [
+       "2026-12-28",
+       26723.27621000001
+      ],
+      "dividends": 0.0,
+      "early": {},
+      "equity_after_halt_exit": 26723.27621000001,
+      "execution_log": [
+       {
+        "date": "2026-11-10",
+        "filled": [
+         "NVDA",
+         "PM",
+         "ACN",
+         "GIS",
+         "COF"
+        ],
+        "label": "close 2026-11-09",
+        "targets": {
+         "ACN": 0.2,
+         "COF": 0.2,
+         "GIS": 0.2,
+         "NVDA": 0.2,
+         "PM": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-11",
+        "filled": [
+         "NEM",
+         "FCX",
+         "NOW",
+         "NKE"
+        ],
+        "label": "close 2026-11-10",
+        "targets": {
+         "FCX": 0.2,
+         "NEM": 0.2,
+         "NKE": 0.2,
+         "NOW": 0.2,
+         "NVDA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-12",
+        "filled": [
+         "MCD",
+         "MSFT",
+         "META",
+         "ACN",
+         "AMZN"
+        ],
+        "label": "close 2026-11-11",
+        "targets": {
+         "ACN": 0.2,
+         "AMZN": 0.2,
+         "MCD": 0.2,
+         "META": 0.2,
+         "MSFT": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-13",
+        "filled": [
+         "NEM",
+         "NVDA",
+         "CMG",
+         "AMAT",
+         "GE"
+        ],
+        "label": "close 2026-11-12",
+        "targets": {
+         "AMAT": 0.2,
+         "CMG": 0.2,
+         "GE": 0.2,
+         "NEM": 0.2,
+         "NVDA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-16",
+        "filled": [
+         "AMD",
+         "CSCO",
+         "AVGO",
+         "NUE",
+         "LRCX"
+        ],
+        "label": "close 2026-11-13",
+        "targets": {
+         "AMD": 0.2,
+         "AVGO": 0.2,
+         "CSCO": 0.2,
+         "LRCX": 0.2,
+         "NUE": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-17",
+        "filled": [
+         "MU",
+         "INTC",
+         "FCX"
+        ],
+        "label": "close 2026-11-16",
+        "targets": {
+         "AMD": 0.2,
+         "FCX": 0.2,
+         "INTC": 0.2,
+         "LRCX": 0.2,
+         "MU": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-18",
+        "filled": [
+         "CRM",
+         "INTU",
+         "NOW",
+         "NKE",
+         "UNH"
+        ],
+        "label": "close 2026-11-17",
+        "targets": {
+         "CRM": 0.2,
+         "INTU": 0.2,
+         "NKE": 0.2,
+         "NOW": 0.2,
+         "UNH": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       }
+      ],
+      "executions": 7,
+      "filled": 32,
+      "full": {
+       "cagr": -0.5865589582862386,
+       "end_value": 26723.27621000001,
+       "max_drawdown": -0.109224126333333,
+       "sharpe": -5.45286120556974,
+       "total": -0.109224126333333,
+       "vol": 0.1593081303060616,
+       "years": 0.13095238095238096
+      },
+      "halt_peak": 30000.0,
+      "halted_on": "2026-11-18",
+      "integrity_examples": [],
+      "integrity_mismatches": 0,
+      "late": {
+       "cagr": -0.5865589582862386,
+       "end_value": 26723.27621000001,
+       "max_drawdown": -0.109224126333333,
+       "sharpe": -5.45286120556974,
+       "total": -0.109224126333333,
+       "vol": 0.1593081303060616,
+       "years": 0.13095238095238096
+      },
+      "open_unresolved_at_end": 0,
+      "orders": 32,
+      "reduced_for_cash": 1,
+      "sells_pending": 0,
+      "stale_marks": 0,
+      "turnover_per_year": 100.0774350054167,
+      "unavailable": 0,
+      "unfilled_cash": 0,
+      "unfilled_gap": 0,
+      "unfilled_missing": 0,
+      "unresolved": [],
+      "years": {}
+     },
+     "continuous": {
+      "avg_exposure": 0.9403133040660823,
+      "blocked_by_unresolved": 0,
+      "cash_end": 1653.0624660000913,
+      "costs": 1398.9215340000007,
+      "curve_end": [
+       "2026-12-28",
+       26849.76246600009
+      ],
+      "dividends": 11.52,
+      "early": {},
+      "equity_after_halt_exit": null,
+      "execution_log": [
+       {
+        "date": "2026-11-23",
+        "filled": [
+         "INTU"
+        ],
+        "label": "close 2026-11-20",
+        "targets": {
+         "AMD": 0.2,
+         "AVGO": 0.2,
+         "INTU": 0.2,
+         "MU": 0.2,
+         "NVDA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": [
+         "NVDA",
+         "MU",
+         "AVGO"
+        ]
+       },
+       {
+        "date": "2026-11-24",
+        "filled": [
+         "COP",
+         "AMT",
+         "MPC",
+         "OXY",
+         "EOG"
+        ],
+        "label": "close 2026-11-23",
+        "targets": {
+         "AMT": 0.2,
+         "COP": 0.2,
+         "EOG": 0.2,
+         "MPC": 0.2,
+         "OXY": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-25",
+        "filled": [
+         "ADI",
+         "TXN",
+         "MU",
+         "AMD",
+         "INTC"
+        ],
+        "label": "close 2026-11-24",
+        "targets": {
+         "ADI": 0.2,
+         "AMD": 0.2,
+         "INTC": 0.2,
+         "MU": 0.2,
+         "TXN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-27",
+        "filled": [
+         "ORCL",
+         "NVDA"
+        ],
+        "label": "close 2026-11-25",
+        "targets": {
+         "AMAT": 0.2,
+         "LRCX": 0.2,
+         "MU": 0.2,
+         "NVDA": 0.2,
+         "ORCL": 0.2
+        },
+        "unavailable": [],
+        "unfilled": [
+         "LRCX",
+         "AMAT"
+        ]
+       },
+       {
+        "date": "2026-11-30",
+        "filled": [
+         "VRTX",
+         "TJX",
+         "GIS",
+         "ABBV",
+         "BMY"
+        ],
+        "label": "close 2026-11-27",
+        "targets": {
+         "ABBV": 0.2,
+         "BMY": 0.2,
+         "GIS": 0.2,
+         "TJX": 0.2,
+         "VRTX": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-01",
+        "filled": [
+         "QCOM",
+         "ADBE"
+        ],
+        "label": "close 2026-11-30",
+        "targets": {
+         "ADBE": 0.2,
+         "GIS": 0.2,
+         "QCOM": 0.2,
+         "TJX": 0.2,
+         "VRTX": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-02",
+        "filled": [
+         "ACN",
+         "ISRG",
+         "MSFT",
+         "CHTR"
+        ],
+        "label": "close 2026-12-01",
+        "targets": {
+         "ACN": 0.2,
+         "CHTR": 0.2,
+         "GIS": 0.2,
+         "ISRG": 0.2,
+         "MSFT": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-03",
+        "filled": [
+         "F",
+         "ADI",
+         "GM",
+         "AMAT",
+         "NUE"
+        ],
+        "label": "close 2026-12-02",
+        "targets": {
+         "ADI": 0.2,
+         "AMAT": 0.2,
+         "F": 0.2,
+         "GM": 0.2,
+         "NUE": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-04",
+        "filled": [
+         "CRM",
+         "ABT",
+         "META",
+         "TMUS",
+         "USB"
+        ],
+        "label": "close 2026-12-03",
+        "targets": {
+         "ABT": 0.2,
+         "CRM": 0.2,
+         "META": 0.2,
+         "TMUS": 0.2,
+         "USB": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-07",
+        "filled": [
+         "ORCL",
+         "AMD",
+         "AVGO",
+         "NVDA",
+         "INTC"
+        ],
+        "label": "close 2026-12-04",
+        "targets": {
+         "AMD": 0.2,
+         "AVGO": 0.2,
+         "INTC": 0.2,
+         "NVDA": 0.2,
+         "ORCL": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-08",
+        "filled": [
+         "TSLA",
+         "MU"
+        ],
+        "label": "close 2026-12-07",
+        "targets": {
+         "AMD": 0.2,
+         "INTC": 0.2,
+         "MU": 0.2,
+         "NVDA": 0.2,
+         "TSLA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-09",
+        "filled": [
+         "BMY",
+         "F",
+         "ORLY",
+         "MPC"
+        ],
+        "label": "close 2026-12-08",
+        "targets": {
+         "AMD": 0.2,
+         "BMY": 0.2,
+         "F": 0.2,
+         "MPC": 0.2,
+         "ORLY": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-10",
+        "filled": [
+         "ADBE",
+         "CRM",
+         "TSLA",
+         "MSFT",
+         "ACN"
+        ],
+        "label": "close 2026-12-09",
+        "targets": {
+         "ACN": 0.2,
+         "ADBE": 0.2,
+         "CRM": 0.2,
+         "MSFT": 0.2,
+         "TSLA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-11",
+        "filled": [
+         "AMAT",
+         "CAT",
+         "INTC",
+         "LRCX",
+         "AMD"
+        ],
+        "label": "close 2026-12-10",
+        "targets": {
+         "AMAT": 0.2,
+         "AMD": 0.2,
+         "CAT": 0.2,
+         "INTC": 0.2,
+         "LRCX": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-14",
+        "filled": [
+         "CVX",
+         "NOW",
+         "EOG",
+         "SLB",
+         "XOM"
+        ],
+        "label": "close 2026-12-11",
+        "targets": {
+         "CVX": 0.2,
+         "EOG": 0.2,
+         "NOW": 0.2,
+         "SLB": 0.2,
+         "XOM": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-15",
+        "filled": [
+         "BMY",
+         "CMG",
+         "BA",
+         "INTC",
+         "TXN"
+        ],
+        "label": "close 2026-12-14",
+        "targets": {
+         "BA": 0.2,
+         "BMY": 0.2,
+         "CMG": 0.2,
+         "INTC": 0.2,
+         "TXN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-16",
+        "filled": [
+         "PFE",
+         "ORLY",
+         "LOW",
+         "LMT",
+         "NVDA"
+        ],
+        "label": "close 2026-12-15",
+        "targets": {
+         "LMT": 0.2,
+         "LOW": 0.2,
+         "NVDA": 0.2,
+         "ORLY": 0.2,
+         "PFE": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-17",
+        "filled": [
+         "CMG",
+         "ACN",
+         "GE",
+         "CRM"
+        ],
+        "label": "close 2026-12-16",
+        "targets": {
+         "ACN": 0.2,
+         "CMG": 0.2,
+         "CRM": 0.2,
+         "GE": 0.2,
+         "PFE": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-18",
+        "filled": [
+         "MDT",
+         "ABT",
+         "TJX"
+        ],
+        "label": "close 2026-12-17",
+        "targets": {
+         "ABT": 0.2,
+         "ACN": 0.2,
+         "CMG": 0.2,
+         "MDT": 0.2,
+         "TJX": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-21",
+        "filled": [
+         "NKE",
+         "MU",
+         "GIS",
+         "MRK",
+         "LRCX"
+        ],
+        "label": "close 2026-12-18",
+        "targets": {
+         "GIS": 0.2,
+         "LRCX": 0.2,
+         "MRK": 0.2,
+         "MU": 0.2,
+         "NKE": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-22",
+        "filled": [
+         "CHTR",
+         "AMAT",
+         "TJX",
+         "QCOM"
+        ],
+        "label": "close 2026-12-21",
+        "targets": {
+         "AMAT": 0.2,
+         "CHTR": 0.2,
+         "LRCX": 0.2,
+         "QCOM": 0.2,
+         "TJX": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-23",
+        "filled": [
+         "AMD",
+         "NVDA",
+         "INTC"
+        ],
+        "label": "close 2026-12-22",
+        "targets": {
+         "AMAT": 0.2,
+         "AMD": 0.2,
+         "INTC": 0.2,
+         "LRCX": 0.2,
+         "NVDA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-24",
+        "filled": [
+         "BKNG",
+         "NOW",
+         "OXY",
+         "MPC",
+         "CRM"
+        ],
+        "label": "close 2026-12-23",
+        "targets": {
+         "BKNG": 0.2,
+         "CRM": 0.2,
+         "MPC": 0.2,
+         "NOW": 0.2,
+         "OXY": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-28",
+        "filled": [
+         "INTC",
+         "AMAT",
+         "MU",
+         "AMD",
+         "LRCX"
+        ],
+        "label": "close 2026-12-24",
+        "targets": {
+         "AMAT": 0.2,
+         "AMD": 0.2,
+         "INTC": 0.2,
+         "LRCX": 0.2,
+         "MU": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       }
+      ],
+      "executions": 33,
+      "filled": 138,
+      "full": {
+       "cagr": -0.5713786111752498,
+       "end_value": 26849.76246600009,
+       "max_drawdown": -0.18390855499999959,
+       "sharpe": -2.1816743282908555,
+       "total": -0.10500791779999696,
+       "vol": 0.3581904744453446,
+       "years": 0.13095238095238096
+      },
+      "halt_peak": null,
+      "halted_on": null,
+      "integrity_examples": [],
+      "integrity_mismatches": 0,
+      "late": {
+       "cagr": -0.5713786111752498,
+       "end_value": 26849.76246600009,
+       "max_drawdown": -0.18390855499999959,
+       "sharpe": -2.1816743282908555,
+       "total": -0.10500791779999696,
+       "vol": 0.3581904744453446,
+       "years": 0.13095238095238096
+      },
+      "open_unresolved_at_end": 0,
+      "orders": 143,
+      "reduced_for_cash": 5,
+      "sells_pending": 0,
+      "stale_marks": 0,
+      "turnover_per_year": 402.8826867724979,
+      "unavailable": 0,
+      "unfilled_cash": 0,
+      "unfilled_gap": 5,
+      "unfilled_missing": 0,
+      "unresolved": [],
+      "years": {}
+     }
+    },
+    "bps25": {
+     "as_live": {
+      "avg_exposure": 0.20686632288972515,
+      "blocked_by_unresolved": 0,
+      "cash_end": 26254.94037500001,
+      "costs": 878.6896250000003,
+      "curve_end": [
+       "2026-12-28",
+       26254.94037500001
+      ],
+      "dividends": 0.0,
+      "early": {},
+      "equity_after_halt_exit": 26254.94037500001,
+      "execution_log": [
+       {
+        "date": "2026-11-10",
+        "filled": [
+         "NVDA",
+         "PM",
+         "ACN",
+         "GIS",
+         "COF"
+        ],
+        "label": "close 2026-11-09",
+        "targets": {
+         "ACN": 0.2,
+         "COF": 0.2,
+         "GIS": 0.2,
+         "NVDA": 0.2,
+         "PM": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-11",
+        "filled": [
+         "NEM",
+         "FCX",
+         "NOW",
+         "NKE"
+        ],
+        "label": "close 2026-11-10",
+        "targets": {
+         "FCX": 0.2,
+         "NEM": 0.2,
+         "NKE": 0.2,
+         "NOW": 0.2,
+         "NVDA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-12",
+        "filled": [
+         "MCD",
+         "MSFT",
+         "META",
+         "ACN",
+         "AMZN"
+        ],
+        "label": "close 2026-11-11",
+        "targets": {
+         "ACN": 0.2,
+         "AMZN": 0.2,
+         "MCD": 0.2,
+         "META": 0.2,
+         "MSFT": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-13",
+        "filled": [
+         "NEM",
+         "NVDA",
+         "CMG",
+         "AMAT",
+         "GE"
+        ],
+        "label": "close 2026-11-12",
+        "targets": {
+         "AMAT": 0.2,
+         "CMG": 0.2,
+         "GE": 0.2,
+         "NEM": 0.2,
+         "NVDA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-16",
+        "filled": [
+         "AMD",
+         "CSCO",
+         "AVGO",
+         "NUE",
+         "LRCX"
+        ],
+        "label": "close 2026-11-13",
+        "targets": {
+         "AMD": 0.2,
+         "AVGO": 0.2,
+         "CSCO": 0.2,
+         "LRCX": 0.2,
+         "NUE": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-17",
+        "filled": [
+         "MU",
+         "INTC",
+         "FCX"
+        ],
+        "label": "close 2026-11-16",
+        "targets": {
+         "AMD": 0.2,
+         "FCX": 0.2,
+         "INTC": 0.2,
+         "LRCX": 0.2,
+         "MU": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-18",
+        "filled": [
+         "CRM",
+         "INTU",
+         "NOW",
+         "NKE",
+         "UNH"
+        ],
+        "label": "close 2026-11-17",
+        "targets": {
+         "CRM": 0.2,
+         "INTU": 0.2,
+         "NKE": 0.2,
+         "NOW": 0.2,
+         "UNH": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       }
+      ],
+      "executions": 7,
+      "filled": 32,
+      "full": {
+       "cagr": -0.6387760692516576,
+       "end_value": 26254.94037500001,
+       "max_drawdown": -0.12483532083333304,
+       "sharpe": -5.879746897930232,
+       "total": -0.12483532083333304,
+       "vol": 0.17029915884122662,
+       "years": 0.13095238095238096
+      },
+      "halt_peak": 30000.0,
+      "halted_on": "2026-11-18",
+      "integrity_examples": [],
+      "integrity_mismatches": 0,
+      "late": {
+       "cagr": -0.6387760692516576,
+       "end_value": 26254.94037500001,
+       "max_drawdown": -0.12483532083333304,
+       "sharpe": -5.879746897930232,
+       "total": -0.12483532083333304,
+       "vol": 0.17029915884122662,
+       "years": 0.13095238095238096
+      },
+      "open_unresolved_at_end": 0,
+      "orders": 32,
+      "reduced_for_cash": 1,
+      "sells_pending": 0,
+      "stale_marks": 0,
+      "turnover_per_year": 100.40809131884822,
+      "unavailable": 0,
+      "unfilled_cash": 0,
+      "unfilled_gap": 0,
+      "unfilled_missing": 0,
+      "unresolved": [],
+      "years": {}
+     },
+     "continuous": {
+      "avg_exposure": 0.939899877589102,
+      "blocked_by_unresolved": 0,
+      "cash_end": 757.3504725000566,
+      "costs": 3366.3805275,
+      "curve_end": [
+       "2026-12-28",
+       24927.560472500056
+      ],
+      "dividends": 11.16,
+      "early": {},
+      "equity_after_halt_exit": null,
+      "execution_log": [
+       {
+        "date": "2026-11-23",
+        "filled": [
+         "INTU"
+        ],
+        "label": "close 2026-11-20",
+        "targets": {
+         "AMD": 0.2,
+         "AVGO": 0.2,
+         "INTU": 0.2,
+         "MU": 0.2,
+         "NVDA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": [
+         "NVDA",
+         "MU",
+         "AVGO"
+        ]
+       },
+       {
+        "date": "2026-11-24",
+        "filled": [
+         "COP",
+         "AMT",
+         "MPC",
+         "OXY",
+         "EOG"
+        ],
+        "label": "close 2026-11-23",
+        "targets": {
+         "AMT": 0.2,
+         "COP": 0.2,
+         "EOG": 0.2,
+         "MPC": 0.2,
+         "OXY": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-25",
+        "filled": [
+         "ADI",
+         "TXN",
+         "MU",
+         "AMD",
+         "INTC"
+        ],
+        "label": "close 2026-11-24",
+        "targets": {
+         "ADI": 0.2,
+         "AMD": 0.2,
+         "INTC": 0.2,
+         "MU": 0.2,
+         "TXN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-27",
+        "filled": [
+         "ORCL",
+         "NVDA"
+        ],
+        "label": "close 2026-11-25",
+        "targets": {
+         "AMAT": 0.2,
+         "LRCX": 0.2,
+         "MU": 0.2,
+         "NVDA": 0.2,
+         "ORCL": 0.2
+        },
+        "unavailable": [],
+        "unfilled": [
+         "LRCX",
+         "AMAT"
+        ]
+       },
+       {
+        "date": "2026-11-30",
+        "filled": [
+         "VRTX",
+         "TJX",
+         "GIS",
+         "ABBV",
+         "BMY"
+        ],
+        "label": "close 2026-11-27",
+        "targets": {
+         "ABBV": 0.2,
+         "BMY": 0.2,
+         "GIS": 0.2,
+         "TJX": 0.2,
+         "VRTX": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-01",
+        "filled": [
+         "QCOM",
+         "ADBE"
+        ],
+        "label": "close 2026-11-30",
+        "targets": {
+         "ADBE": 0.2,
+         "GIS": 0.2,
+         "QCOM": 0.2,
+         "TJX": 0.2,
+         "VRTX": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-02",
+        "filled": [
+         "ACN",
+         "ISRG",
+         "MSFT",
+         "CHTR"
+        ],
+        "label": "close 2026-12-01",
+        "targets": {
+         "ACN": 0.2,
+         "CHTR": 0.2,
+         "GIS": 0.2,
+         "ISRG": 0.2,
+         "MSFT": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-03",
+        "filled": [
+         "F",
+         "ADI",
+         "GM",
+         "AMAT",
+         "NUE"
+        ],
+        "label": "close 2026-12-02",
+        "targets": {
+         "ADI": 0.2,
+         "AMAT": 0.2,
+         "F": 0.2,
+         "GM": 0.2,
+         "NUE": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-04",
+        "filled": [
+         "CRM",
+         "ABT",
+         "META",
+         "TMUS",
+         "USB"
+        ],
+        "label": "close 2026-12-03",
+        "targets": {
+         "ABT": 0.2,
+         "CRM": 0.2,
+         "META": 0.2,
+         "TMUS": 0.2,
+         "USB": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-07",
+        "filled": [
+         "ORCL",
+         "AMD",
+         "AVGO",
+         "NVDA",
+         "INTC"
+        ],
+        "label": "close 2026-12-04",
+        "targets": {
+         "AMD": 0.2,
+         "AVGO": 0.2,
+         "INTC": 0.2,
+         "NVDA": 0.2,
+         "ORCL": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-08",
+        "filled": [
+         "TSLA",
+         "MU"
+        ],
+        "label": "close 2026-12-07",
+        "targets": {
+         "AMD": 0.2,
+         "INTC": 0.2,
+         "MU": 0.2,
+         "NVDA": 0.2,
+         "TSLA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-09",
+        "filled": [
+         "BMY",
+         "F",
+         "ORLY",
+         "MPC"
+        ],
+        "label": "close 2026-12-08",
+        "targets": {
+         "AMD": 0.2,
+         "BMY": 0.2,
+         "F": 0.2,
+         "MPC": 0.2,
+         "ORLY": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-10",
+        "filled": [
+         "ADBE",
+         "CRM",
+         "TSLA",
+         "MSFT",
+         "ACN"
+        ],
+        "label": "close 2026-12-09",
+        "targets": {
+         "ACN": 0.2,
+         "ADBE": 0.2,
+         "CRM": 0.2,
+         "MSFT": 0.2,
+         "TSLA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-11",
+        "filled": [
+         "AMAT",
+         "CAT",
+         "INTC",
+         "LRCX",
+         "AMD"
+        ],
+        "label": "close 2026-12-10",
+        "targets": {
+         "AMAT": 0.2,
+         "AMD": 0.2,
+         "CAT": 0.2,
+         "INTC": 0.2,
+         "LRCX": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-14",
+        "filled": [
+         "CVX",
+         "NOW",
+         "EOG",
+         "SLB",
+         "XOM"
+        ],
+        "label": "close 2026-12-11",
+        "targets": {
+         "CVX": 0.2,
+         "EOG": 0.2,
+         "NOW": 0.2,
+         "SLB": 0.2,
+         "XOM": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-15",
+        "filled": [
+         "BMY",
+         "CMG",
+         "BA",
+         "INTC",
+         "TXN"
+        ],
+        "label": "close 2026-12-14",
+        "targets": {
+         "BA": 0.2,
+         "BMY": 0.2,
+         "CMG": 0.2,
+         "INTC": 0.2,
+         "TXN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-16",
+        "filled": [
+         "PFE",
+         "ORLY",
+         "LOW",
+         "LMT",
+         "NVDA"
+        ],
+        "label": "close 2026-12-15",
+        "targets": {
+         "LMT": 0.2,
+         "LOW": 0.2,
+         "NVDA": 0.2,
+         "ORLY": 0.2,
+         "PFE": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-17",
+        "filled": [
+         "CMG",
+         "ACN",
+         "GE",
+         "CRM"
+        ],
+        "label": "close 2026-12-16",
+        "targets": {
+         "ACN": 0.2,
+         "CMG": 0.2,
+         "CRM": 0.2,
+         "GE": 0.2,
+         "PFE": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-18",
+        "filled": [
+         "MDT",
+         "ABT",
+         "TJX"
+        ],
+        "label": "close 2026-12-17",
+        "targets": {
+         "ABT": 0.2,
+         "ACN": 0.2,
+         "CMG": 0.2,
+         "MDT": 0.2,
+         "TJX": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-21",
+        "filled": [
+         "NKE",
+         "MU",
+         "GIS",
+         "MRK",
+         "LRCX"
+        ],
+        "label": "close 2026-12-18",
+        "targets": {
+         "GIS": 0.2,
+         "LRCX": 0.2,
+         "MRK": 0.2,
+         "MU": 0.2,
+         "NKE": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-22",
+        "filled": [
+         "CHTR",
+         "AMAT",
+         "TJX",
+         "QCOM"
+        ],
+        "label": "close 2026-12-21",
+        "targets": {
+         "AMAT": 0.2,
+         "CHTR": 0.2,
+         "LRCX": 0.2,
+         "QCOM": 0.2,
+         "TJX": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-23",
+        "filled": [
+         "AMD",
+         "NVDA",
+         "INTC"
+        ],
+        "label": "close 2026-12-22",
+        "targets": {
+         "AMAT": 0.2,
+         "AMD": 0.2,
+         "INTC": 0.2,
+         "LRCX": 0.2,
+         "NVDA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-24",
+        "filled": [
+         "BKNG",
+         "NOW",
+         "OXY",
+         "MPC",
+         "CRM"
+        ],
+        "label": "close 2026-12-23",
+        "targets": {
+         "BKNG": 0.2,
+         "CRM": 0.2,
+         "MPC": 0.2,
+         "NOW": 0.2,
+         "OXY": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-28",
+        "filled": [
+         "INTC",
+         "AMAT",
+         "MU",
+         "AMD",
+         "LRCX"
+        ],
+        "label": "close 2026-12-24",
+        "targets": {
+         "AMAT": 0.2,
+         "AMD": 0.2,
+         "INTC": 0.2,
+         "LRCX": 0.2,
+         "MU": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       }
+      ],
+      "executions": 33,
+      "filled": 138,
+      "full": {
+       "cagr": -0.7569365621975321,
+       "end_value": 24927.560472500056,
+       "max_drawdown": -0.2190292225833318,
+       "sharpe": -3.746278659509304,
+       "total": -0.16908131758333145,
+       "vol": 0.3591956588722728,
+       "years": 0.13095238095238096
+      },
+      "halt_peak": null,
+      "halted_on": null,
+      "integrity_examples": [],
+      "integrity_mismatches": 0,
+      "late": {
+       "cagr": -0.7569365621975321,
+       "end_value": 24927.560472500056,
+       "max_drawdown": -0.2190292225833318,
+       "sharpe": -3.746278659509304,
+       "total": -0.16908131758333145,
+       "vol": 0.3591956588722728,
+       "years": 0.13095238095238096
+      },
+      "open_unresolved_at_end": 0,
+      "orders": 143,
+      "reduced_for_cash": 4,
+      "sells_pending": 0,
+      "stale_marks": 0,
+      "turnover_per_year": 401.8635455107457,
+      "unavailable": 0,
+      "unfilled_cash": 0,
+      "unfilled_gap": 5,
+      "unfilled_missing": 0,
+      "unresolved": [],
+      "years": {}
+     }
+    },
+    "bps5": {
+     "as_live": {
+      "avg_exposure": 0.20668682773784233,
+      "blocked_by_unresolved": 0,
+      "cash_end": 26897.86358500001,
+      "costs": 177.94641500000003,
+      "curve_end": [
+       "2026-12-28",
+       26897.86358500001
+      ],
+      "dividends": 0.0,
+      "early": {},
+      "equity_after_halt_exit": 26897.86358500001,
+      "execution_log": [
+       {
+        "date": "2026-11-10",
+        "filled": [
+         "NVDA",
+         "PM",
+         "ACN",
+         "GIS",
+         "COF"
+        ],
+        "label": "close 2026-11-09",
+        "targets": {
+         "ACN": 0.2,
+         "COF": 0.2,
+         "GIS": 0.2,
+         "NVDA": 0.2,
+         "PM": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-11",
+        "filled": [
+         "NEM",
+         "FCX",
+         "NOW",
+         "NKE"
+        ],
+        "label": "close 2026-11-10",
+        "targets": {
+         "FCX": 0.2,
+         "NEM": 0.2,
+         "NKE": 0.2,
+         "NOW": 0.2,
+         "NVDA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-12",
+        "filled": [
+         "MCD",
+         "MSFT",
+         "META",
+         "ACN",
+         "AMZN"
+        ],
+        "label": "close 2026-11-11",
+        "targets": {
+         "ACN": 0.2,
+         "AMZN": 0.2,
+         "MCD": 0.2,
+         "META": 0.2,
+         "MSFT": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-13",
+        "filled": [
+         "NEM",
+         "NVDA",
+         "CMG",
+         "AMAT",
+         "GE"
+        ],
+        "label": "close 2026-11-12",
+        "targets": {
+         "AMAT": 0.2,
+         "CMG": 0.2,
+         "GE": 0.2,
+         "NEM": 0.2,
+         "NVDA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-16",
+        "filled": [
+         "AMD",
+         "CSCO",
+         "AVGO",
+         "NUE",
+         "LRCX"
+        ],
+        "label": "close 2026-11-13",
+        "targets": {
+         "AMD": 0.2,
+         "AVGO": 0.2,
+         "CSCO": 0.2,
+         "LRCX": 0.2,
+         "NUE": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-17",
+        "filled": [
+         "MU",
+         "INTC",
+         "FCX"
+        ],
+        "label": "close 2026-11-16",
+        "targets": {
+         "AMD": 0.2,
+         "FCX": 0.2,
+         "INTC": 0.2,
+         "LRCX": 0.2,
+         "MU": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-18",
+        "filled": [
+         "CRM",
+         "INTU",
+         "NOW",
+         "NKE",
+         "UNH"
+        ],
+        "label": "close 2026-11-17",
+        "targets": {
+         "CRM": 0.2,
+         "INTU": 0.2,
+         "NKE": 0.2,
+         "NOW": 0.2,
+         "UNH": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       }
+      ],
+      "executions": 7,
+      "filled": 32,
+      "full": {
+       "cagr": -0.5654798903036027,
+       "end_value": 26897.86358500001,
+       "max_drawdown": -0.10340454716666636,
+       "sharpe": -5.28723936927833,
+       "total": -0.10340454716666636,
+       "vol": 0.15505607641690183,
+       "years": 0.13095238095238096
+      },
+      "halt_peak": 30000.0,
+      "halted_on": "2026-11-18",
+      "integrity_examples": [],
+      "integrity_mismatches": 0,
+      "late": {
+       "cagr": -0.5654798903036027,
+       "end_value": 26897.86358500001,
+       "max_drawdown": -0.10340454716666636,
+       "sharpe": -5.28723936927833,
+       "total": -0.10340454716666636,
+       "vol": 0.15505607641690183,
+       "years": 0.13095238095238096
+      },
+      "open_unresolved_at_end": 0,
+      "orders": 32,
+      "reduced_for_cash": 1,
+      "sells_pending": 0,
+      "stale_marks": 0,
+      "turnover_per_year": 99.56942911390038,
+      "unavailable": 0,
+      "unfilled_cash": 0,
+      "unfilled_gap": 0,
+      "unfilled_missing": 0,
+      "unresolved": [],
+      "years": {}
+     },
+     "continuous": {
+      "avg_exposure": 0.9378144363520052,
+      "blocked_by_unresolved": 0,
+      "cash_end": 802.5244935000865,
+      "costs": 707.2785064999998,
+      "curve_end": [
+       "2026-12-28",
+       27650.484493500087
+      ],
+      "dividends": 11.7,
+      "early": {},
+      "equity_after_halt_exit": null,
+      "execution_log": [
+       {
+        "date": "2026-11-23",
+        "filled": [
+         "INTU"
+        ],
+        "label": "close 2026-11-20",
+        "targets": {
+         "AMD": 0.2,
+         "AVGO": 0.2,
+         "INTU": 0.2,
+         "MU": 0.2,
+         "NVDA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": [
+         "NVDA",
+         "MU",
+         "AVGO"
+        ]
+       },
+       {
+        "date": "2026-11-24",
+        "filled": [
+         "COP",
+         "AMT",
+         "MPC",
+         "OXY",
+         "EOG"
+        ],
+        "label": "close 2026-11-23",
+        "targets": {
+         "AMT": 0.2,
+         "COP": 0.2,
+         "EOG": 0.2,
+         "MPC": 0.2,
+         "OXY": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-25",
+        "filled": [
+         "ADI",
+         "TXN",
+         "MU",
+         "AMD",
+         "INTC"
+        ],
+        "label": "close 2026-11-24",
+        "targets": {
+         "ADI": 0.2,
+         "AMD": 0.2,
+         "INTC": 0.2,
+         "MU": 0.2,
+         "TXN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-27",
+        "filled": [
+         "ORCL",
+         "NVDA"
+        ],
+        "label": "close 2026-11-25",
+        "targets": {
+         "AMAT": 0.2,
+         "LRCX": 0.2,
+         "MU": 0.2,
+         "NVDA": 0.2,
+         "ORCL": 0.2
+        },
+        "unavailable": [],
+        "unfilled": [
+         "LRCX",
+         "AMAT"
+        ]
+       },
+       {
+        "date": "2026-11-30",
+        "filled": [
+         "VRTX",
+         "TJX",
+         "GIS",
+         "ABBV",
+         "BMY"
+        ],
+        "label": "close 2026-11-27",
+        "targets": {
+         "ABBV": 0.2,
+         "BMY": 0.2,
+         "GIS": 0.2,
+         "TJX": 0.2,
+         "VRTX": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-01",
+        "filled": [
+         "QCOM",
+         "ADBE"
+        ],
+        "label": "close 2026-11-30",
+        "targets": {
+         "ADBE": 0.2,
+         "GIS": 0.2,
+         "QCOM": 0.2,
+         "TJX": 0.2,
+         "VRTX": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-02",
+        "filled": [
+         "ACN",
+         "ISRG",
+         "MSFT",
+         "CHTR"
+        ],
+        "label": "close 2026-12-01",
+        "targets": {
+         "ACN": 0.2,
+         "CHTR": 0.2,
+         "GIS": 0.2,
+         "ISRG": 0.2,
+         "MSFT": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-03",
+        "filled": [
+         "F",
+         "ADI",
+         "GM",
+         "AMAT",
+         "NUE"
+        ],
+        "label": "close 2026-12-02",
+        "targets": {
+         "ADI": 0.2,
+         "AMAT": 0.2,
+         "F": 0.2,
+         "GM": 0.2,
+         "NUE": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-04",
+        "filled": [
+         "CRM",
+         "ABT",
+         "META",
+         "TMUS",
+         "USB"
+        ],
+        "label": "close 2026-12-03",
+        "targets": {
+         "ABT": 0.2,
+         "CRM": 0.2,
+         "META": 0.2,
+         "TMUS": 0.2,
+         "USB": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-07",
+        "filled": [
+         "ORCL",
+         "AMD",
+         "AVGO",
+         "NVDA",
+         "INTC"
+        ],
+        "label": "close 2026-12-04",
+        "targets": {
+         "AMD": 0.2,
+         "AVGO": 0.2,
+         "INTC": 0.2,
+         "NVDA": 0.2,
+         "ORCL": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-08",
+        "filled": [
+         "TSLA",
+         "MU"
+        ],
+        "label": "close 2026-12-07",
+        "targets": {
+         "AMD": 0.2,
+         "INTC": 0.2,
+         "MU": 0.2,
+         "NVDA": 0.2,
+         "TSLA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-09",
+        "filled": [
+         "BMY",
+         "F",
+         "ORLY",
+         "MPC"
+        ],
+        "label": "close 2026-12-08",
+        "targets": {
+         "AMD": 0.2,
+         "BMY": 0.2,
+         "F": 0.2,
+         "MPC": 0.2,
+         "ORLY": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-10",
+        "filled": [
+         "ADBE",
+         "CRM",
+         "TSLA",
+         "MSFT",
+         "ACN"
+        ],
+        "label": "close 2026-12-09",
+        "targets": {
+         "ACN": 0.2,
+         "ADBE": 0.2,
+         "CRM": 0.2,
+         "MSFT": 0.2,
+         "TSLA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-11",
+        "filled": [
+         "AMAT",
+         "CAT",
+         "INTC",
+         "LRCX",
+         "AMD"
+        ],
+        "label": "close 2026-12-10",
+        "targets": {
+         "AMAT": 0.2,
+         "AMD": 0.2,
+         "CAT": 0.2,
+         "INTC": 0.2,
+         "LRCX": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-14",
+        "filled": [
+         "CVX",
+         "NOW",
+         "EOG",
+         "SLB",
+         "XOM"
+        ],
+        "label": "close 2026-12-11",
+        "targets": {
+         "CVX": 0.2,
+         "EOG": 0.2,
+         "NOW": 0.2,
+         "SLB": 0.2,
+         "XOM": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-15",
+        "filled": [
+         "BMY",
+         "CMG",
+         "BA",
+         "INTC",
+         "TXN"
+        ],
+        "label": "close 2026-12-14",
+        "targets": {
+         "BA": 0.2,
+         "BMY": 0.2,
+         "CMG": 0.2,
+         "INTC": 0.2,
+         "TXN": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-16",
+        "filled": [
+         "PFE",
+         "ORLY",
+         "LOW",
+         "LMT",
+         "NVDA"
+        ],
+        "label": "close 2026-12-15",
+        "targets": {
+         "LMT": 0.2,
+         "LOW": 0.2,
+         "NVDA": 0.2,
+         "ORLY": 0.2,
+         "PFE": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-17",
+        "filled": [
+         "CMG",
+         "ACN",
+         "GE",
+         "CRM"
+        ],
+        "label": "close 2026-12-16",
+        "targets": {
+         "ACN": 0.2,
+         "CMG": 0.2,
+         "CRM": 0.2,
+         "GE": 0.2,
+         "PFE": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-18",
+        "filled": [
+         "MDT",
+         "ABT",
+         "TJX"
+        ],
+        "label": "close 2026-12-17",
+        "targets": {
+         "ABT": 0.2,
+         "ACN": 0.2,
+         "CMG": 0.2,
+         "MDT": 0.2,
+         "TJX": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-21",
+        "filled": [
+         "NKE",
+         "MU",
+         "GIS",
+         "MRK",
+         "LRCX"
+        ],
+        "label": "close 2026-12-18",
+        "targets": {
+         "GIS": 0.2,
+         "LRCX": 0.2,
+         "MRK": 0.2,
+         "MU": 0.2,
+         "NKE": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-22",
+        "filled": [
+         "CHTR",
+         "AMAT",
+         "TJX",
+         "QCOM"
+        ],
+        "label": "close 2026-12-21",
+        "targets": {
+         "AMAT": 0.2,
+         "CHTR": 0.2,
+         "LRCX": 0.2,
+         "QCOM": 0.2,
+         "TJX": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-23",
+        "filled": [
+         "AMD",
+         "NVDA",
+         "INTC"
+        ],
+        "label": "close 2026-12-22",
+        "targets": {
+         "AMAT": 0.2,
+         "AMD": 0.2,
+         "INTC": 0.2,
+         "LRCX": 0.2,
+         "NVDA": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-24",
+        "filled": [
+         "BKNG",
+         "NOW",
+         "OXY",
+         "MPC",
+         "CRM"
+        ],
+        "label": "close 2026-12-23",
+        "targets": {
+         "BKNG": 0.2,
+         "CRM": 0.2,
+         "MPC": 0.2,
+         "NOW": 0.2,
+         "OXY": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-28",
+        "filled": [
+         "INTC",
+         "AMAT",
+         "MU",
+         "AMD",
+         "LRCX"
+        ],
+        "label": "close 2026-12-24",
+        "targets": {
+         "AMAT": 0.2,
+         "AMD": 0.2,
+         "INTC": 0.2,
+         "LRCX": 0.2,
+         "MU": 0.2
+        },
+        "unavailable": [],
+        "unfilled": []
+       }
+      ],
+      "executions": 33,
+      "filled": 138,
+      "full": {
+       "cagr": -0.4635473639413593,
+       "end_value": 27650.484493500087,
+       "max_drawdown": -0.17759258074999962,
+       "sharpe": -1.5543352264740136,
+       "total": -0.07831718354999706,
+       "vol": 0.3587304816930593,
+       "years": 0.13095238095238096
+      },
+      "halt_peak": null,
+      "halted_on": null,
+      "integrity_examples": [],
+      "integrity_mismatches": 0,
+      "late": {
+       "cagr": -0.4635473639413593,
+       "end_value": 27650.484493500087,
+       "max_drawdown": -0.17759258074999962,
+       "sharpe": -1.5543352264740136,
+       "total": -0.07831718354999706,
+       "vol": 0.3587304816930593,
+       "years": 0.13095238095238096
+      },
+      "open_unresolved_at_end": 0,
+      "orders": 143,
+      "reduced_for_cash": 2,
+      "sells_pending": 0,
+      "stale_marks": 0,
+      "turnover_per_year": 401.72267555199187,
+      "unavailable": 0,
+      "unfilled_cash": 0,
+      "unfilled_gap": 5,
+      "unfilled_missing": 0,
+      "unresolved": [],
+      "years": {}
+     }
+    },
+    "decisions": 33
+   },
+   "sessions": 33,
+   "status": "INSUFFICIENT FORWARD SAMPLE"
+  },
+  "daily-spy-trend50-v1": {
+   "benchmarks": {
+    "spy-hold": {
+     "early": {},
+     "full": {
+      "cagr": -0.06883328602248118,
+      "end_value": 29721.130501267588,
+      "max_drawdown": -0.09376237885229888,
+      "sharpe": -0.1626603671153643,
+      "total": -0.00929564995774712,
+      "vol": 0.24884781026724967,
+      "years": 0.13095238095238096
+     },
+     "late": {
+      "cagr": -0.06883328602248118,
+      "end_value": 29721.130501267588,
+      "max_drawdown": -0.09376237885229888,
+      "sharpe": -0.1626603671153643,
+      "total": -0.00929564995774712,
+      "vol": 0.24884781026724967,
+      "years": 0.13095238095238096
+     },
+     "years": {}
+    }
+   },
+   "decisions": [
+    {
+     "date": "2026-11-09",
+     "targets": {}
+    },
+    {
+     "date": "2026-11-10",
+     "targets": {}
+    },
+    {
+     "date": "2026-11-11",
+     "targets": {}
+    },
+    {
+     "date": "2026-11-12",
+     "targets": {}
+    },
+    {
+     "date": "2026-11-13",
+     "targets": {}
+    },
+    {
+     "date": "2026-11-16",
+     "targets": {}
+    },
+    {
+     "date": "2026-11-17",
+     "targets": {}
+    },
+    {
+     "date": "2026-11-18",
+     "targets": {}
+    },
+    {
+     "date": "2026-11-19",
+     "targets": {}
+    },
+    {
+     "date": "2026-11-20",
+     "targets": {}
+    },
+    {
+     "date": "2026-11-23",
+     "targets": {}
+    },
+    {
+     "date": "2026-11-24",
+     "targets": {}
+    },
+    {
+     "date": "2026-11-25",
+     "targets": {}
+    },
+    {
+     "date": "2026-11-27",
+     "targets": {}
+    },
+    {
+     "date": "2026-11-30",
+     "targets": {}
+    },
+    {
+     "date": "2026-12-01",
+     "targets": {}
+    },
+    {
+     "date": "2026-12-02",
+     "targets": {}
+    },
+    {
+     "date": "2026-12-03",
+     "targets": {}
+    },
+    {
+     "date": "2026-12-04",
+     "targets": {}
+    },
+    {
+     "date": "2026-12-07",
+     "targets": {}
+    },
+    {
+     "date": "2026-12-08",
+     "targets": {}
+    },
+    {
+     "date": "2026-12-09",
+     "targets": {}
+    },
+    {
+     "date": "2026-12-10",
+     "targets": {}
+    },
+    {
+     "date": "2026-12-11",
+     "targets": {}
+    },
+    {
+     "date": "2026-12-14",
+     "targets": {}
+    },
+    {
+     "date": "2026-12-15",
+     "targets": {}
+    },
+    {
+     "date": "2026-12-16",
+     "targets": {}
+    },
+    {
+     "date": "2026-12-17",
+     "targets": {}
+    },
+    {
+     "date": "2026-12-18",
+     "targets": {}
+    },
+    {
+     "date": "2026-12-21",
+     "targets": {}
+    },
+    {
+     "date": "2026-12-22",
+     "targets": {}
+    },
+    {
+     "date": "2026-12-23",
+     "targets": {}
+    },
+    {
+     "date": "2026-12-24",
+     "targets": {
+      "SPY": 1.0
+     }
+    }
+   ],
+   "first_execution": "2026-11-10",
+   "result": {
+    "bps0": {
+     "as_live": {
+      "avg_exposure": 0.029761062884741462,
+      "blocked_by_unresolved": 0,
+      "cash_end": 538.0,
+      "costs": 0.0,
+      "curve_end": [
+       "2026-12-28",
+       30081.2
+      ],
+      "dividends": 0.0,
+      "early": {},
+      "equity_after_halt_exit": null,
+      "execution_log": [
+       {
+        "date": "2026-11-23",
+        "filled": [],
+        "label": "close 2026-11-20",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-24",
+        "filled": [],
+        "label": "close 2026-11-23",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-25",
+        "filled": [],
+        "label": "close 2026-11-24",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-27",
+        "filled": [],
+        "label": "close 2026-11-25",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-30",
+        "filled": [],
+        "label": "close 2026-11-27",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-01",
+        "filled": [],
+        "label": "close 2026-11-30",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-02",
+        "filled": [],
+        "label": "close 2026-12-01",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-03",
+        "filled": [],
+        "label": "close 2026-12-02",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-04",
+        "filled": [],
+        "label": "close 2026-12-03",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-07",
+        "filled": [],
+        "label": "close 2026-12-04",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-08",
+        "filled": [],
+        "label": "close 2026-12-07",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-09",
+        "filled": [],
+        "label": "close 2026-12-08",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-10",
+        "filled": [],
+        "label": "close 2026-12-09",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-11",
+        "filled": [],
+        "label": "close 2026-12-10",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-14",
+        "filled": [],
+        "label": "close 2026-12-11",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-15",
+        "filled": [],
+        "label": "close 2026-12-14",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-16",
+        "filled": [],
+        "label": "close 2026-12-15",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-17",
+        "filled": [],
+        "label": "close 2026-12-16",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-18",
+        "filled": [],
+        "label": "close 2026-12-17",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-21",
+        "filled": [],
+        "label": "close 2026-12-18",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-22",
+        "filled": [],
+        "label": "close 2026-12-21",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-23",
+        "filled": [],
+        "label": "close 2026-12-22",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-24",
+        "filled": [],
+        "label": "close 2026-12-23",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-28",
+        "filled": [
+         "SPY"
+        ],
+        "label": "close 2026-12-24",
+        "targets": {
+         "SPY": 1.0
+        },
+        "unavailable": [],
+        "unfilled": []
+       }
+      ],
+      "executions": 33,
+      "filled": 1,
+      "full": {
+       "cagr": 0.020855671359471417,
+       "end_value": 30081.2,
+       "max_drawdown": 0.0,
+       "sharpe": 2.806243040080456,
+       "total": 0.002706666666666635,
+       "vol": 0.007365395874085831,
+       "years": 0.13095238095238096
+      },
+      "halt_peak": null,
+      "halted_on": null,
+      "integrity_examples": [],
+      "integrity_mismatches": 0,
+      "late": {
+       "cagr": 0.020855671359471417,
+       "end_value": 30081.2,
+       "max_drawdown": 0.0,
+       "sharpe": 2.806243040080456,
+       "total": 0.002706666666666635,
+       "vol": 0.007365395874085831,
+       "years": 0.13095238095238096
+      },
+      "open_unresolved_at_end": 0,
+      "orders": 1,
+      "reduced_for_cash": 0,
+      "sells_pending": 0,
+      "stale_marks": 0,
+      "turnover_per_year": 7.498821216835037,
+      "unavailable": 0,
+      "unfilled_cash": 0,
+      "unfilled_gap": 0,
+      "unfilled_missing": 0,
+      "unresolved": [],
+      "years": {}
+     },
+     "continuous": {
+      "avg_exposure": 0.029761062884741462,
+      "blocked_by_unresolved": 0,
+      "cash_end": 538.0,
+      "costs": 0.0,
+      "curve_end": [
+       "2026-12-28",
+       30081.2
+      ],
+      "dividends": 0.0,
+      "early": {},
+      "equity_after_halt_exit": null,
+      "execution_log": [
+       {
+        "date": "2026-11-23",
+        "filled": [],
+        "label": "close 2026-11-20",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-24",
+        "filled": [],
+        "label": "close 2026-11-23",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-25",
+        "filled": [],
+        "label": "close 2026-11-24",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-27",
+        "filled": [],
+        "label": "close 2026-11-25",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-30",
+        "filled": [],
+        "label": "close 2026-11-27",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-01",
+        "filled": [],
+        "label": "close 2026-11-30",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-02",
+        "filled": [],
+        "label": "close 2026-12-01",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-03",
+        "filled": [],
+        "label": "close 2026-12-02",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-04",
+        "filled": [],
+        "label": "close 2026-12-03",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-07",
+        "filled": [],
+        "label": "close 2026-12-04",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-08",
+        "filled": [],
+        "label": "close 2026-12-07",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-09",
+        "filled": [],
+        "label": "close 2026-12-08",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-10",
+        "filled": [],
+        "label": "close 2026-12-09",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-11",
+        "filled": [],
+        "label": "close 2026-12-10",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-14",
+        "filled": [],
+        "label": "close 2026-12-11",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-15",
+        "filled": [],
+        "label": "close 2026-12-14",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-16",
+        "filled": [],
+        "label": "close 2026-12-15",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-17",
+        "filled": [],
+        "label": "close 2026-12-16",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-18",
+        "filled": [],
+        "label": "close 2026-12-17",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-21",
+        "filled": [],
+        "label": "close 2026-12-18",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-22",
+        "filled": [],
+        "label": "close 2026-12-21",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-23",
+        "filled": [],
+        "label": "close 2026-12-22",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-24",
+        "filled": [],
+        "label": "close 2026-12-23",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-28",
+        "filled": [
+         "SPY"
+        ],
+        "label": "close 2026-12-24",
+        "targets": {
+         "SPY": 1.0
+        },
+        "unavailable": [],
+        "unfilled": []
+       }
+      ],
+      "executions": 33,
+      "filled": 1,
+      "full": {
+       "cagr": 0.020855671359471417,
+       "end_value": 30081.2,
+       "max_drawdown": 0.0,
+       "sharpe": 2.806243040080456,
+       "total": 0.002706666666666635,
+       "vol": 0.007365395874085831,
+       "years": 0.13095238095238096
+      },
+      "halt_peak": null,
+      "halted_on": null,
+      "integrity_examples": [],
+      "integrity_mismatches": 0,
+      "late": {
+       "cagr": 0.020855671359471417,
+       "end_value": 30081.2,
+       "max_drawdown": 0.0,
+       "sharpe": 2.806243040080456,
+       "total": 0.002706666666666635,
+       "vol": 0.007365395874085831,
+       "years": 0.13095238095238096
+      },
+      "open_unresolved_at_end": 0,
+      "orders": 1,
+      "reduced_for_cash": 0,
+      "sells_pending": 0,
+      "stale_marks": 0,
+      "turnover_per_year": 7.498821216835037,
+      "unavailable": 0,
+      "unfilled_cash": 0,
+      "unfilled_gap": 0,
+      "unfilled_missing": 0,
+      "unresolved": [],
+      "years": {}
+     }
+    },
+    "bps10": {
+     "as_live": {
+      "avg_exposure": 0.029790239913860712,
+      "blocked_by_unresolved": 0,
+      "cash_end": 508.5380000000041,
+      "costs": 29.462,
+      "curve_end": [
+       "2026-12-28",
+       30051.738000000005
+      ],
+      "dividends": 0.0,
+      "early": {},
+      "equity_after_halt_exit": null,
+      "execution_log": [
+       {
+        "date": "2026-11-23",
+        "filled": [],
+        "label": "close 2026-11-20",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-24",
+        "filled": [],
+        "label": "close 2026-11-23",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-25",
+        "filled": [],
+        "label": "close 2026-11-24",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-27",
+        "filled": [],
+        "label": "close 2026-11-25",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-30",
+        "filled": [],
+        "label": "close 2026-11-27",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-01",
+        "filled": [],
+        "label": "close 2026-11-30",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-02",
+        "filled": [],
+        "label": "close 2026-12-01",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-03",
+        "filled": [],
+        "label": "close 2026-12-02",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-04",
+        "filled": [],
+        "label": "close 2026-12-03",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-07",
+        "filled": [],
+        "label": "close 2026-12-04",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-08",
+        "filled": [],
+        "label": "close 2026-12-07",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-09",
+        "filled": [],
+        "label": "close 2026-12-08",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-10",
+        "filled": [],
+        "label": "close 2026-12-09",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-11",
+        "filled": [],
+        "label": "close 2026-12-10",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-14",
+        "filled": [],
+        "label": "close 2026-12-11",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-15",
+        "filled": [],
+        "label": "close 2026-12-14",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-16",
+        "filled": [],
+        "label": "close 2026-12-15",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-17",
+        "filled": [],
+        "label": "close 2026-12-16",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-18",
+        "filled": [],
+        "label": "close 2026-12-17",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-21",
+        "filled": [],
+        "label": "close 2026-12-18",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-22",
+        "filled": [],
+        "label": "close 2026-12-21",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-23",
+        "filled": [],
+        "label": "close 2026-12-22",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-24",
+        "filled": [],
+        "label": "close 2026-12-23",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-28",
+        "filled": [
+         "SPY"
+        ],
+        "label": "close 2026-12-24",
+        "targets": {
+         "SPY": 1.0
+        },
+        "unavailable": [],
+        "unfilled": []
+       }
+      ],
+      "executions": 33,
+      "filled": 1,
+      "full": {
+       "cagr": 0.013245281338108095,
+       "end_value": 30051.738000000005,
+       "max_drawdown": 0.0,
+       "sharpe": 2.806243040080456,
+       "total": 0.001724600000000187,
+       "vol": 0.004692990784895302,
+       "years": 0.13095238095238096
+      },
+      "halt_peak": null,
+      "halted_on": null,
+      "integrity_examples": [],
+      "integrity_mismatches": 0,
+      "late": {
+       "cagr": 0.013245281338108095,
+       "end_value": 30051.738000000005,
+       "max_drawdown": 0.0,
+       "sharpe": 2.806243040080456,
+       "total": 0.001724600000000187,
+       "vol": 0.004692990784895302,
+       "years": 0.13095238095238096
+      },
+      "open_unresolved_at_end": 0,
+      "orders": 1,
+      "reduced_for_cash": 0,
+      "sells_pending": 0,
+      "stale_marks": 0,
+      "turnover_per_year": 7.499037804153562,
+      "unavailable": 0,
+      "unfilled_cash": 0,
+      "unfilled_gap": 0,
+      "unfilled_missing": 0,
+      "unresolved": [],
+      "years": {}
+     },
+     "continuous": {
+      "avg_exposure": 0.029790239913860712,
+      "blocked_by_unresolved": 0,
+      "cash_end": 508.5380000000041,
+      "costs": 29.462,
+      "curve_end": [
+       "2026-12-28",
+       30051.738000000005
+      ],
+      "dividends": 0.0,
+      "early": {},
+      "equity_after_halt_exit": null,
+      "execution_log": [
+       {
+        "date": "2026-11-23",
+        "filled": [],
+        "label": "close 2026-11-20",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-24",
+        "filled": [],
+        "label": "close 2026-11-23",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-25",
+        "filled": [],
+        "label": "close 2026-11-24",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-27",
+        "filled": [],
+        "label": "close 2026-11-25",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-30",
+        "filled": [],
+        "label": "close 2026-11-27",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-01",
+        "filled": [],
+        "label": "close 2026-11-30",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-02",
+        "filled": [],
+        "label": "close 2026-12-01",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-03",
+        "filled": [],
+        "label": "close 2026-12-02",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-04",
+        "filled": [],
+        "label": "close 2026-12-03",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-07",
+        "filled": [],
+        "label": "close 2026-12-04",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-08",
+        "filled": [],
+        "label": "close 2026-12-07",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-09",
+        "filled": [],
+        "label": "close 2026-12-08",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-10",
+        "filled": [],
+        "label": "close 2026-12-09",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-11",
+        "filled": [],
+        "label": "close 2026-12-10",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-14",
+        "filled": [],
+        "label": "close 2026-12-11",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-15",
+        "filled": [],
+        "label": "close 2026-12-14",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-16",
+        "filled": [],
+        "label": "close 2026-12-15",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-17",
+        "filled": [],
+        "label": "close 2026-12-16",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-18",
+        "filled": [],
+        "label": "close 2026-12-17",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-21",
+        "filled": [],
+        "label": "close 2026-12-18",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-22",
+        "filled": [],
+        "label": "close 2026-12-21",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-23",
+        "filled": [],
+        "label": "close 2026-12-22",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-24",
+        "filled": [],
+        "label": "close 2026-12-23",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-28",
+        "filled": [
+         "SPY"
+        ],
+        "label": "close 2026-12-24",
+        "targets": {
+         "SPY": 1.0
+        },
+        "unavailable": [],
+        "unfilled": []
+       }
+      ],
+      "executions": 33,
+      "filled": 1,
+      "full": {
+       "cagr": 0.013245281338108095,
+       "end_value": 30051.738000000005,
+       "max_drawdown": 0.0,
+       "sharpe": 2.806243040080456,
+       "total": 0.001724600000000187,
+       "vol": 0.004692990784895302,
+       "years": 0.13095238095238096
+      },
+      "halt_peak": null,
+      "halted_on": null,
+      "integrity_examples": [],
+      "integrity_mismatches": 0,
+      "late": {
+       "cagr": 0.013245281338108095,
+       "end_value": 30051.738000000005,
+       "max_drawdown": 0.0,
+       "sharpe": 2.806243040080456,
+       "total": 0.001724600000000187,
+       "vol": 0.004692990784895302,
+       "years": 0.13095238095238096
+      },
+      "open_unresolved_at_end": 0,
+      "orders": 1,
+      "reduced_for_cash": 0,
+      "sells_pending": 0,
+      "stale_marks": 0,
+      "turnover_per_year": 7.499037804153562,
+      "unavailable": 0,
+      "unfilled_cash": 0,
+      "unfilled_gap": 0,
+      "unfilled_missing": 0,
+      "unresolved": [],
+      "years": {}
+     }
+    },
+    "bps25": {
+     "as_live": {
+      "avg_exposure": 0.02983411288222628,
+      "blocked_by_unresolved": 0,
+      "cash_end": 464.34500000000116,
+      "costs": 73.655,
+      "curve_end": [
+       "2026-12-28",
+       30007.545000000002
+      ],
+      "dividends": 0.0,
+      "early": {},
+      "equity_after_halt_exit": null,
+      "execution_log": [
+       {
+        "date": "2026-11-23",
+        "filled": [],
+        "label": "close 2026-11-20",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-24",
+        "filled": [],
+        "label": "close 2026-11-23",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-25",
+        "filled": [],
+        "label": "close 2026-11-24",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-27",
+        "filled": [],
+        "label": "close 2026-11-25",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-30",
+        "filled": [],
+        "label": "close 2026-11-27",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-01",
+        "filled": [],
+        "label": "close 2026-11-30",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-02",
+        "filled": [],
+        "label": "close 2026-12-01",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-03",
+        "filled": [],
+        "label": "close 2026-12-02",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-04",
+        "filled": [],
+        "label": "close 2026-12-03",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-07",
+        "filled": [],
+        "label": "close 2026-12-04",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-08",
+        "filled": [],
+        "label": "close 2026-12-07",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-09",
+        "filled": [],
+        "label": "close 2026-12-08",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-10",
+        "filled": [],
+        "label": "close 2026-12-09",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-11",
+        "filled": [],
+        "label": "close 2026-12-10",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-14",
+        "filled": [],
+        "label": "close 2026-12-11",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-15",
+        "filled": [],
+        "label": "close 2026-12-14",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-16",
+        "filled": [],
+        "label": "close 2026-12-15",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-17",
+        "filled": [],
+        "label": "close 2026-12-16",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-18",
+        "filled": [],
+        "label": "close 2026-12-17",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-21",
+        "filled": [],
+        "label": "close 2026-12-18",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-22",
+        "filled": [],
+        "label": "close 2026-12-21",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-23",
+        "filled": [],
+        "label": "close 2026-12-22",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-24",
+        "filled": [],
+        "label": "close 2026-12-23",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-28",
+        "filled": [
+         "SPY"
+        ],
+        "label": "close 2026-12-24",
+        "targets": {
+         "SPY": 1.0
+        },
+        "unavailable": [],
+        "unfilled": []
+       }
+      ],
+      "executions": 33,
+      "filled": 1,
+      "full": {
+       "cagr": 0.001922148950915803,
+       "end_value": 30007.545000000002,
+       "max_drawdown": 0.0,
+       "sharpe": 2.8062430400804566,
+       "total": 0.0002515000000000711,
+       "vol": 0.0006843831511082998,
+       "years": 0.13095238095238096
+      },
+      "halt_peak": null,
+      "halted_on": null,
+      "integrity_examples": [],
+      "integrity_mismatches": 0,
+      "late": {
+       "cagr": 0.001922148950915803,
+       "end_value": 30007.545000000002,
+       "max_drawdown": 0.0,
+       "sharpe": 2.8062430400804566,
+       "total": 0.0002515000000000711,
+       "vol": 0.0006843831511082998,
+       "years": 0.13095238095238096
+      },
+      "open_unresolved_at_end": 0,
+      "orders": 1,
+      "reduced_for_cash": 0,
+      "sells_pending": 0,
+      "stale_marks": 0,
+      "turnover_per_year": 7.499362708591087,
+      "unavailable": 0,
+      "unfilled_cash": 0,
+      "unfilled_gap": 0,
+      "unfilled_missing": 0,
+      "unresolved": [],
+      "years": {}
+     },
+     "continuous": {
+      "avg_exposure": 0.02983411288222628,
+      "blocked_by_unresolved": 0,
+      "cash_end": 464.34500000000116,
+      "costs": 73.655,
+      "curve_end": [
+       "2026-12-28",
+       30007.545000000002
+      ],
+      "dividends": 0.0,
+      "early": {},
+      "equity_after_halt_exit": null,
+      "execution_log": [
+       {
+        "date": "2026-11-23",
+        "filled": [],
+        "label": "close 2026-11-20",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-24",
+        "filled": [],
+        "label": "close 2026-11-23",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-25",
+        "filled": [],
+        "label": "close 2026-11-24",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-27",
+        "filled": [],
+        "label": "close 2026-11-25",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-30",
+        "filled": [],
+        "label": "close 2026-11-27",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-01",
+        "filled": [],
+        "label": "close 2026-11-30",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-02",
+        "filled": [],
+        "label": "close 2026-12-01",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-03",
+        "filled": [],
+        "label": "close 2026-12-02",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-04",
+        "filled": [],
+        "label": "close 2026-12-03",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-07",
+        "filled": [],
+        "label": "close 2026-12-04",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-08",
+        "filled": [],
+        "label": "close 2026-12-07",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-09",
+        "filled": [],
+        "label": "close 2026-12-08",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-10",
+        "filled": [],
+        "label": "close 2026-12-09",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-11",
+        "filled": [],
+        "label": "close 2026-12-10",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-14",
+        "filled": [],
+        "label": "close 2026-12-11",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-15",
+        "filled": [],
+        "label": "close 2026-12-14",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-16",
+        "filled": [],
+        "label": "close 2026-12-15",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-17",
+        "filled": [],
+        "label": "close 2026-12-16",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-18",
+        "filled": [],
+        "label": "close 2026-12-17",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-21",
+        "filled": [],
+        "label": "close 2026-12-18",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-22",
+        "filled": [],
+        "label": "close 2026-12-21",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-23",
+        "filled": [],
+        "label": "close 2026-12-22",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-24",
+        "filled": [],
+        "label": "close 2026-12-23",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-28",
+        "filled": [
+         "SPY"
+        ],
+        "label": "close 2026-12-24",
+        "targets": {
+         "SPY": 1.0
+        },
+        "unavailable": [],
+        "unfilled": []
+       }
+      ],
+      "executions": 33,
+      "filled": 1,
+      "full": {
+       "cagr": 0.001922148950915803,
+       "end_value": 30007.545000000002,
+       "max_drawdown": 0.0,
+       "sharpe": 2.8062430400804566,
+       "total": 0.0002515000000000711,
+       "vol": 0.0006843831511082998,
+       "years": 0.13095238095238096
+      },
+      "halt_peak": null,
+      "halted_on": null,
+      "integrity_examples": [],
+      "integrity_mismatches": 0,
+      "late": {
+       "cagr": 0.001922148950915803,
+       "end_value": 30007.545000000002,
+       "max_drawdown": 0.0,
+       "sharpe": 2.8062430400804566,
+       "total": 0.0002515000000000711,
+       "vol": 0.0006843831511082998,
+       "years": 0.13095238095238096
+      },
+      "open_unresolved_at_end": 0,
+      "orders": 1,
+      "reduced_for_cash": 0,
+      "sells_pending": 0,
+      "stale_marks": 0,
+      "turnover_per_year": 7.499362708591087,
+      "unavailable": 0,
+      "unfilled_cash": 0,
+      "unfilled_gap": 0,
+      "unfilled_missing": 0,
+      "unresolved": [],
+      "years": {}
+     }
+    },
+    "bps5": {
+     "as_live": {
+      "avg_exposure": 0.02977564425169064,
+      "blocked_by_unresolved": 0,
+      "cash_end": 523.2690000000002,
+      "costs": 14.731,
+      "curve_end": [
+       "2026-12-28",
+       30066.469
+      ],
+      "dividends": 0.0,
+      "early": {},
+      "equity_after_halt_exit": null,
+      "execution_log": [
+       {
+        "date": "2026-11-23",
+        "filled": [],
+        "label": "close 2026-11-20",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-24",
+        "filled": [],
+        "label": "close 2026-11-23",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-25",
+        "filled": [],
+        "label": "close 2026-11-24",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-27",
+        "filled": [],
+        "label": "close 2026-11-25",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-30",
+        "filled": [],
+        "label": "close 2026-11-27",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-01",
+        "filled": [],
+        "label": "close 2026-11-30",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-02",
+        "filled": [],
+        "label": "close 2026-12-01",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-03",
+        "filled": [],
+        "label": "close 2026-12-02",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-04",
+        "filled": [],
+        "label": "close 2026-12-03",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-07",
+        "filled": [],
+        "label": "close 2026-12-04",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-08",
+        "filled": [],
+        "label": "close 2026-12-07",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-09",
+        "filled": [],
+        "label": "close 2026-12-08",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-10",
+        "filled": [],
+        "label": "close 2026-12-09",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-11",
+        "filled": [],
+        "label": "close 2026-12-10",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-14",
+        "filled": [],
+        "label": "close 2026-12-11",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-15",
+        "filled": [],
+        "label": "close 2026-12-14",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-16",
+        "filled": [],
+        "label": "close 2026-12-15",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-17",
+        "filled": [],
+        "label": "close 2026-12-16",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-18",
+        "filled": [],
+        "label": "close 2026-12-17",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-21",
+        "filled": [],
+        "label": "close 2026-12-18",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-22",
+        "filled": [],
+        "label": "close 2026-12-21",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-23",
+        "filled": [],
+        "label": "close 2026-12-22",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-24",
+        "filled": [],
+        "label": "close 2026-12-23",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-28",
+        "filled": [
+         "SPY"
+        ],
+        "label": "close 2026-12-24",
+        "targets": {
+         "SPY": 1.0
+        },
+        "unavailable": [],
+        "unfilled": []
+       }
+      ],
+      "executions": 33,
+      "filled": 1,
+      "full": {
+       "cagr": 0.017044290112890437,
+       "end_value": 30066.469,
+       "max_drawdown": 0.0,
+       "sharpe": 2.806243040080456,
+       "total": 0.002215633333333411,
+       "vol": 0.006029193329490566,
+       "years": 0.13095238095238096
+      },
+      "halt_peak": null,
+      "halted_on": null,
+      "integrity_examples": [],
+      "integrity_mismatches": 0,
+      "late": {
+       "cagr": 0.017044290112890437,
+       "end_value": 30066.469,
+       "max_drawdown": 0.0,
+       "sharpe": 2.806243040080456,
+       "total": 0.002215633333333411,
+       "vol": 0.006029193329490566,
+       "years": 0.13095238095238096
+      },
+      "open_unresolved_at_end": 0,
+      "orders": 1,
+      "reduced_for_cash": 0,
+      "sells_pending": 0,
+      "stale_marks": 0,
+      "turnover_per_year": 7.498929508930407,
+      "unavailable": 0,
+      "unfilled_cash": 0,
+      "unfilled_gap": 0,
+      "unfilled_missing": 0,
+      "unresolved": [],
+      "years": {}
+     },
+     "continuous": {
+      "avg_exposure": 0.02977564425169064,
+      "blocked_by_unresolved": 0,
+      "cash_end": 523.2690000000002,
+      "costs": 14.731,
+      "curve_end": [
+       "2026-12-28",
+       30066.469
+      ],
+      "dividends": 0.0,
+      "early": {},
+      "equity_after_halt_exit": null,
+      "execution_log": [
+       {
+        "date": "2026-11-23",
+        "filled": [],
+        "label": "close 2026-11-20",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-24",
+        "filled": [],
+        "label": "close 2026-11-23",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-25",
+        "filled": [],
+        "label": "close 2026-11-24",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-27",
+        "filled": [],
+        "label": "close 2026-11-25",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-11-30",
+        "filled": [],
+        "label": "close 2026-11-27",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-01",
+        "filled": [],
+        "label": "close 2026-11-30",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-02",
+        "filled": [],
+        "label": "close 2026-12-01",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-03",
+        "filled": [],
+        "label": "close 2026-12-02",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-04",
+        "filled": [],
+        "label": "close 2026-12-03",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-07",
+        "filled": [],
+        "label": "close 2026-12-04",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-08",
+        "filled": [],
+        "label": "close 2026-12-07",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-09",
+        "filled": [],
+        "label": "close 2026-12-08",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-10",
+        "filled": [],
+        "label": "close 2026-12-09",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-11",
+        "filled": [],
+        "label": "close 2026-12-10",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-14",
+        "filled": [],
+        "label": "close 2026-12-11",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-15",
+        "filled": [],
+        "label": "close 2026-12-14",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-16",
+        "filled": [],
+        "label": "close 2026-12-15",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-17",
+        "filled": [],
+        "label": "close 2026-12-16",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-18",
+        "filled": [],
+        "label": "close 2026-12-17",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-21",
+        "filled": [],
+        "label": "close 2026-12-18",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-22",
+        "filled": [],
+        "label": "close 2026-12-21",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-23",
+        "filled": [],
+        "label": "close 2026-12-22",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-24",
+        "filled": [],
+        "label": "close 2026-12-23",
+        "targets": {},
+        "unavailable": [],
+        "unfilled": []
+       },
+       {
+        "date": "2026-12-28",
+        "filled": [
+         "SPY"
+        ],
+        "label": "close 2026-12-24",
+        "targets": {
+         "SPY": 1.0
+        },
+        "unavailable": [],
+        "unfilled": []
+       }
+      ],
+      "executions": 33,
+      "filled": 1,
+      "full": {
+       "cagr": 0.017044290112890437,
+       "end_value": 30066.469,
+       "max_drawdown": 0.0,
+       "sharpe": 2.806243040080456,
+       "total": 0.002215633333333411,
+       "vol": 0.006029193329490566,
+       "years": 0.13095238095238096
+      },
+      "halt_peak": null,
+      "halted_on": null,
+      "integrity_examples": [],
+      "integrity_mismatches": 0,
+      "late": {
+       "cagr": 0.017044290112890437,
+       "end_value": 30066.469,
+       "max_drawdown": 0.0,
+       "sharpe": 2.806243040080456,
+       "total": 0.002215633333333411,
+       "vol": 0.006029193329490566,
+       "years": 0.13095238095238096
+      },
+      "open_unresolved_at_end": 0,
+      "orders": 1,
+      "reduced_for_cash": 0,
+      "sells_pending": 0,
+      "stale_marks": 0,
+      "turnover_per_year": 7.498929508930407,
+      "unavailable": 0,
+      "unfilled_cash": 0,
+      "unfilled_gap": 0,
+      "unfilled_missing": 0,
+      "unresolved": [],
+      "years": {}
+     }
+    },
+    "decisions": 33
+   },
+   "sessions": 33,
+   "status": "INSUFFICIENT FORWARD SAMPLE"
+  }
+ },
+ "prereg": "docs/STOCK_DAILY_STRATEGIES_PREREG_2026_11_10.md"
+}
