@@ -11,9 +11,9 @@
    "active": false,
    "forward": {
     "firstExecution": "2026-12-01",
-    "sessions": 19,
+    "sessions": 20,
     "status": "INSUFFICIENT FORWARD SAMPLE",
-    "totalReturn": -0.0006615029999996747
+    "totalReturn": 0.01007683033333362
    },
    "historical": {
     "asLive": {
@@ -42,9 +42,9 @@
    "active": false,
    "forward": {
     "firstExecution": "2026-11-10",
-    "sessions": 33,
+    "sessions": 34,
     "status": "INSUFFICIENT FORWARD SAMPLE",
-    "totalReturn": 0.011949132366666504
+    "totalReturn": 0.018386299033333442
    },
    "historical": null,
    "id": "qmom-disclosure-follower-v1"
@@ -53,9 +53,9 @@
    "active": false,
    "forward": {
     "firstExecution": "2026-11-10",
-    "sessions": 33,
+    "sessions": 34,
     "status": "INSUFFICIENT FORWARD SAMPLE",
-    "totalReturn": -0.03155005166666658
+    "totalReturn": -0.03591538500000002
    },
    "historical": {
     "asLive": {
@@ -86,7 +86,7 @@
  "capital": 30000.0,
  "daily": {
   "datasetFingerprint": "1f22939a0068b34e09a8c4249b2d764e4f375ab526c26a456a50b7841a01102e",
-  "forwardAt": "2026-12-29T09:43:55Z",
+  "forwardAt": "2026-12-30T04:43:45Z",
   "historicalAt": "2026-12-04T05:22:28Z",
   "overall": "NONE QUALIFIES",
   "prereg": "docs/STOCK_DAILY_STRATEGIES_PREREG_2026_11_10.md",
@@ -96,15 +96,15 @@
     "forward": {
      "firstExecution": "2026-11-10",
      "lastTargets": {
-      "AMAT": 0.2,
-      "AMD": 0.2,
-      "INTC": 0.2,
-      "LRCX": 0.2,
-      "MU": 0.2
+      "F": 0.2,
+      "INTU": 0.2,
+      "MU": 0.2,
+      "ORCL": 0.2,
+      "TSLA": 0.2
      },
-     "sessions": 33,
+     "sessions": 34,
      "status": "INSUFFICIENT FORWARD SAMPLE",
-     "totalReturn": -0.10500791779999696
+     "totalReturn": -0.13208679479999652
     },
     "historical": {
      "asLive": {
@@ -151,13 +151,13 @@
      "lastTargets": {
       "F": 0.2,
       "GE": 0.2,
+      "GILD": 0.2,
       "GM": 0.2,
-      "NUE": 0.2,
-      "TMUS": 0.2
+      "NSC": 0.2
      },
-     "sessions": 33,
+     "sessions": 34,
      "status": "INSUFFICIENT FORWARD SAMPLE",
-     "totalReturn": -0.14463412233333217
+     "totalReturn": -0.14693535833333204
     },
     "historical": {
      "asLive": {
@@ -204,9 +204,9 @@
      "lastTargets": {
       "SPY": 1.0
      },
-     "sessions": 33,
+     "sessions": 34,
      "status": "INSUFFICIENT FORWARD SAMPLE",
-     "totalReturn": 0.001724600000000187
+     "totalReturn": -0.0013553999999998956
     },
     "historical": {
      "asLive": {
@@ -243,8 +243,8 @@
   ]
  },
  "datasetFingerprint": "1262ba60f3cdfe7e832c496f22e224135a09328544b86086bf8380ec640229e1",
- "forwardAt": "2026-12-29T09:43:40Z",
- "generatedAt": "2026-12-29T09:44:12Z",
+ "forwardAt": "2026-12-30T04:43:41Z",
+ "generatedAt": "2026-12-30T04:43:49Z",
  "historicalAt": "2026-12-04T05:21:40Z",
  "lab": {
   "benchmarks": {
@@ -494,9 +494,9 @@
     "failed": [],
     "items": 1
    },
-   "lastSuccessAt": "2026-12-24T04:43:44Z",
-   "retrievedAt": "2026-12-29T09:43:39Z",
-   "status": "INCOMPLETE"
+   "lastSuccessAt": "2026-12-30T04:43:40Z",
+   "retrievedAt": "2026-12-30T04:43:40Z",
+   "status": "OK"
   },
   {
    "id": "sec-company-tickers",
@@ -514,8 +514,8 @@
     "failed": [],
     "items": 3
    },
-   "lastSuccessAt": "2026-12-29T09:43:39Z",
-   "retrievedAt": "2026-12-29T09:43:39Z",
+   "lastSuccessAt": "2026-12-30T04:43:40Z",
+   "retrievedAt": "2026-12-30T04:43:40Z",
    "status": "OK"
   },
   {
