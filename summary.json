@@ -11,9 +11,9 @@
    "active": false,
    "forward": {
     "firstExecution": "2026-12-01",
-    "sessions": 21,
+    "sessions": 22,
     "status": "INSUFFICIENT FORWARD SAMPLE",
-    "totalReturn": -0.0006028363333331344
+    "totalReturn": -0.003674502999999718
    },
    "historical": {
     "asLive": {
@@ -42,9 +42,9 @@
    "active": false,
    "forward": {
     "firstExecution": "2026-11-10",
-    "sessions": 35,
+    "sessions": 36,
     "status": "INSUFFICIENT FORWARD SAMPLE",
-    "totalReturn": 0.01498179903333341
+    "totalReturn": 0.012835799033332984
    },
    "historical": null,
    "id": "qmom-disclosure-follower-v1"
@@ -53,9 +53,9 @@
    "active": false,
    "forward": {
     "firstExecution": "2026-11-10",
-    "sessions": 35,
+    "sessions": 36,
     "status": "INSUFFICIENT FORWARD SAMPLE",
-    "totalReturn": -0.04596738499999997
+    "totalReturn": -0.052234384999999994
    },
    "historical": {
     "asLive": {
@@ -86,7 +86,7 @@
  "capital": 30000.0,
  "daily": {
   "datasetFingerprint": "1f22939a0068b34e09a8c4249b2d764e4f375ab526c26a456a50b7841a01102e",
-  "forwardAt": "2026-12-31T09:34:52Z",
+  "forwardAt": "2027-01-01T04:44:04Z",
   "historicalAt": "2026-12-04T05:22:28Z",
   "overall": "NONE QUALIFIES",
   "prereg": "docs/STOCK_DAILY_STRATEGIES_PREREG_2026_11_10.md",
@@ -96,15 +96,15 @@
     "forward": {
      "firstExecution": "2026-11-10",
      "lastTargets": {
-      "AMAT": 0.2,
+      "GIS": 0.2,
       "LRCX": 0.2,
-      "MU": 0.2,
-      "NFLX": 0.2,
-      "ORCL": 0.2
+      "META": 0.2,
+      "NKE": 0.2,
+      "NVDA": 0.2
      },
-     "sessions": 35,
+     "sessions": 36,
      "status": "INSUFFICIENT FORWARD SAMPLE",
-     "totalReturn": -0.14828905213333
+     "totalReturn": -0.1563312957999965
     },
     "historical": {
      "asLive": {
@@ -149,15 +149,15 @@
     "forward": {
      "firstExecution": "2026-11-10",
      "lastTargets": {
-      "COP": 0.2,
-      "CVX": 0.2,
-      "GILD": 0.2,
+      "ABT": 0.2,
+      "CSCO": 0.2,
+      "LMT": 0.2,
       "NUE": 0.2,
       "PSX": 0.2
      },
-     "sessions": 35,
+     "sessions": 36,
      "status": "INSUFFICIENT FORWARD SAMPLE",
-     "totalReturn": -0.15405612416666536
+     "totalReturn": -0.15939623033333206
     },
     "historical": {
      "asLive": {
@@ -201,12 +201,10 @@
     "active": false,
     "forward": {
      "firstExecution": "2026-11-10",
-     "lastTargets": {
-      "SPY": 1.0
-     },
-     "sessions": 35,
+     "lastTargets": {},
+     "sessions": 36,
      "status": "INSUFFICIENT FORWARD SAMPLE",
-     "totalReturn": -0.010235399999999784
+     "totalReturn": -0.012953133333333255
     },
     "historical": {
      "asLive": {
@@ -243,8 +241,8 @@
   ]
  },
  "datasetFingerprint": "1262ba60f3cdfe7e832c496f22e224135a09328544b86086bf8380ec640229e1",
- "forwardAt": "2026-12-31T09:34:36Z",
- "generatedAt": "2026-12-31T09:35:09Z",
+ "forwardAt": "2027-01-01T04:43:49Z",
+ "generatedAt": "2027-01-01T04:44:22Z",
  "historicalAt": "2026-12-04T05:21:40Z",
  "lab": {
   "benchmarks": {
@@ -267,75 +265,75 @@
   "experiment": "lab-stock-psychology-v1",
   "forward": {
    "firstDecision": "2026-11-16",
-   "frozenRows": 60,
+   "frozenRows": 70,
    "minWeeks": 26,
    "variants": {
     "base": {
-     "latest_session": "2026-12-28",
-     "pending": 1,
+     "latest_session": "2027-01-04",
+     "pending": 2,
      "status": "collecting",
      "total_return": -0.026086254095266437,
      "weeks": 5
     },
     "base+attention_spike": {
-     "latest_session": "2026-12-28",
-     "pending": 1,
+     "latest_session": "2027-01-04",
+     "pending": 2,
      "status": "collecting",
      "total_return": -0.026086254095266437,
      "weeks": 5
     },
     "base+market_regime": {
-     "latest_session": "2026-12-28",
-     "pending": 1,
+     "latest_session": "2027-01-04",
+     "pending": 2,
      "status": "collecting",
      "total_return": -0.019122480716674328,
      "weeks": 5
     },
     "base+short_term_overreaction": {
-     "latest_session": "2026-12-28",
-     "pending": 1,
+     "latest_session": "2027-01-04",
+     "pending": 2,
      "status": "collecting",
      "total_return": -0.035677298995533735,
      "weeks": 5
     },
     "base+volatility_shock": {
-     "latest_session": "2026-12-28",
-     "pending": 1,
+     "latest_session": "2027-01-04",
+     "pending": 2,
      "status": "collecting",
      "total_return": -0.026086254095266437,
      "weeks": 5
     },
     "combined": {
-     "latest_session": "2026-12-28",
-     "pending": 1,
+     "latest_session": "2027-01-04",
+     "pending": 2,
      "status": "collecting",
      "total_return": -0.019122480716674328,
      "weeks": 5
     },
     "combined-attention_spike": {
-     "latest_session": "2026-12-28",
-     "pending": 1,
+     "latest_session": "2027-01-04",
+     "pending": 2,
      "status": "collecting",
      "total_return": -0.019122480716674328,
      "weeks": 5
     },
     "combined-market_regime": {
-     "latest_session": "2026-12-28",
-     "pending": 1,
+     "latest_session": "2027-01-04",
+     "pending": 2,
      "status": "collecting",
      "total_return": -0.035677298995533735,
      "weeks": 5
     },
     "combined-short_term_overreaction": {
-     "latest_session": "2026-12-28",
-     "pending": 1,
+     "latest_session": "2027-01-04",
+     "pending": 2,
      "status": "collecting",
      "total_return": -0.019122480716674328,
      "weeks": 5
     },
     "combined-volatility_shock": {
-     "latest_session": "2026-12-28",
-     "pending": 1,
+     "latest_session": "2027-01-04",
+     "pending": 2,
      "status": "collecting",
      "total_return": -0.019122480716674328,
      "weeks": 5
@@ -461,14 +459,14 @@
   "experiment": "lab-stock-holdrank10-wholeshare",
   "forward": {
    "holdrank10": {
-    "latest_session": "2026-12-28",
-    "pending": 1,
+    "latest_session": "2027-01-04",
+    "pending": 2,
     "status": "collecting",
     "total_return": -0.026070383981288026,
     "weeks": 4
    }
   },
-  "frozenRows": 5
+  "frozenRows": 6
  },
  "limitations": [
   "Historical results use previously inspected data and a survivorship-biased stock universe.",
@@ -495,8 +493,8 @@
     "items": 1
    },
    "lastSuccessAt": "2026-12-31T09:34:34Z",
-   "retrievedAt": "2026-12-31T09:34:34Z",
-   "status": "OK"
+   "retrievedAt": "2027-01-01T04:43:47Z",
+   "status": "INCOMPLETE"
   },
   {
    "id": "sec-company-tickers",
@@ -514,19 +512,24 @@
     "failed": [],
     "items": 3
    },
-   "lastSuccessAt": "2026-12-31T09:34:34Z",
-   "retrievedAt": "2026-12-31T09:34:34Z",
+   "lastSuccessAt": "2027-01-01T04:43:47Z",
+   "retrievedAt": "2027-01-01T04:43:47Z",
    "status": "OK"
   },
   {
    "id": "sec-form345-dataset",
    "lastBatch": {
-    "failed": [],
-    "items": 2
+    "failed": [
+     {
+      "error": "QUARTER_NOT_PUBLISHED",
+      "key": "2026q4"
+     }
+    ],
+    "items": 1
    },
    "lastSuccessAt": "2026-11-27T17:50:18Z",
-   "retrievedAt": "2026-11-27T17:50:18Z",
-   "status": "OK"
+   "retrievedAt": "2027-01-01T04:43:49Z",
+   "status": "INCOMPLETE"
   },
   {
    "id": "sec-xbrl-companyfacts",

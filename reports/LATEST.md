@@ -7,10 +7,10 @@ Research only. No candidate is active and broker writes stay off. Pre-registrati
 | Source | Attempts | Last status | Last success | Failures |
 |---|---|---|---|---|
 | openfigi-cusip | 7 | OK | 2026-11-17T04:43:42Z | 0 |
-| qmom-holdings | 82 | OK | 2026-12-31T09:34:34Z | 20 |
+| qmom-holdings | 83 | INCOMPLETE | 2026-12-31T09:34:34Z | 21 |
 | sec-company-tickers | 1 | OK | 2026-11-10T17:34:55Z | 0 |
-| sec-edgar-13f | 572 | OK | 2026-12-31T09:34:34Z | 156 |
-| sec-form345-dataset | 45 | OK | 2026-11-27T17:50:18Z | 2 |
+| sec-edgar-13f | 575 | OK | 2027-01-01T04:43:47Z | 156 |
+| sec-form345-dataset | 46 | INCOMPLETE | 2026-11-27T17:50:18Z | 3 |
 | sec-xbrl-companyfacts | 134 | OK | 2026-11-10T17:34:55Z | 0 |
 
 ## Historical evaluation (2017-02-01 to 2026-11-06, $30,000)
@@ -96,8 +96,8 @@ Decisions 118; orders 257, filled 252, unfilled (gap 5, no bar 0, cash 0), reduc
 |---|---|---|---|---|---|---|---|---|---|
 | | 3.2% | 32.6% | 41.5% | 14.7% | -11.6% | 21.3% | 10.9% | 6.5% | 3.8% |
 
-## Forward paper ledgers (latest session 2026-12-30)
+## Forward paper ledgers (latest session 2026-12-31)
 
-- **berkshire-13f-top5-paper-v1**: INSUFFICIENT FORWARD SAMPLE. Since 2026-11-10 (35 sessions, 2 rebalances): total -4.6% at 10 bps vs SPY -2.1%.
-- **momentum-quality-paper-v1**: INSUFFICIENT FORWARD SAMPLE. Since 2026-12-01 (21 sessions, 1 rebalances): total -0.1% at 10 bps vs SPY -0.5%.
-- **qmom-disclosure-follower-v1**: INSUFFICIENT FORWARD SAMPLE. Since 2026-11-10 (35 sessions, 2 rebalances): total 1.5% at 10 bps vs SPY -2.1%.
+- **berkshire-13f-top5-paper-v1**: INSUFFICIENT FORWARD SAMPLE. Since 2026-11-10 (36 sessions, 2 rebalances): total -5.2% at 10 bps vs SPY -3.0%.
+- **momentum-quality-paper-v1**: INSUFFICIENT FORWARD SAMPLE. Since 2026-12-01 (22 sessions, 1 rebalances): total -0.4% at 10 bps vs SPY -1.3%.
+- **qmom-disclosure-follower-v1**: INSUFFICIENT FORWARD SAMPLE. Since 2026-11-10 (36 sessions, 2 rebalances): total 1.3% at 10 bps vs SPY -3.0%.
