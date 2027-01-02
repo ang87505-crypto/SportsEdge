@@ -7,10 +7,10 @@ Research only. No candidate is active and broker writes stay off. Pre-registrati
 | Source | Attempts | Last status | Last success | Failures |
 |---|---|---|---|---|
 | openfigi-cusip | 7 | OK | 2026-11-17T04:43:42Z | 0 |
-| qmom-holdings | 84 | INCOMPLETE | 2026-12-31T09:34:34Z | 22 |
+| qmom-holdings | 85 | INCOMPLETE | 2026-12-31T09:34:34Z | 23 |
 | sec-company-tickers | 1 | OK | 2026-11-10T17:34:55Z | 0 |
-| sec-edgar-13f | 578 | OK | 2027-01-01T09:54:44Z | 156 |
-| sec-form345-dataset | 47 | INCOMPLETE | 2026-11-27T17:50:18Z | 4 |
+| sec-edgar-13f | 581 | OK | 2027-01-02T04:43:45Z | 156 |
+| sec-form345-dataset | 48 | INCOMPLETE | 2026-11-27T17:50:18Z | 5 |
 | sec-xbrl-companyfacts | 134 | OK | 2026-11-10T17:34:55Z | 0 |
 
 ## Historical evaluation (2017-02-01 to 2026-11-06, $30,000)
